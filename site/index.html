@@ -132,8 +132,6 @@ input[type="range"] { width: 100%; accent-color: #e48d6c; }
 
 .privacy { background: var(--lav); border-radius: 32px; padding: 2rem; display: grid; gap: 1rem; }
 .privacy ul { margin: 0; padding-inline-start: 1.2rem; display: grid; gap: 0.35rem; }
-.status { border: 2px dashed var(--accent); border-radius: 26px; padding: 1.5rem; display: grid; gap: 0.5rem; }
-.status p { color: var(--muted); }
 
 footer { margin-top: 4rem; background: #263847; color: #fff3ea; padding-bottom: env(safe-area-inset-bottom, 0px); }
 footer .wrap { padding-block: 2.2rem 2.6rem; display: grid; gap: 0.5rem; text-align: center; }
@@ -258,12 +256,6 @@ footer a { color: #f6b9a3; }
     </div>
   </section>
 
-  <section class="wrap" aria-labelledby="st-h">
-    <div class="status">
-      <h2 id="st-h" data-i18n="statusTitle"></h2>
-      <p data-i18n="statusText"></p>
-    </div>
-  </section>
 </main>
 
 <footer>
@@ -307,8 +299,6 @@ footer a { color: #f6b9a3; }
       features: [["بحث بفلاتر", "العمر، الحي، السعر، لغة النشاط، داخل أو برا، وسهولة الوصول، مع خريطة."], ["KölnPass وBuT", "فلتر للأنشطة اللي بتقبل KölnPass أو دعم «Bildung und Teilhabe»."], ["شو بتجيب معك", "مايوه، منشفة، شبشب… وكمان طاولة تغيير حفاضات ومكان لعربية الطفل."], ["تحذير المطر", "إذا عندك نشاط برا ومتوقع مطر، بيقترح بديل داخلي."], ["تقويم لكل ولد", "مين رايح على شو، مع تحذير التعارض وتصدير لتقويم الموبايل."], ["9 لغات", "ألماني، إنجليزي، عربي، تركي، أوكراني، بولندي، فرنسي، إسباني، إيطالي."], ["Leichte Sprache", "صفحة بتشرح التطبيق بألماني مبسّط جداً."], ["مساعدة واستشارة", "أرقام الطوارئ وخطوط المساعدة المجانية، وروابط للمواقع الرسمية."]],
       privTitle: "الخصوصية أولاً",
       priv: ["عن الولد بنخزّن بس لقب اختياري وسنة الميلاد والاهتمامات. ما في أسماء حقيقية ولا صور.", "ألبوم الملصقات والتصويت ومخطط العطلة بيضلوا على موبايلكم.", "صوت الجمل الألمانية من الجهاز نفسه، وما بيروح ولا حرف للإنترنت.", "عمر الولاد ما بينحط بالروابط أبداً."],
-      statusTitle: "وين وصلنا",
-      statusText: "Mivora نسخة تجريبية ببيانات أمثلة (كل الأنشطة والمزوّدين خيالية). البداية بكولن. رأيكم بيهمنا: شو عجبكم، وشو ناقص؟",
       footer: "اكتشف. العب. انمُ. · للعائلات بكولن · نسخة تجريبية، غير مرتبطة بمدينة كولن",
       credits: "الصور التوضيحية بالتطبيق من <a href=\"https://unsplash.com/license\" target=\"_blank\" rel=\"noopener\">Unsplash</a>.",
     },
@@ -342,8 +332,6 @@ footer a { color: #f6b9a3; }
       features: [["Suche mit Filtern", "Alter, Stadtteil, Preis, Sprache, drinnen oder draußen, Barrierefreiheit, mit Karte."], ["KölnPass und BuT", "Filter für Angebote, die KölnPass oder das Teilhabe-Budget annehmen."], ["Bitte mitbringen", "Badesachen, Handtuch, Hausschuhe … und ob es einen Wickeltisch gibt."], ["Regenwarnung", "Draußen geplant und Regen angesagt? Mivora schlägt etwas für drinnen vor."], ["Kalender pro Kind", "Wer geht wohin, mit Überschneidungs-Warnung und Export in den Handykalender."], ["9 Sprachen", "Deutsch, Englisch, Arabisch, Türkisch, Ukrainisch, Polnisch, Französisch, Spanisch, Italienisch."], ["Leichte Sprache", "Eine Seite erklärt die App in Leichter Sprache."], ["Hilfe & Beratung", "Notrufnummern, kostenlose Hilfetelefone und Links zu offiziellen Portalen."]],
       privTitle: "Datenschutz zuerst",
       priv: ["Über Kinder speichern wir nur einen freiwilligen Spitznamen, das Geburtsjahr und Interessen. Keine echten Namen, keine Fotos.", "Sticker-Album, Abstimmung und Ferienplaner bleiben auf eurem Handy.", "Die Stimme für die deutschen Sätze kommt vom Gerät selbst. Nichts geht ins Internet.", "Das Alter der Kinder steht nie in einem Link."],
-      statusTitle: "Wo wir stehen",
-      statusText: "Mivora ist ein Prototyp mit Beispieldaten (alle Angebote und Anbieter sind erfunden). Los geht's in Köln. Eure Meinung zählt: Was gefällt euch, was fehlt?",
       footer: "Entdecken. Spielen. Wachsen. · Für Familien in Köln · Prototyp, nicht mit der Stadt Köln verbunden",
       credits: "Beispielfotos in der App von <a href=\"https://unsplash.com/license\" target=\"_blank\" rel=\"noopener\">Unsplash</a>.",
     },
@@ -377,8 +365,6 @@ footer a { color: #f6b9a3; }
       features: [["Search with filters", "Age, district, price, language, indoors or outdoors, accessibility, with a map."], ["KölnPass and BuT", "Filter for activities that accept KölnPass or the “Bildung und Teilhabe” budget."], ["What to bring", "Swimwear, towel, indoor shoes… and whether there's a changing table."], ["Rain warning", "Outdoor plan and rain forecast? Mivora suggests something indoors."], ["A calendar per child", "Who goes where, with clash warnings and export to your phone calendar."], ["9 languages", "German, English, Arabic, Turkish, Ukrainian, Polish, French, Spanish, Italian."], ["Easy German", "A page explains the app in Leichte Sprache."], ["Help & advice", "Emergency numbers, free helplines and links to official portals."]],
       privTitle: "Privacy first",
       priv: ["For children we store only an optional nickname, birth year and interests. No real names, no photos.", "The sticker album, the vote and the holiday planner stay on your phone.", "The voice for the German phrases comes from the device itself. Nothing goes to the internet.", "Children's ages never appear in a link."],
-      statusTitle: "Where we are",
-      statusText: "Mivora is a prototype with sample data (all activities and providers are invented). It starts in Köln. Your opinion matters: what do you like, and what's missing?",
       footer: "Entdecken. Spielen. Wachsen. · For families in Köln · Prototype, not affiliated with the City of Köln",
       credits: "Sample photos in the app from <a href=\"https://unsplash.com/license\" target=\"_blank\" rel=\"noopener\">Unsplash</a>.",
     },
