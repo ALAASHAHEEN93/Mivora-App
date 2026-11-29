@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildDemoActivities } from "@/data/demo-activities";
-import { searchActivities, upcomingSessions } from "./filters";
+import { fitsAllChildren, searchActivities, upcomingSessions } from "./filters";
 import { berlinDate, dateRange, weekday } from "./time";
 
 // A Wednesday at 12:00 Berlin time (winter, UTC+1).
@@ -13,7 +13,7 @@ describe("freshness rules", () => {
     const all = slugs(searchActivities(data, {}, NOW));
     expect(all).not.toContain("abgelaufenes-sommerfest");
     expect(all).not.toContain("entwurf-malkurs");
-    expect(all.length).toBe(13);
+    expect(all.length).toBe(32);
   });
 
   it("drops past and cancelled sessions", () => {
@@ -34,6 +34,35 @@ describe("freshness rules", () => {
 });
 
 describe("filters", () => {
+  it("siblings together: only activities whose age range fits every child", () => {
+    const res = searchActivities(data, { together: [[4, 4], [9, 9]] }, NOW);
+    expect(res.length).toBeGreaterThan(0);
+    for (const r of res) {
+      expect(r.activity.ageMin).toBeLessThanOrEqual(4);
+      expect(r.activity.ageMax).toBeGreaterThanOrEqual(9);
+    }
+    // A birth-year child "5 or 6" fits an activity for 6–10.
+    expect(fitsAllChildren({ ageMin: 6, ageMax: 10 }, [[5, 6], [9, 9]])).toBe(true);
+    expect(fitsAllChildren({ ageMin: 7, ageMax: 10 }, [[5, 6], [9, 9]])).toBe(false);
+  });
+
+  it("filters by KölnPass / BuT", () => {
+    const res = searchActivities(data, { discount: "butTeilhabe" }, NOW);
+    expect(res.length).toBeGreaterThan(0);
+    for (const r of res) expect(r.activity.discounts).toContain("butTeilhabe");
+  });
+
+  it("drops booked-out dates with 'only free places'", () => {
+    const a = structuredClone(data[0]!);
+    a.sessions = [
+      { id: "full", startsAt: "2026-11-20T09:00:00+01:00", endsAt: "2026-11-20T10:00:00+01:00", status: "full" },
+      { id: "zero", startsAt: "2026-11-21T09:00:00+01:00", endsAt: "2026-11-21T10:00:00+01:00", status: "scheduled", spotsLeft: 0 },
+      { id: "ok", startsAt: "2026-11-22T09:00:00+01:00", endsAt: "2026-11-22T10:00:00+01:00", status: "scheduled", spotsLeft: 2 },
+    ];
+    expect(searchActivities([a], { available: true }, NOW)[0]!.sessions.map((s) => s.id)).toEqual(["ok"]);
+    expect(searchActivities([a], {}, NOW)[0]!.sessions).toHaveLength(3);
+  });
+
   it("filters by child age inclusively", () => {
     const res = searchActivities(data, { age: 2 }, NOW);
     expect(res.length).toBeGreaterThan(0);
@@ -59,6 +88,12 @@ describe("filters", () => {
     const res = searchActivities(data, { day: "2026-11-21" }, NOW);
     expect(res.length).toBeGreaterThan(0);
     for (const r of res) for (const s of r.sessions) expect(berlinDate(new Date(s.startsAt))).toBe("2026-11-21");
+  });
+
+  it("a date window keeps only sessions between both days (inclusive)", () => {
+    const res = searchActivities(data, { between: { from: "2026-11-21", to: "2026-11-22" } }, NOW);
+    expect(res.length).toBeGreaterThan(0);
+    for (const r of res) for (const s of r.sessions) expect(["2026-11-21", "2026-11-22"]).toContain(berlinDate(new Date(s.startsAt)));
   });
 
   it("matches text across languages and provider name", () => {

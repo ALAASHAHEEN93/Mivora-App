@@ -13,7 +13,7 @@ import { childColor } from "@/domain/children";
 import { listChildren } from "@/server/family";
 import { isAdmin } from "@/server/listings";
 import { accountsAvailable, getCurrentUser } from "@/server/auth/session";
-import { addChildAction, deleteAccountAction, removeChildAction, signOutAction, toggleRemindersAction, updateChildAction } from "./actions";
+import { addChildAction, deleteAccountAction, removeChildAction, signOutAction, toggleRemindersAction, toggleOccasionEmailsAction, updateChildAction } from "./actions";
 
 export const dynamic = "force-dynamic";
 
@@ -199,6 +199,23 @@ export default async function ProfilePage({
         </section>
       )}
 
+      {user && (
+        <section className={card}>
+          <h2 className="font-display text-xl font-bold">{t("family.occasionsTitle")}</h2>
+          <p className="text-sm text-muted">{t("family.occasionsText")}</p>
+          <form action={toggleOccasionEmailsAction}>
+            <input type="hidden" name="locale" value={locale} />
+            <input type="hidden" name="enabled" value={user.occasionEmailsSince ? "no" : "yes"} />
+            <button type="submit" role="switch" aria-checked={Boolean(user.occasionEmailsSince)} className="inline-flex min-h-12 items-center gap-3 font-bold">
+              <span aria-hidden="true" className={`relative h-7 w-12 rounded-full transition ${user.occasionEmailsSince ? "bg-primary" : "bg-line"}`}>
+                <span className={`absolute top-1 size-5 rounded-full bg-surface shadow transition-all ${user.occasionEmailsSince ? "start-6" : "start-1"}`} />
+              </span>
+              {user.occasionEmailsSince ? t("family.occasionsOn") : t("family.occasionsOff")}
+            </button>
+          </form>
+        </section>
+      )}
+
       <InstallCard />
 
       <section className={card}>
@@ -263,6 +280,21 @@ export default async function ProfilePage({
         </Link>
         <Link href="/fuer-anbieter" className="min-h-10 py-2 font-bold text-ink underline underline-offset-4">
           {t("home.providersShort")}
+        </Link>
+        <Link href="/ferienplaner" className="min-h-10 py-2 font-bold text-ink underline underline-offset-4">
+          {t("holiday.title")}
+        </Link>
+        <Link href="/familienrat" className="min-h-10 py-2 font-bold text-ink underline underline-offset-4">
+          {t("vote.title")}
+        </Link>
+        <Link href="/stickers" className="min-h-10 py-2 font-bold text-ink underline underline-offset-4">
+          {t("stickers.title")}
+        </Link>
+        <Link href="/hilfe" className="min-h-10 py-2 font-bold text-ink underline underline-offset-4">
+          {t("help.title")}
+        </Link>
+        <Link href="/leichte-sprache" className="min-h-10 py-2 font-bold text-ink underline underline-offset-4">
+          {t("easy.title")}
         </Link>
       </section>
 

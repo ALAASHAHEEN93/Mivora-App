@@ -1,4 +1,5 @@
-import type { Activity, AccessibilityTag, CategorySlug, LanguageCode, Session, Setting } from "./types";
+import type { Activity, AccessibilityTag, CategorySlug, DiscountTag, LanguageCode, Session, Setting } from "./types";
+import { isBookedOut } from "./availability";
 import { berlinDate, dateRange, type DateRangeKey } from "./time";
 
 export interface ActivityFilters {
@@ -6,6 +7,8 @@ export interface ActivityFilters {
   date?: DateRangeKey;
   /** A single Berlin calendar day "YYYY-MM-DD" (week strip). Takes precedence over `date`. */
   day?: string;
+  /** Berlin calendar days "YYYY-MM-DD", inclusive (holiday windows). Takes precedence over `date`. */
+  between?: { from: string; to: string };
   /** Child age in years; activity must include it. */
   age?: number;
   district?: string;
@@ -15,6 +18,24 @@ export interface ActivityFilters {
   language?: LanguageCode;
   setting?: Exclude<Setting, "both">;
   accessibility?: AccessibilityTag;
+  /** Only listings that accept KölnPass / the BuT Teilhabe budget. */
+  discount?: DiscountTag;
+  /** Only dates that are not booked out. */
+  available?: boolean;
+  /**
+   * Siblings together: the activity's age range must fit every child. Each child is an age
+   * range, because from a birth year we only know "5 or 6" ([5, 6]); an exact age is [a, a].
+   */
+  together?: AgeSpan[];
+  /** URL flag "zusammen=1": the page fills `together` from the family's children. */
+  familyTogether?: boolean;
+}
+
+export type AgeSpan = readonly [low: number, high: number];
+
+/** True when the activity can take every one of these children at once. */
+export function fitsAllChildren(activity: Pick<Activity, "ageMin" | "ageMax">, children: readonly AgeSpan[]): boolean {
+  return children.every(([low, high]) => activity.ageMin <= high && activity.ageMax >= low);
 }
 
 /**
@@ -55,7 +76,9 @@ export function searchActivities(
 ): ActivityResult[] {
   const range = filters.day
     ? { from: filters.day, to: filters.day }
-    : filters.date
+    : filters.between
+      ? filters.between
+      : filters.date
       ? dateRange(filters.date, now)
       : null;
 
@@ -68,6 +91,7 @@ export function searchActivities(
         return d >= range.from && d <= range.to;
       });
     }
+    if (filters.available) sessions = sessions.filter((s) => !isBookedOut(s));
     if (sessions.length === 0) continue;
 
     if (filters.q && !matchesText(activity, filters.q)) continue;
@@ -81,6 +105,8 @@ export function searchActivities(
     if (filters.language && !activity.languages.includes(filters.language)) continue;
     if (filters.setting && activity.setting !== filters.setting && activity.setting !== "both") continue;
     if (filters.accessibility && !activity.accessibility.includes(filters.accessibility)) continue;
+    if (filters.discount && !activity.discounts.includes(filters.discount)) continue;
+    if (filters.together?.length && !fitsAllChildren(activity, filters.together)) continue;
 
     results.push({ activity, sessions });
   }

@@ -69,6 +69,7 @@
     "rainToday": "Bugün Köln'de yağmur var – işte kapalı alan fikirleri",
     "rainTomorrow": "Yarın Köln'de yağmur bekleniyor – işte kapalı alan fikirleri",
     "rainEmpty": "O gün için şu an kapalı alan etkinliği yok.",
+    "rainForFamily": "Önce çocuklarınıza en uygun olanlar.",
     "weatherSource": "Hava durumu verileri: Deutscher Wetterdienst",
     "pickerTitle": "Bugün ne yapalım?",
     "pickerHint": "Düğmeye dokun ve sürprizini gör!",
@@ -81,7 +82,11 @@
     "moreTitle": "Mivora hakkında",
     "aboutShort": "Mivora hakkında",
     "providersShort": "Sağlayıcılar için",
-    "pickerHintSoon": "Bugün başka etkinlik yok – önümüzdeki günler için bir fikir almak için dokun!"
+    "pickerHintSoon": "Bugün başka etkinlik yok – önümüzdeki günler için bir fikir almak için dokun!",
+    "togetherTitle": "Hep birlikte",
+    "togetherText": "{names} için aynı anda uygun",
+    "togetherEmpty": "Şu anda tüm çocuklarınıza aynı anda uyan bir şey yok.",
+    "ageShortName": "Çocuk ({age})"
   },
   "date": {
     "today": "Bugün",
@@ -139,7 +144,11 @@
     "mapConsentTitle": "Harita gösterilsin mi?",
     "mapConsentText": "Harita OpenStreetMap'ten yüklenir; IP adresin OpenStreetMap'e iletilir.",
     "mapLoad": "Haritayı yükle",
-    "you": "Buradasın"
+    "you": "Buradasın",
+    "discount": "İndirim",
+    "anyDiscount": "Fark etmez",
+    "onlyFree": "Sadece boş yeri olan tarihler",
+    "together": "Tüm çocuklarıma birlikte uygun ({ages})"
   },
   "access": {
     "wheelchair": "Tekerlekli sandalyeye uygun",
@@ -182,7 +191,28 @@
     "notFound": "Bu etkinlik artık mevcut değil.",
     "photoCredit": "Fotoğraf: {name} / Unsplash",
     "sourceProvider": "Sağlayıcı tarafından gönderildi, Mivora tarafından kontrol edildi",
-    "photoByProvider": "Fotoğraf: {name}"
+    "photoByProvider": "Fotoğraf: {name}",
+    "amenitiesLabel": "Yerinde pratik olanaklar",
+    "discountsLabel": "İndirimler",
+    "discountsProvider": "Sağlayıcının beyanına göre. Lütfen kayıt sırasında belgenizi gösterin.",
+    "practicalLabel": "Pratik bilgiler",
+    "transitLabel": "Durak",
+    "invitedBanner": "Bu tarihe davet edildiniz: {date}. Geliyorsanız planınıza ekleyin!",
+    "inviteFriends": "Arkadaşları davet et",
+    "inviteText": "Siz de gelir misiniz? {title}, {date}:",
+    "spotAlert": "Yer açılınca bana haber ver",
+    "spotAlertOn": "Haber vereceğiz",
+    "bookedOut": "Dolu",
+    "fewSpots": "{count, plural, one {Sadece # yer kaldı} other {Sadece # yer kaldı}}",
+    "spotStatus": {
+      "ok": "Tamam! Bir yer açılır açılmaz size e-posta göndereceğiz.",
+      "geloescht": "Tamam, bu tarih için artık haber vermeyeceğiz.",
+      "aus": "Bu önizlemede henüz hesap yok. İleride burada bildirim isteyebilirsiniz.",
+      "limit": "Zaten çok sayıda tarih için bekliyorsunuz. Önce birkaçını silin.",
+      "frei": "İyi haber: Bu tarihte yine boş yer var.",
+      "fehler": "Bu işe yaramadı. Lütfen tekrar deneyin."
+    },
+    "bringLabel": "Lütfen yanınızda getirin"
   },
   "saved": {
     "title": "Kaydedilenler",
@@ -234,7 +264,16 @@
     "all": "Hepsi",
     "whoGoes": "Kim gidiyor?",
     "forChildren": "Kimin için: {names}",
-    "conflictChild": "Dikkat: {names} için aynı saatte iki etkinlik var."
+    "conflictChild": "Dikkat: {names} için aynı saatte iki etkinlik var.",
+    "holidayPlanner": "Tatil planlayıcı",
+    "holidayPlannerHint": "Hangi tatil günleri hâlâ boş?",
+    "rainShort": "Yağmur bekleniyor",
+    "rainWarn": "Yağmur bekleniyor: Bu gün dışarıda bir şey planladınız.",
+    "rainSwapIntro": "İçeride mi kalmak istersiniz? Bu gün aynı yaşlara uygun olanlar:",
+    "rainNoSwap": "Maalesef bu gün için uygun bir kapalı alan fikrimiz yok.",
+    "rainSource": "Hava durumu: Alman Meteoroloji Servisi (Bright Sky üzerinden), Köln için.",
+    "stickerAlbum": "Çıkartma albümü",
+    "stickerAlbumHint": "Her gezi için bir çıkartma topla"
   },
   "welcome": {
     "title": "Mivora'ya hoş geldin",
@@ -302,7 +341,11 @@
     "remindersTitle": "Hatırlatmalar",
     "remindersText": "Bir önceki akşam yarınki etkinliklerini e-postayla göndeririz.",
     "remindersOn": "Hatırlatmalar açık",
-    "remindersOff": "Hatırlatmalar kapalı"
+    "remindersOff": "Hatırlatmalar kapalı",
+    "occasionsTitle": "Bayram ve tatil fikirleri",
+    "occasionsText": "Noel, karnaval, Aziz Martin, Paskalya veya okul tatillerinden yaklaşık bir hafta önce çocuklarına uygun fikirler gönderiyoruz. Haftada en fazla bir e-posta; istediğin zaman kapatabilirsin.",
+    "occasionsOn": "Bayram fikirleri açık",
+    "occasionsOff": "Bayram fikirleri kapalı"
   },
   "email": {
     "subject": "Mivora kodun: {code}",
@@ -403,7 +446,10 @@
     "currentPhoto": "Mevcut fotoğraf – değiştirmek için aşağıdan yenisini seç.",
     "staleQuestion": "Hâlâ güncel mi?",
     "confirmCurrent": "Evet, hâlâ güncel",
-    "confirmedDone": "Teşekkürler! İlanın güncel olarak onaylandı."
+    "confirmedDone": "Teşekkürler! İlanın güncel olarak onaylandı.",
+    "discountsHint": "Yalnızca KölnPass'ı veya BuT katılım bütçesini gerçekten kabul ediyorsanız işaretleyin.",
+    "transitLabel": "En yakın durak (isteğe bağlı)",
+    "transitHint": "Örneğin: KVB Neumarkt"
   },
   "admin": {
     "title": "Yönetim paneli",
@@ -431,7 +477,16 @@
     "allEmpty": "Henüz etkinlik yok.",
     "noUpcoming": "Yaklaşan tarih yok",
     "saved": "Kaydedildi – etkinlik incelemeyi bekliyor.",
-    "expired": "Süresi doldu"
+    "expired": "Süresi doldu",
+    "spots": "Yerler",
+    "spotsTitle": "Boş yerler",
+    "spotsHint": "Kaç yer boş olduğunu girin ya da bir tarihi dolu olarak işaretleyin. Dolu bir tarihte yer açılınca bekleyen ebeveynler hemen e-posta alır.",
+    "spotsSaved": "Kaydedildi. Bekleyen ebeveynlere haber veriliyor.",
+    "spotsNothing": "Hiçbir şey değişmedi.",
+    "spotsNone": "Yaklaşan tarih yok.",
+    "spotsLeftLabel": "Boş yerler",
+    "spotsFull": "Dolu",
+    "spotsSave": "Kaydet"
   },
   "system": {
     "notFoundTitle": "Hoppala, bu sayfa yok",
@@ -571,5 +626,265 @@
     "footerText": "Tara ve Mivora’yı telefonuna al.",
     "qrAlt": "Mivora uygulamasına QR kodu",
     "previewAlt": "Telefonda Mivora: ana sayfa"
+  },
+  "occasionEmail": {
+    "subject": {
+      "carnival": "Karnaval yaklaşıyor 🎉 Size fikirler",
+      "easter": "Paskalya yaklaşıyor 🐣 Size fikirler",
+      "halloween": "Cadılar Bayramı yaklaşıyor 🎃 Size fikirler",
+      "stMartin": "Aziz Martin Günü yaklaşıyor 🏮 Size fikirler",
+      "nikolaus": "Aziz Nikolaos Günü yaklaşıyor 🎁 Size fikirler",
+      "christmas": "Noel yaklaşıyor 🎄 Size fikirler",
+      "easterBreak": "Paskalya tatili yaklaşıyor ☀️ Size fikirler",
+      "summerBreak": "Yaz tatili yaklaşıyor ☀️ Size fikirler",
+      "autumnBreak": "Sonbahar tatili yaklaşıyor 🍂 Size fikirler",
+      "christmasBreak": "Noel tatili yaklaşıyor ❄️ Size fikirler"
+    },
+    "intro": "Merhaba! {dates} için ailen için şu fikirleri bulduk:",
+    "more": "Daha fazla fikir: {url}",
+    "optOut": "Bu e-postayı bayram fikirlerini açtığın için alıyorsun. Profilinden kapatabilirsin: {url}"
+  },
+  "amenity": {
+    "changingTable": "Bebek bezi değiştirme masası",
+    "toilets": "Tuvalet",
+    "pramParking": "Bebek arabası için yer",
+    "parking": "Otopark"
+  },
+  "discount": {
+    "koelnPass": "KölnPass",
+    "butTeilhabe": "Bildung und Teilhabe (BuT, eğitim ve katılım paketi)"
+  },
+  "holiday": {
+    "title": "Tatil planlayıcı",
+    "intro": "Çalışan ebeveynler için: Okul tatili günlerini ve günde kaç saat bakım gerektiğini seçin. Mivora her çocuk için hangi günlerin hâlâ boş olduğunu gösterir ve uygun tatil etkinlikleri önerir.",
+    "whenTitle": "Tatil ne zaman?",
+    "break": {
+      "easterBreak": "Paskalya tatili",
+      "summerBreak": "Yaz tatili",
+      "autumnBreak": "Sonbahar tatili",
+      "christmasBreak": "Noel tatili"
+    },
+    "nextWeek": "Gelecek hafta",
+    "nextTwoWeeks": "Gelecek 2 hafta",
+    "from": "Başlangıç",
+    "to": "Bitiş",
+    "needLabel": "Günlük bakım",
+    "needHours": "{count, plural, one {# saat} other {# saat}}",
+    "badRange": "Lütfen bugünden başlayan ve „Bitiş“ tarihi „Başlangıç“tan sonra olan bir dönem seçin.",
+    "tooLong": "İlk {count} haftayı gösteriyoruz.",
+    "breaksSoon": "Resmî NRW okul tatili tarihleri yakında eklenecek. O zamana kadar günleri kendiniz seçin.",
+    "summaryTitle": "Genel bakış: {range}",
+    "family": "Aile",
+    "covered": "{total} günün {covered} günü planlı",
+    "gapsLeft": "{count, plural, one {# gün hâlâ boş} other {# gün hâlâ boş}}",
+    "noKidsHint": "Çocuk profilleriyle her çocuk için neyin eksik olduğunu ayrı ayrı görürsünüz.",
+    "addKids": "Çocuk ekle",
+    "daysLabel": "Tatil günleri",
+    "dayCovered": "{name}: {hours} sa.",
+    "dayGap": "{name}: boş ({hours} sa.)",
+    "ideasTitle": "Bu güne uygun:",
+    "camp": "Tatil programı",
+    "planFor": "{name} için planla",
+    "noIdeas": "Bu gün için henüz uygun bir etkinliğimiz yok.",
+    "privacyNote": "Plan, aile takviminizden cihazınızda oluşturulur. Mivora bunun için yeni bir şey kaydetmez.",
+    "ageChild": "Çocuk ({age})"
+  },
+  "spotEmail": {
+    "subject": "Yer açıldı: {title}",
+    "intro": "İyi haber! {date} tarihindeki „{title}“ için yine bir yer boş.",
+    "link": "Acele edin: {url}",
+    "note": "Bu e-postayı haber verilmesini istediğiniz için alıyorsunuz. Yerleri Mivora değil, sağlayıcı verir."
+  },
+  "help": {
+    "title": "Yardım ve danışmanlık",
+    "lead": "Mivora boş zaman için yardımcı olur. Para, çocuk eğitimi, sağlık veya zor zamanlarla ilgili sorular için ücretsiz kurumlar var. En önemlileri burada.",
+    "emergencyTitle": "Acil durumda",
+    "talkTitle": "Konuşmak iyi gelir",
+    "talkText": "Ücretsiz ve isimsiz, „sadece“ bir soru olsa bile. Çoğunlukla Almanca.",
+    "portalsTitle": "NRW'de bilgi ve danışmanlık",
+    "numbers": {
+      "emergency": "Acil çağrı: itfaiye ve ambulans",
+      "police": "Polis",
+      "doctorOnCall": "Nöbetçi doktor (gece, hafta sonu)",
+      "poison": "NRW zehir danışma hattı",
+      "kidsLine": "Nummer gegen Kummer: çocuk ve genç hattı",
+      "kidsLineHint": "Çocuklar ve gençler için",
+      "parentsLine": "Ebeveyn hattı (Elterntelefon)",
+      "parentsLineHint": "Anneler, babalar ve çocuk yetiştiren herkes için",
+      "violenceLine": "Kadına yönelik şiddet yardım hattı",
+      "violenceLineHint": "7/24, birçok dilde"
+    },
+    "portals": {
+      "familienportal": "Familienportal.NRW",
+      "familienportalText": "Ebeveyn parası, başvurular ve yakınınızdaki danışma merkezleri. Türkçe de mevcut.",
+      "fruehehilfen": "Frühe Hilfen NRW",
+      "fruehehilfenText": "Bebekli ve küçük çocuklu ailelere yerel destek."
+    },
+    "notConnected": "Mivora bu kurumlarla bağlantılı değildir. Bağlantılar başka web sitelerini açar.",
+    "easyLink": "Kolay Almanca ile Mivora (Leichte Sprache)"
+  },
+  "easy": {
+    "title": "Kolay Almanca (Leichte Sprache)",
+    "germanOnly": "Bu sayfa Almanca, kolay okunur dilde (Leichte Sprache) yazılmıştır.",
+    "helpLink": "Yardım ve danışmanlık"
+  },
+  "bring": {
+    "swimwear": "Mayo",
+    "towel": "Havlu",
+    "indoorShoes": "Ev ayakkabısı",
+    "gripSocks": "Kaydırmaz çorap",
+    "sportsClothes": "Spor kıyafeti",
+    "messyClothes": "Kirlenebilecek kıyafet",
+    "weatherClothes": "Hava koşullarına uygun kıyafet",
+    "sunProtection": "Güneş koruması",
+    "drink": "İçecek",
+    "snack": "Atıştırmalık",
+    "helmet": "Kask"
+  },
+  "stickers": {
+    "title": "Çıkartma albümü",
+    "intro": "Her geziden sonra bir çıkartma var. Kaç tane toplayacaksınız?",
+    "count": "{count, plural, =0 {Henüz çıkartma yok} one {# çıkartma toplandı} other {# çıkartma toplandı}}",
+    "whoseAlbum": "Kimin albümü?",
+    "everyone": "Herkes",
+    "askTitle": "Oradaydınız mı?",
+    "stick": "Evet! Çıkartmayı yapıştır",
+    "albumTitle": "Çıkartmalarım",
+    "stickerCount": "{count, plural, one {# çıkartma} other {# çıkartma}}",
+    "notYet": "henüz yok",
+    "badgesTitle": "Rozetler",
+    "badgeDone": "Başardın!",
+    "badge": {
+      "first": "İlk gezi",
+      "explorer": "Kâşif",
+      "allRounder": "Çok yönlü",
+      "superstar": "Süperstar"
+    },
+    "badgeHow": {
+      "first": "İlk çıkartmanı yapıştır.",
+      "explorer": "5 çıkartma topla.",
+      "allRounder": "3 farklı alandan 5 çıkartma.",
+      "superstar": "15 çıkartma topla."
+    },
+    "emptyHint": "Takvimde bir tarih planla. Bittikten sonra çıkartmanı buraya yapıştırabilirsin.",
+    "findSomething": "Bir şey bul",
+    "privacy": "Albüm bu cihazda kalır. Mivora bundan hiçbir şey kaydetmez.",
+    "pathsTitle": "Benim yolum",
+    "pathsIntro": "Uzun kurslar için: başardıklarını işaretle.",
+    "path": {
+      "swimming": {
+        "name": "Yüzme",
+        "water": "Su dostu",
+        "seepferdchen": "Seepferdchen (ilk rozet)",
+        "bronze": "Bronz",
+        "silver": "Gümüş",
+        "gold": "Altın"
+      },
+      "music": {
+        "name": "Müzik",
+        "firstSong": "İlk şarkı",
+        "playForFamily": "Aileye çaldım",
+        "firstConcert": "İlk sahne"
+      },
+      "team": {
+        "name": "Takım sporu",
+        "firstTraining": "İlk antrenman",
+        "firstGoal": "İlk gol",
+        "firstMatch": "İlk maç"
+      },
+      "stage": {
+        "name": "Sahne (dans ve tiyatro)",
+        "firstRehearsal": "İlk prova",
+        "firstPiece": "İlk dansı ya da metni öğrendim",
+        "firstShow": "İlk gösteri"
+      }
+    }
+  },
+  "prep": {
+    "title": "İlk sefere hazır",
+    "intro": "İlk seferde ne olacağına birlikte bakın. Bu, çocuğa cesaret verir.",
+    "cta": "İlk sefere hazır mısın?",
+    "ctaHint": "Çocuğunuz için kısa bir resimli hikâye ve önemli Almanca cümleler",
+    "storyRole": "Resimli hikâye",
+    "storyTitle": "İlk seferde ne olur?",
+    "readAloud": "Sesli oku",
+    "back": "Geri",
+    "next": "İleri",
+    "progress": "Sayfa {page} / {total}",
+    "toPhrases": "Cümlelere geç",
+    "phrasesTitle": "Önemli Almanca cümleler",
+    "phrasesIntro": "Bir cümleye dokun, dinle ve tekrar et!",
+    "phrasesNoVoice": "Bu cihazda Almanca okuma sesi yok. Cümleleri birlikte okuyun.",
+    "privacy": "Ses cihazın kendisinden gelir. İnternete hiçbir şey gönderilmez.",
+    "story": {
+      "arrive": "{district} semtindeki {venue} yerine gidiyoruz.",
+      "hello": "Orada biri bizi güler yüzle karşılar. Başka çocuklar da var, bazıları ilk kez geliyor.",
+      "bring": "Yanımda şunlar var: {items}.",
+      "quiet": "Burası sakin. Bana fazla gelirse mola verebilirim.",
+      "toilet": "Tuvalete gitmem ya da yardıma ihtiyacım olursa söylerim.",
+      "end": "Sonunda gurur duyarız ve birlikte eve gideriz."
+    },
+    "doing": {
+      "sports": "Hareket eder, oynar ve yeni şeyler deneriz. Herkes küçük adımlarla başlar.",
+      "music": "Şarkı söyler, el çırpar ve ses çıkarırız. Her ses serbest.",
+      "dance": "Müzikle dans eder ve hareketleri taklit ederiz.",
+      "arts": "Resim yapar, yoğurur ya da bir şeyler yaparız. Kirlenmek serbest.",
+      "stem": "Araştırır ve inşa ederiz. Soru sormak burada harika.",
+      "theatre": "İzleriz ya da katılırız. Gülmek serbest.",
+      "museum": "Heyecanlı şeylere bakarız. Bazılarına dokunulabilir, bazılarına dokunulmaz.",
+      "outdoors": "Dışarıda doğadayız, bitkileri ve hayvanları keşfederiz.",
+      "baby": "Oynar, şarkı söyler ve sarılırız. Annem ya da babam hep yanımdadır.",
+      "holidayCamp": "Neredeyse bütün gün birlikteyiz, çok oynarız ve birlikte yemek de yeriz."
+    },
+    "phrase": {
+      "hello": "Merhaba, benim adım …",
+      "new": "Bugün buraya ilk kez geldim.",
+      "toilet": "Tuvalete gidebilir miyim lütfen?",
+      "help": "Bana yardım eder misin lütfen?",
+      "notUnderstood": "Bunu anlamadım.",
+      "slowly": "Lütfen bir daha yavaşça söyler misin?",
+      "drink": "Susadım.",
+      "hurt": "Bir yerim acıyor.",
+      "pause": "Küçük bir molaya ihtiyacım var.",
+      "cantSwim": "Henüz yüzme bilmiyorum.",
+      "cold": "Üşüyorum.",
+      "turn": "Ben de deneyebilir miyim?",
+      "look": "Buna dokunabilir miyim?",
+      "mama": "Annem ya da babam ne zaman gelecek?",
+      "bye": "Hoşça kal, bir dahaki sefere!"
+    }
+  },
+  "vote": {
+    "title": "Aile meclisi",
+    "intro": "Ne yapacağınıza çocuklar oy verir. Elden ele dolaşan telefonda, gizlice.",
+    "cta": "Çocuklar oy versin",
+    "pickTitle": "2 ya da {max} fikir seç",
+    "fromSaved": "Kaydettiklerinden",
+    "fromIdeas": "Hafta sonu için fikirler",
+    "notEnough": "Bunun için en az iki fikir gerekiyor.",
+    "findSome": "Fikir bul",
+    "whoTitle": "Kim oy veriyor?",
+    "fewer": "Daha az çocuk",
+    "more": "Daha çok çocuk",
+    "voters": "{count, plural, one {# çocuk} other {# çocuk}}",
+    "start": "Oylamayı başlat",
+    "privacy": "Oylama bu telefonda kalır ve kaydedilmez.",
+    "kidAge": "Çocuk ({age})",
+    "kidN": "Çocuk {n}",
+    "turn": "Sıra sende, {name}!",
+    "othersLookAway": "Diğerleri bir an başka yere baksın.",
+    "ready": "Hazırım",
+    "question": "{name}, ne yapmak istersin?",
+    "voteFor": "Oy ver",
+    "thanks": "Teşekkürler, {name}!",
+    "passOn": "Telefonu bir sonrakine ver.",
+    "allDone": "Herkes oy verdi!",
+    "nextVoter": "Sıradaki: {name}",
+    "showResult": "Sonucu göster",
+    "winner": "Kazanan …",
+    "tie": "Berabere!",
+    "tieHint": "Şimdi büyükler karar verir.",
+    "votesCount": "{count, plural, =0 {oy yok} one {# oy} other {# oy}}",
+    "again": "Yeniden oyla"
   }
 }

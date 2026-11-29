@@ -31,7 +31,8 @@ function pushChange(list: ListName, op: "add" | "remove", value: string) {
   });
 }
 
-function createStringSetStore(key: string, list: ListName) {
+/** `list` null = device only (never sent to the family account). */
+function createStringSetStore(key: string, list: ListName | null) {
   let memory: string[] = EMPTY;
   let cache: { raw: string | null; ids: string[] } = { raw: null, ids: EMPTY };
   const listeners = new Set<() => void>();
@@ -75,7 +76,7 @@ function createStringSetStore(key: string, list: ListName) {
       const current = read();
       const has = current.includes(id);
       write(has ? current.filter((x) => x !== id) : [...current, id]);
-      pushChange(list, has ? "remove" : "add", id);
+      if (list) pushChange(list, has ? "remove" : "add", id);
     }, []);
     return { ids, toggle };
   }
@@ -85,6 +86,13 @@ function createStringSetStore(key: string, list: ListName) {
 
 const saved = createStringSetStore("kw.saved.v1", "saved");
 const planned = createStringSetStore("mv.planned.v1", "planned");
+
+/** Sticker album: planned keys the family confirmed "we were there". Device only, never synced. */
+const stickers = createStringSetStore("mv.stickers.v1", null);
+export const useStickers = stickers.useStore;
+/** Progress paths ("Mein Weg"): ticked milestones per child. Device only, never synced. */
+const paths = createStringSetStore("mv.paths.v1", null);
+export const usePaths = paths.useStore;
 
 /** Saved (hearted) activity ids. */
 export const useSavedIds = saved.useStore;

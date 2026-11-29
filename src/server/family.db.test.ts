@@ -13,7 +13,10 @@ import { adminStats, approveSubmission, createSubmission, listAllActivities, lis
 import { readPhoto, savePhoto } from "./photos";
 import { createReport, listOpenReports, resolveReport } from "./reports";
 import { createInquiry } from "./inquiries";
-import { confirmListing, sendRecheckRequests, sendTomorrowReminders, type OutgoingMail } from "./jobs";
+import { confirmListing, sendOccasionSuggestions, sendRecheckRequests, sendSpotAlerts, sendTomorrowReminders, type OutgoingMail } from "./jobs";
+import { cancelSpotAlert, openAlertTimes, requestSpotAlert } from "./spot-alerts";
+import { listFutureSessions, updateAvailability } from "./listings";
+import { buildDemoActivities } from "@/data/demo-activities";
 import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -31,6 +34,7 @@ describe.skipIf(!url)("accounts & family (database)", () => {
   });
   afterAll(() => db?.$disconnect());
   beforeEach(async () => {
+    await db.spotAlert.deleteMany();
     await db.inquiry.deleteMany();
     await db.report.deleteMany();
     await db.auditLog.deleteMany();
@@ -454,6 +458,35 @@ describe.skipIf(!url)("accounts & family (database)", () => {
       expect(await sendTomorrowReminders(db, send, "https://test.example", evening)).toBe(0);
     });
 
+    it("sends holiday ideas only to parents who opted in, once per occasion, at most weekly", async () => {
+      const anna = await signIn("anna@example.invalid");
+      await signIn("ben@example.invalid"); // never opted in
+      await db.user.update({ where: { id: anna.userId }, data: { occasionEmailsSince: new Date("2026-11-01T12:00:00Z") } });
+      await addChild(db, anna.userId, { nickname: "Maus", birthYear: 2020, interests: [] });
+      const now = new Date("2026-11-20T17:00:00Z");
+      const activities = buildDemoActivities(now);
+      const breaks = [
+        { id: "autumnBreak" as const, from: "2026-11-23", to: "2026-11-29" },
+        { id: "summerBreak" as const, from: "2026-11-24", to: "2026-11-29" },
+      ];
+      const mails: OutgoingMail[] = [];
+      const send = async (m: OutgoingMail) => {
+        mails.push(m);
+      };
+      expect(await sendOccasionSuggestions(db, send, "https://test.example", activities, now, breaks)).toBe(1);
+      expect(mails[0]!.to).toBe("anna@example.invalid");
+      expect(mails[0]!.subject).toContain("Herbstferien");
+      expect(mails[0]!.text).toContain("https://test.example/de/aktivitaet/");
+      expect(mails[0]!.text).toContain("https://test.example/de/profil");
+      // the second occasion waits: at most one such email a week
+      const nextDay = new Date("2026-11-21T17:00:00Z");
+      expect(await sendOccasionSuggestions(db, send, "https://test.example", activities, nextDay, breaks)).toBe(0);
+      // switching off stops it
+      await db.user.update({ where: { id: anna.userId }, data: { occasionEmailsSince: null } });
+      await db.occasionNotice.deleteMany();
+      expect(await sendOccasionSuggestions(db, send, "https://test.example", activities, now, breaks)).toBe(0);
+    });
+
     it("asks providers about stale listings, at most weekly; confirming resets it", async () => {
       const admin = await signIn(ADMIN);
       const r = parseSubmission(validSubmissionForm(), new Date("2026-11-17T12:00:00Z"));
@@ -473,6 +506,88 @@ describe.skipIf(!url)("accounts & family (database)", () => {
       expect(await sendRecheckRequests(db, send, "https://test.example", in10days)).toBe(0); // not again this week
       expect(await confirmListing(db, admin.userId, res.id, in10days)).toBe(true);
       expect(await sendRecheckRequests(db, send, "https://test.example", new Date("2026-12-05T12:00:00Z"))).toBe(0);
+    });
+  });
+
+  describe("free places and 'tell me when a place is free'", () => {
+    const ADMIN = "admin@example.invalid";
+    const now = new Date("2026-11-17T12:00:00Z");
+    beforeAll(() => {
+      process.env.ADMIN_EMAILS = ADMIN;
+    });
+
+    async function publishedListing() {
+      const admin = await signIn(ADMIN);
+      const r = parseSubmission(validSubmissionForm(), now);
+      if (!r.ok) throw new Error("bad form");
+      const res = await createSubmission(db, admin.userId, r.value, now, null, { id: admin.userId, email: ADMIN });
+      if (!res.ok) throw new Error("not created");
+      const sessions = await db.session.findMany({ where: { activityId: res.id }, orderBy: { startsAt: "asc" } });
+      return { admin, id: res.id, sessions };
+    }
+
+    it("stores practical info and discounts from the form", async () => {
+      const { id } = await publishedListing();
+      const a = await db.activity.findUniqueOrThrow({ where: { id } });
+      expect(a.amenities).toEqual(["changingTable", "toilets"]);
+      expect(a.discounts).toEqual(["koelnPass"]);
+      expect(a.transit).toBe("Haltestelle Teststraße");
+    });
+
+    it("parents can wait only for booked-out dates; an admin freeing a place emails them once", async () => {
+      const { admin, id, sessions } = await publishedListing();
+      const anna = await signIn("anna@example.invalid");
+      const first = sessions[0]!;
+      // Not booked out yet: no alert.
+      expect(await requestSpotAlert(db, anna.userId, id, first.startsAt.toISOString(), now)).toEqual({ ok: false, reason: "notFull" });
+
+      const me = { id: admin.userId, email: ADMIN };
+      expect(await updateAvailability(db, me, id, [{ sessionId: first.id, full: true, spotsLeft: null }], now)).toBe(1);
+      expect(await requestSpotAlert(db, anna.userId, id, first.startsAt.toISOString(), now)).toEqual({ ok: true });
+      expect(await requestSpotAlert(db, anna.userId, id, first.startsAt.toISOString(), now)).toEqual({ ok: true }); // harmless twice
+      expect((await openAlertTimes(db, anna.userId, id, now)).has(first.startsAt.getTime())).toBe(true);
+
+      const mails: OutgoingMail[] = [];
+      const send = async (m: OutgoingMail) => {
+        mails.push(m);
+      };
+      expect(await sendSpotAlerts(db, send, "https://test.example", now)).toBe(0); // still full
+
+      await updateAvailability(db, me, id, [{ sessionId: first.id, full: false, spotsLeft: 2 }], now);
+      expect(await sendSpotAlerts(db, send, "https://test.example", now)).toBe(1);
+      expect(mails[0]!.to).toBe("anna@example.invalid");
+      expect(mails[0]!.text).toContain("https://test.example/de/aktivitaet/");
+      expect(await sendSpotAlerts(db, send, "https://test.example", now)).toBe(0); // once only
+    });
+
+    it("only admins change free places; alerts are private and cleaned up after the date", async () => {
+      const { admin, id, sessions } = await publishedListing();
+      const ben = await signIn("ben@example.invalid");
+      await expect(updateAvailability(db, { id: ben.userId, email: "ben@example.invalid" }, id, [], now)).rejects.toThrow("forbidden");
+      await expect(listFutureSessions(db, { id: ben.userId, email: "ben@example.invalid" }, id, now)).rejects.toThrow("forbidden");
+
+      const anna = await signIn("anna@example.invalid");
+      const first = sessions[0]!;
+      await updateAvailability(db, { id: admin.userId, email: ADMIN }, id, [{ sessionId: first.id, full: true, spotsLeft: null }], now);
+      await requestSpotAlert(db, anna.userId, id, first.startsAt.toISOString(), now);
+      // Ben can't remove Anna's alert.
+      expect(await cancelSpotAlert(db, ben.userId, id, first.startsAt.toISOString())).toBe(false);
+      expect(await db.spotAlert.count()).toBe(1);
+      // After the date, the job deletes it without sending.
+      const after = new Date(first.endsAt.getTime() + 60_000);
+      expect(await sendSpotAlerts(db, async () => {}, "https://test.example", after)).toBe(0);
+      expect(await db.spotAlert.count()).toBe(0);
+    });
+
+    it("editing a listing keeps free-place info for dates that stay the same", async () => {
+      const { admin, id, sessions } = await publishedListing();
+      const me = { id: admin.userId, email: ADMIN };
+      await updateAvailability(db, me, id, [{ sessionId: sessions[0]!.id, full: false, spotsLeft: 3 }], now);
+      const r = parseSubmission(validSubmissionForm(), now);
+      if (!r.ok) throw new Error("bad form");
+      await updateSubmission(db, admin.userId, id, r.value, now, null, me, me);
+      const after = await db.session.findMany({ where: { activityId: id }, orderBy: { startsAt: "asc" } });
+      expect(after[0]!.spotsLeft).toBe(3);
     });
   });
 });

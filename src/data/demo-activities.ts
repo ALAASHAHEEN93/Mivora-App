@@ -3,12 +3,74 @@
  * Districts are real Köln Stadtteile; providers, addresses and prices are invented.
  * Session dates are generated relative to "now" so the demo never goes stale.
  */
-import type { Activity, LocalizedText, LanguageCode, Session } from "@/domain/types";
+import type { Activity, AmenityTag, BringTag, DiscountTag, LocalizedText, LanguageCode, Session } from "@/domain/types";
 import { addDays, berlinDate, weekday, TIME_ZONE } from "@/domain/time";
 import { DEMO_POLICIES, DEMO_TRANSLATIONS, type DemoPolicy } from "./demo-translations";
 import { DEMO_PHOTOS } from "./demo-photos";
+import { MORE_DEMO_SPECS, type DemoSpec } from "./demo-activities-more";
 
-const POLICY_BY_ID: Record<string, DemoPolicy> = { a4: "noSignup", a5: "dropIn", a11: "camp" };
+const POLICY_BY_ID: Record<string, DemoPolicy> = {
+  a4: "noSignup",
+  a5: "dropIn",
+  a11: "camp",
+  ...Object.fromEntries(MORE_DEMO_SPECS.filter((s) => s.policy).map((s) => [s.id, s.policy!])),
+};
+
+/**
+ * Practical info, Köln discounts and free places for some demo listings, so these features
+ * show in the demo. All invented, like the rest of the demo data.
+ * `spots`: by session index, a number = places left, "full" = booked out.
+ */
+const DEMO_EXTRAS: Record<string, { amenities?: AmenityTag[]; discounts?: DiscountTag[]; transit?: string; spots?: Record<number, number | "full"> }> = {
+  a1: { amenities: ["changingTable", "toilets", "pramParking"], discounts: ["koelnPass"], transit: "Haltestelle Demoplatz (Demo)", spots: { 0: 2, 1: "full" } },
+  a2: { amenities: ["toilets"], discounts: ["koelnPass", "butTeilhabe"], spots: { 0: 3 } },
+  a3: { amenities: ["toilets"], discounts: ["butTeilhabe"], transit: "Haltestelle Beispielstraße (Demo)" },
+  a4: { amenities: ["changingTable", "toilets", "pramParking"], transit: "Haltestelle Beispielstraße (Demo)" },
+  a5: { amenities: ["changingTable", "toilets", "pramParking"], discounts: ["koelnPass"] },
+  a6: { amenities: ["toilets", "parking"], discounts: ["koelnPass"], spots: { 0: 5 } },
+  a8: { amenities: ["toilets"], discounts: ["koelnPass", "butTeilhabe"] },
+  a9: { discounts: ["butTeilhabe"] },
+  a10: { amenities: ["changingTable", "toilets", "pramParking"], discounts: ["koelnPass"], transit: "Haltestelle Museumsplatz (Demo)" },
+  a11: { amenities: ["toilets", "parking"], discounts: ["koelnPass", "butTeilhabe"], spots: { 0: 4, 1: 4, 2: 4, 3: 4, 4: 4 } },
+  a13: { amenities: ["changingTable", "toilets", "parking"], discounts: ["butTeilhabe"], spots: { 0: "full", 1: "full", 2: 1 } },
+  a16: { discounts: ["butTeilhabe"] },
+  a21: { amenities: ["toilets"], discounts: ["koelnPass"], spots: { 0: 6, 1: 6, 2: 6, 3: 6, 4: 6 } },
+  a22: { amenities: ["changingTable", "toilets", "pramParking"] },
+  a32: { amenities: ["changingTable", "toilets", "pramParking"], discounts: ["koelnPass"] },
+};
+
+/** "What to bring" for some demo listings (invented, like the rest). */
+const DEMO_BRING: Record<string, BringTag[]> = {
+  a1: ["sportsClothes", "gripSocks", "drink"],
+  a2: ["messyClothes"],
+  a4: ["snack"],
+  a7: ["weatherClothes", "drink", "snack"],
+  a8: ["sportsClothes", "drink"],
+  a11: ["sportsClothes", "indoorShoes", "drink", "snack"],
+  a13: ["swimwear", "towel"],
+  a14: ["weatherClothes", "sunProtection", "drink"],
+  a16: ["sportsClothes", "drink"],
+  a21: ["messyClothes", "drink", "snack"],
+};
+
+function withExtras(activity: Activity): Activity {
+  const bring = DEMO_BRING[activity.id];
+  if (bring) activity = { ...activity, bring };
+  const extra = DEMO_EXTRAS[activity.id];
+  if (!extra) return activity;
+  const sessions = activity.sessions.map((s, i): Session => {
+    const spot = extra.spots?.[i];
+    if (spot === undefined) return s;
+    return spot === "full" ? { ...s, status: "full" } : { ...s, spotsLeft: spot };
+  });
+  return {
+    ...activity,
+    amenities: extra.amenities ?? [],
+    discounts: extra.discounts ?? [],
+    ...(extra.transit ? { transit: extra.transit } : {}),
+    sessions,
+  };
+}
 
 /** Adds the drafted translations and localized cancellation texts to a demo listing. */
 function withTranslations(activity: Activity): Activity {
@@ -75,6 +137,9 @@ export function buildDemoActivities(now: Date = new Date()): Activity[] {
     status: "published" as const,
     accessibility: [],
     accessibilitySource: "provider" as const,
+    amenities: [],
+    discounts: [],
+    bring: [],
     bookingMode: "external_link" as const,
     cancellationPolicy: CANCEL_STD,
     originalLocale: "de" as LanguageCode,
@@ -394,5 +459,37 @@ export function buildDemoActivities(now: Date = new Date()): Activity[] {
       accent: "coral",
     },
   ];
-  return list.map(withTranslations);
+
+  const more = MORE_DEMO_SPECS.map((spec: DemoSpec): Activity => {
+    const [district, lat, lng, venueName] = spec.venue;
+    const [providerId, providerName, verified] = spec.provider;
+    const sessions: Session[] = spec.weekly
+      ? spec.weekly.flatMap(([wd, start, end], i) => weekly(`${spec.id}-${i}`, today, wd, start, end))
+      : Array.from({ length: spec.campDays ?? 5 }, (_, i) => {
+          const d = addDays(nextWeekday(addDays(today, 35), 1), i);
+          return { id: `${spec.id}-camp-${i}`, startsAt: at(d, "09:00"), endsAt: at(d, "14:00"), status: "scheduled" as const };
+        });
+    return {
+      ...base,
+      id: spec.id,
+      slug: spec.slug,
+      categories: spec.categories,
+      ageMin: spec.ageMin,
+      ageMax: spec.ageMax,
+      price: spec.price,
+      languages: spec.languages,
+      setting: spec.setting,
+      accessibility: spec.accessibility ?? [],
+      accessibilitySource: spec.accessibilitySource ?? "provider",
+      bookingMode: spec.bookingMode ?? "external_link",
+      ...(spec.bookingMode === "inquiry" ? {} : { externalUrl: `https://example.org/demo/${spec.slug}` }),
+      content: Object.fromEntries(Object.entries(spec.content).map(([code, triple]) => [code, text(...triple)])),
+      provider: { id: providerId, name: providerName, verified },
+      venue: venue(district, lat, lng, venueName),
+      sessions,
+      accent: spec.accent,
+    };
+  });
+
+  return [...list, ...more].map(withTranslations).map(withExtras);
 }

@@ -16,7 +16,17 @@ describe("parseFilters", () => {
       language: "ar",
       setting: "indoor",
       accessibility: "wheelchair",
+      discount: undefined,
+      available: undefined,
+      familyTogether: undefined,
     });
+  });
+
+  it("parses the discount and free-places filters", () => {
+    const f = parseFilters({ ermaessigung: "koelnPass", frei: "1" });
+    expect(f.discount).toBe("koelnPass");
+    expect(f.available).toBe(true);
+    expect(parseFilters({ ermaessigung: "gold", frei: "yes" })).toMatchObject({ discount: undefined, available: undefined });
   });
 
   it("drops invalid or hostile values", () => {
@@ -42,5 +52,11 @@ describe("parseFilters", () => {
 
   it("counts active filters except search text", () => {
     expect(countActiveFilters(parseFilters({ q: "a", alter: "5", preis: "0" }))).toBe(2);
+  });
+
+  it("'all my children together' is only a flag; ages never come from the URL", () => {
+    expect(parseFilters({ zusammen: "1" }).familyTogether).toBe(true);
+    expect(parseFilters({ zusammen: "4,9" }).familyTogether).toBeUndefined();
+    expect(parseFilters({ kinder: "3,7" })).not.toHaveProperty("together");
   });
 });

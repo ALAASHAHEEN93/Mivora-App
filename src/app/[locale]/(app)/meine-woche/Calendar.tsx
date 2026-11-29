@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { EmptyArt } from "@/components/illustrations/EmptyArt";
 import { useLocale, useTranslations } from "next-intl";
 import type { Activity } from "@/domain/types";
 import {
@@ -14,15 +15,18 @@ import {
   type PlannedItem,
 } from "@/domain/calendar";
 import { searchActivities, upcomingSessions } from "@/domain/filters";
+import { indoorSwaps, isWeatherExposed, wetPlans } from "@/domain/rain-plan";
 import { addDays, berlinDate } from "@/domain/time";
-import { formatTime, intlLocale } from "@/domain/format";
+import { formatSessionStart, formatTime, intlLocale } from "@/domain/format";
 import { pickContent } from "@/domain/localize";
 import { useFamily, usePlanned } from "@/components/saved-store";
 import { childColor as colorAt } from "@/domain/children";
 import { ActivityCard } from "@/components/ActivityCard";
 import { ListingPicture } from "@/components/ListingPicture";
 import { PlanButton } from "@/components/PlanButton";
+import { ShareButton } from "@/components/ShareButton";
 import { Icon } from "@/components/Icon";
+import { Mascot } from "@/components/illustrations/Mascot";
 import { Link } from "@/i18n/navigation";
 
 type View = "week" | "month";
@@ -31,9 +35,23 @@ const dayOf = (iso: string) => berlinDate(new Date(iso));
 /** Noon UTC keeps Intl formatting on the right calendar day in any timezone. */
 const asDate = (isoDay: string) => new Date(`${isoDay}T12:00:00Z`);
 
-export function Calendar({ activities, today, nowIso, note }: { activities: Activity[]; today: string; nowIso: string; note?: React.ReactNode }) {
+export function Calendar({
+  activities,
+  today,
+  nowIso,
+  note,
+  rainyDays = [],
+}: {
+  activities: Activity[];
+  today: string;
+  nowIso: string;
+  note?: React.ReactNode;
+  /** Days with a rain forecast for Köln (next 7 days). */
+  rainyDays?: string[];
+}) {
   const t = useTranslations("calendar");
   const tf = useTranslations("family");
+  const ta = useTranslations("activity");
   const locale = useLocale();
   const now = useMemo(() => new Date(nowIso), [nowIso]);
   const fmt = (opts: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(intlLocale(locale), { ...opts, timeZone: "UTC" });
@@ -76,11 +94,15 @@ export function Calendar({ activities, today, nowIso, note }: { activities: Acti
     return s;
   }, [activities, now]);
 
+  const rainy = useMemo(() => new Set(rainyDays), [rainyDays]);
+  const wetDays = new Set(wetPlans(visible, byId, rainy).map((p) => dayOf(p.startsAt)));
   const dayPlanned = plannedByDay.get(selected) ?? [];
   const conflicts = findConflicts(dayPlanned, children.length > 0 ? childrenOf : undefined);
   // Children who are booked into two overlapping dates (named in the warning).
   const clashingKids = children.filter((c) => [...conflicts].filter((k) => childrenOf(k).includes(c.id)).length > 1).map((c) => childName(c.id));
   const plannedKeys = new Set(planned.map(encodePlanned));
+  const wetToday = wetPlans(dayPlanned, byId, rainy);
+  const swaps = wetToday.length > 0 && selected >= today ? indoorSwaps(activities, selected, now, plannedKeys, byId.get(wetToday[0]!.activityId)) : [];
   const ideas = searchActivities(activities, { day: selected }, now)
     .map((r) => ({ ...r, sessions: r.sessions.filter((s) => !plannedKeys.has(encodePlanned({ activityId: r.activity.id, startsAt: s.startsAt, endsAt: s.endsAt }))) }))
     .filter((r) => r.sessions.length > 0);
@@ -143,7 +165,7 @@ export function Calendar({ activities, today, nowIso, note }: { activities: Acti
         onClick={() => select(day)}
         aria-pressed={active}
         aria-current={isToday ? "date" : undefined}
-        aria-label={`${fmt({ weekday: "long", day: "numeric", month: "long" }).format(asDate(day))}, ${t("dayPlanned", { count: n })}`}
+        aria-label={`${fmt({ weekday: "long", day: "numeric", month: "long" }).format(asDate(day))}, ${t("dayPlanned", { count: n })}${wetDays.has(day) ? `, ${t("rainShort")}` : ""}`}
         className={`flex aspect-square w-full flex-col items-center justify-center gap-0.5 rounded-full text-base font-bold transition ${
           active
             ? "bg-primary text-on-primary shadow-[0_8px_18px_-6px_rgba(31,35,64,0.7)]"
@@ -151,7 +173,12 @@ export function Calendar({ activities, today, nowIso, note }: { activities: Acti
         } ${isToday && !active ? "ring-2 ring-accent" : ""}`}
       >
         {compact && <span className="text-[0.65rem] font-semibold opacity-80">{fmt({ weekday: "short" }).format(asDate(day))}</span>}
-        <span>{Number(day.slice(8, 10))}</span>
+        <span className="relative">
+          {Number(day.slice(8, 10))}
+          {wetDays.has(day) && (
+            <Icon name="umbrella" className={`absolute -end-3.5 -top-1.5 size-3.5 ${active ? "text-on-primary" : "text-accent"}`} />
+          )}
+        </span>
         {dots(day, active)}
       </button>
     );
@@ -182,6 +209,31 @@ export function Calendar({ activities, today, nowIso, note }: { activities: Acti
         >
           {t("today")}
         </button>
+      </div>
+
+      <div className="grid gap-3 sm:grid-cols-2">
+        <Link
+          href="/ferienplaner"
+          className="flex items-center gap-3 rounded-3xl bg-sun-100 px-4 py-3 font-bold shadow-[0_4px_14px_-8px_rgba(42,47,58,0.35)] hover:-translate-y-0.5"
+        >
+          <Icon name="sun" className="size-6 shrink-0 text-accent" />
+          <span className="flex flex-col">
+            {t("holidayPlanner")}
+            <span className="text-sm font-semibold text-muted">{t("holidayPlannerHint")}</span>
+          </span>
+          <Icon name="forward" className="ms-auto size-5" />
+        </Link>
+        <Link
+          href="/stickers"
+          className="flex items-center gap-3 rounded-3xl bg-lav-100 px-4 py-3 font-bold shadow-[0_4px_14px_-8px_rgba(42,47,58,0.35)] hover:-translate-y-0.5"
+        >
+          <Mascot className="size-7 shrink-0" />
+          <span className="flex flex-col">
+            {t("stickerAlbum")}
+            <span className="text-sm font-semibold text-muted">{t("stickerAlbumHint")}</span>
+          </span>
+          <Icon name="forward" className="ms-auto size-5" />
+        </Link>
       </div>
 
       <div role="group" aria-label={t("views")} className="grid grid-cols-2 rounded-full bg-surface p-1.5 shadow-[0_4px_14px_-8px_rgba(42,47,58,0.35)]">
@@ -303,8 +355,47 @@ export function Calendar({ activities, today, nowIso, note }: { activities: Acti
             </p>
           )}
 
+          {wetToday.length > 0 && (
+            <section aria-labelledby="rain-swap" className="flex flex-col gap-2 rounded-2xl bg-sun-100 px-4 py-3">
+              <h3 id="rain-swap" className="flex items-center gap-2 font-bold">
+                <Icon name="umbrella" className="size-5 shrink-0" />
+                {t("rainWarn")}
+              </h3>
+              {swaps.length > 0 ? (
+                <>
+                  <p className="text-sm">{t("rainSwapIntro")}</p>
+                  <ul className="flex flex-col gap-2">
+                    {swaps.map(({ activity, sessions }) => {
+                      const s0 = sessions[0]!;
+                      const { text, lang } = pickContent(activity, locale);
+                      return (
+                        <li key={activity.id} className="flex flex-wrap items-center gap-2 rounded-xl bg-surface px-3 py-2">
+                          <span className="flex min-w-0 flex-1 flex-col">
+                            <Link href={`/aktivitaet/${activity.slug}`} lang={lang} className="font-bold hover:underline">
+                              {text.title}
+                            </Link>
+                            <span className="text-sm text-muted">
+                              {formatTime(s0.startsAt, locale)}–{formatTime(s0.endsAt, locale)} · {activity.venue.district}
+                            </span>
+                          </span>
+                          <PlanButton item={{ activityId: activity.id, startsAt: s0.startsAt, endsAt: s0.endsAt }} label={text.title} />
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </>
+              ) : (
+                <p className="text-sm">{t("rainNoSwap")}</p>
+              )}
+              <p className="text-xs">{t("rainSource")}</p>
+            </section>
+          )}
+
           {dayPlanned.length === 0 ? (
-            <p className="rounded-2xl bg-surface px-4 py-3 text-muted shadow-[0_3px_10px_-6px_rgba(42,47,58,0.25)]">{t("nothingPlanned")}</p>
+            <div className="flex items-center gap-3 rounded-2xl bg-surface px-3 py-2 shadow-[0_3px_10px_-6px_rgba(42,47,58,0.25)]">
+              <EmptyArt kind="week" className="w-24 shrink-0" />
+              <p className="text-muted">{t("nothingPlanned")}</p>
+            </div>
           ) : (
             <ul className="flex flex-col gap-3">
               {dayPlanned.map((p) => {
@@ -327,6 +418,11 @@ export function Calendar({ activities, today, nowIso, note }: { activities: Acti
                       <p className="flex items-center gap-1 text-sm text-muted">
                         <Icon name="pin" className="size-4" /> {a.venue.district}
                       </p>
+                      {rainy.has(selected) && isWeatherExposed(a) && (
+                        <p className="inline-flex w-fit items-center gap-1 rounded-full bg-sun-100 px-2.5 py-0.5 text-sm font-bold">
+                          <Icon name="umbrella" className="size-4" /> {t("rainShort")}
+                        </p>
+                      )}
                       {children.length > 0 && (
                         <div role="group" aria-label={`${t("whoGoes")} ${text.title}`} className="mt-1 flex flex-wrap items-center gap-1.5">
                           <span className="text-xs font-bold text-muted">{t("whoGoes")}</span>
@@ -351,7 +447,15 @@ export function Calendar({ activities, today, nowIso, note }: { activities: Acti
                         </div>
                       )}
                     </div>
-                    <div className="flex items-center pe-3">
+                    <div className="flex flex-col items-center justify-center gap-2 pe-3">
+                      <ShareButton
+                        compact
+                        title={text.title}
+                        label={ta("inviteFriends")}
+                        text={ta("inviteText", { title: text.title, date: formatSessionStart(p.startsAt, locale) })}
+                        path={`/${locale}/aktivitaet/${a.slug}`}
+                        query={`termin=${encodeURIComponent(p.startsAt)}`}
+                      />
                       <PlanButton item={p} label={text.title} compact />
                     </div>
                   </li>

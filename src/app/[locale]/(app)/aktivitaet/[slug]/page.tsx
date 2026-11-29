@@ -10,10 +10,17 @@ import { SaveButton } from "@/components/SaveButton";
 import { ShareButton } from "@/components/ShareButton";
 import { PlanButton } from "@/components/PlanButton";
 import { Icon } from "@/components/Icon";
+import { Mascot } from "@/components/illustrations/Mascot";
 import { Link } from "@/i18n/navigation";
 import { buttonPrimary } from "@/components/ui";
 import { ReportProblem } from "@/components/ReportProblem";
 import { InquiryForm } from "@/components/InquiryForm";
+import { SpotBadge } from "@/components/SpotBadge";
+import { availability } from "@/domain/availability";
+import { accountsAvailable, getCurrentUser } from "@/server/auth/session";
+import { openAlertTimes } from "@/server/spot-alerts";
+import { getPrisma } from "@/data/db/client";
+import { spotAlertAction } from "./actions";
 
 export const revalidate = 300;
 
@@ -36,9 +43,9 @@ function Fact({ label, children }: { label: string; children: React.ReactNode })
   );
 }
 
-export default async function ActivityPage({ params, searchParams }: { params: Params; searchParams: Promise<{ neu?: string; meldung?: string; anfrage?: string }> }) {
+export default async function ActivityPage({ params, searchParams }: { params: Params; searchParams: Promise<{ neu?: string; meldung?: string; anfrage?: string; termin?: string; platz?: string }> }) {
   const { locale, slug } = await params;
-  const { neu, meldung, anfrage } = await searchParams;
+  const { neu, meldung, anfrage, termin, platz } = await searchParams;
   setRequestLocale(locale);
   const t = await getTranslations();
   const result = await activityRepository.findVisibleBySlug(slug);
@@ -46,8 +53,14 @@ export default async function ActivityPage({ params, searchParams }: { params: P
 
   const { activity, sessions } = result;
   const { text, lang, isFallback } = pickContent(activity, locale);
-  const shown = sessions.slice(0, 4);
+  // An invite link (?termin=…) points at one date: highlight it and make sure it is listed.
+  const invitedAt = termin && termin.length <= 40 && !Number.isNaN(Date.parse(termin)) ? Date.parse(termin) : null;
+  const invited = invitedAt !== null ? sessions.find((s) => Date.parse(s.startsAt) === invitedAt) : undefined;
+  const firstFour = sessions.slice(0, 4);
+  const shown = invited && !firstFour.includes(invited) ? [...firstFour.slice(0, 3), invited] : firstFour;
   const more = sessions.length - shown.length;
+  const user = await getCurrentUser();
+  const alertTimes = user && accountsAvailable() && activity.source.type !== "demo" ? await openAlertTimes(getPrisma(), user.id, activity.id) : new Set<number>();
   const { venue } = activity;
   // Provider listings only store the district centre, so search the street address instead.
   const mapUrl =
@@ -118,28 +131,85 @@ export default async function ActivityPage({ params, searchParams }: { params: P
       <div className="grid gap-6 md:grid-cols-[1fr_20rem]">
         <div className="flex flex-col gap-6">
           <section aria-labelledby="dates">
-            <h2 id="dates" className="mb-2 font-display text-2xl font-bold">
+            <h2 id="dates" className="mb-2 scroll-mt-24 font-display text-2xl font-bold">
               {t("activity.nextDates")}
             </h2>
+            <span id="termine" className="block scroll-mt-24" />
+            {invited && (
+              <p role="status" className="mb-3 flex items-start gap-2 rounded-2xl bg-lav-100 px-4 py-3 font-bold">
+                <Icon name="invite" className="mt-0.5 size-5 shrink-0" />
+                {t("activity.invitedBanner", { date: formatSessionStart(invited.startsAt, locale) })}
+              </p>
+            )}
+            {platz && (
+              <p role="status" className={`mb-3 rounded-2xl px-4 py-3 font-bold ${platz === "ok" || platz === "geloescht" ? "bg-teal-100" : "bg-sun-100"}`}>
+                {t(`activity.spotStatus.${["ok", "geloescht", "aus", "limit", "frei"].includes(platz) ? platz : "fehler"}`)}
+              </p>
+            )}
             <ul className="flex flex-col gap-2">
-              {shown.map((s) => (
-                <li key={s.id} className="flex flex-wrap items-center gap-2 rounded-2xl bg-surface px-4 py-3 shadow-[0_4px_14px_-8px_rgba(42,47,58,0.35)]">
-                  <Icon name="calendar" className="size-5 shrink-0 text-accent" />
-                  <time dateTime={s.startsAt} className="font-bold">
-                    {formatSessionStart(s.startsAt, locale)}
-                  </time>
-                  <span className="text-muted">– {formatTime(s.endsAt, locale)}</span>
-                  <span className="ms-auto">
-                    <PlanButton
-                      item={{ activityId: activity.id, startsAt: s.startsAt, endsAt: s.endsAt }}
-                      label={`${text.title}, ${formatSessionStart(s.startsAt, locale)}`}
-                    />
-                  </span>
-                </li>
-              ))}
+              {shown.map((s) => {
+                const state = availability(s);
+                const label = `${text.title}, ${formatSessionStart(s.startsAt, locale)}`;
+                const waiting = alertTimes.has(Date.parse(s.startsAt));
+                return (
+                  <li
+                    key={s.id}
+                    className={`flex flex-wrap items-center gap-2 rounded-2xl bg-surface px-4 py-3 shadow-[0_4px_14px_-8px_rgba(42,47,58,0.35)] ${s === invited ? "ring-4 ring-lav-500" : ""}`}
+                  >
+                    <Icon name="calendar" className="size-5 shrink-0 text-accent" />
+                    <time dateTime={s.startsAt} className="font-bold">
+                      {formatSessionStart(s.startsAt, locale)}
+                    </time>
+                    <span className="text-muted">– {formatTime(s.endsAt, locale)}</span>
+                    <SpotBadge state={state} />
+                    <span className="ms-auto flex items-center gap-2">
+                      <ShareButton
+                        compact
+                        title={text.title}
+                        label={t("activity.inviteFriends")}
+                        text={t("activity.inviteText", { title: text.title, date: formatSessionStart(s.startsAt, locale) })}
+                        query={`termin=${encodeURIComponent(s.startsAt)}`}
+                      />
+                      {state.kind === "full" ? (
+                        <form action={spotAlertAction}>
+                          <input type="hidden" name="locale" value={locale} />
+                          <input type="hidden" name="slug" value={activity.slug} />
+                          <input type="hidden" name="activityId" value={activity.id} />
+                          <input type="hidden" name="startsAt" value={s.startsAt} />
+                          <input type="hidden" name="op" value={waiting ? "cancel" : "add"} />
+                          <button
+                            type="submit"
+                            aria-label={`${waiting ? t("activity.spotAlertOn") : t("activity.spotAlert")}: ${label}`}
+                            className={`inline-flex min-h-10 items-center gap-1.5 rounded-full px-3.5 text-sm font-bold ${waiting ? "bg-primary text-on-primary" : "bg-sun-100 text-ink hover:-translate-y-0.5"}`}
+                          >
+                            <Icon name={waiting ? "check" : "bell"} className="size-4" />
+                            {waiting ? t("activity.spotAlertOn") : t("activity.spotAlert")}
+                          </button>
+                        </form>
+                      ) : (
+                        <PlanButton item={{ activityId: activity.id, startsAt: s.startsAt, endsAt: s.endsAt }} label={label} />
+                      )}
+                    </span>
+                  </li>
+                );
+              })}
             </ul>
             {more > 0 && <p className="mt-2 text-sm text-muted">{t("activity.moreDates", { count: more })}</p>}
           </section>
+
+          <Link
+            href={`/aktivitaet/${activity.slug}/vorbereiten`}
+            className="mv-press flex items-center gap-4 rounded-[1.75rem] bg-lav-100 p-4 shadow-[0_4px_14px_-8px_rgba(42,47,58,0.35)]"
+          >
+            <span aria-hidden="true" className="grid size-14 shrink-0 place-items-center rounded-full bg-surface">
+              <Mascot className="size-10" mood="wow" />
+            </span>
+            <span className="flex flex-col">
+              <span className="font-display text-lg font-bold">{t("prep.cta")}</span>
+              <span className="text-sm">{t("prep.ctaHint")}</span>
+            </span>
+            <Icon name="forward" className="ms-auto size-5 shrink-0" />
+          </Link>
 
           <section aria-labelledby="about">
             <h2 id="about" className="mb-2 font-display text-2xl font-bold">
@@ -149,6 +219,23 @@ export default async function ActivityPage({ params, searchParams }: { params: P
               {text.description}
             </p>
           </section>
+
+          {activity.bring.length > 0 && (
+            <section aria-labelledby="bring" className="rounded-3xl bg-sun-100 p-5">
+              <h2 id="bring" className="mb-2 font-display text-2xl font-bold">
+                {t("activity.bringLabel")}
+              </h2>
+              <ul className="flex flex-wrap gap-2">
+                {activity.bring.map((b) => (
+                  <li key={b} className="inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-1.5 font-bold">
+                    <Icon name="check" className="size-4 text-accent" />
+                    {t(`bring.${b}`)}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-2 text-sm">{t("activity.accessProvider")}</p>
+            </section>
+          )}
 
           <section aria-labelledby="cancel">
             <h2 id="cancel" className="mb-2 font-display text-2xl font-bold">
@@ -212,6 +299,35 @@ export default async function ActivityPage({ params, searchParams }: { params: P
                 </>
               )}
             </Fact>
+            {activity.discounts.length > 0 && (
+              <Fact label={t("activity.discountsLabel")}>
+                <ul className="flex flex-wrap gap-2">
+                  {activity.discounts.map((d) => (
+                    <li key={d} className="rounded-full bg-teal-100 px-3 py-1 text-sm font-bold">
+                      {t(`discount.${d}`)}
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-1 text-sm text-muted">{t("activity.discountsProvider")}</p>
+              </Fact>
+            )}
+            {(activity.amenities.length > 0 || activity.transit) && (
+              <Fact label={t("activity.practicalLabel")}>
+                {activity.amenities.length > 0 && (
+                  <ul className="list-inside list-disc">
+                    {activity.amenities.map((a) => (
+                      <li key={a}>{t(`amenity.${a}`)}</li>
+                    ))}
+                  </ul>
+                )}
+                {activity.transit && (
+                  <p className="mt-1">
+                    <span className="font-bold">{t("activity.transitLabel")}:</span> <span lang={activity.originalLocale}>{activity.transit}</span>
+                  </p>
+                )}
+                <p className="mt-1 text-sm text-muted">{t("activity.accessProvider")}</p>
+              </Fact>
+            )}
             <Fact label={t("activity.organizer")}>
               <p className="font-bold">{activity.provider.name}</p>
               <p className={`text-sm ${activity.provider.verified ? "text-teal-700" : "text-muted"}`}>

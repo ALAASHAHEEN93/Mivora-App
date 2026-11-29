@@ -1,5 +1,5 @@
 import type { ActivityFilters } from "./filters";
-import { ACCESSIBILITY_TAGS, CATEGORY_SLUGS, type LanguageCode } from "./types";
+import { ACCESSIBILITY_TAGS, CATEGORY_SLUGS, DISCOUNT_TAGS, type LanguageCode } from "./types";
 
 const DATE_KEYS = ["today", "tomorrow", "weekend", "week", "all"] as const;
 const LANGS: LanguageCode[] = ["de", "en", "ar", "tr", "uk", "fr", "es", "it", "pl"];
@@ -37,9 +37,14 @@ export function parseFilters(raw: Raw): ActivityFilters {
     language: oneOf(one(raw, "sprache"), LANGS),
     setting: oneOf(one(raw, "ort"), ["indoor", "outdoor"] as const),
     accessibility: oneOf(one(raw, "barrierefrei"), ACCESSIBILITY_TAGS),
+    discount: oneOf(one(raw, "ermaessigung"), DISCOUNT_TAGS),
+    available: one(raw, "frei") === "1" ? true : undefined,
+    // Only a flag in the URL: the children's ages come from the profile or the device cookie,
+    // so they never appear in links or server logs.
+    familyTogether: one(raw, "zusammen") === "1" ? true : undefined,
   };
 }
 
 export function countActiveFilters(f: ActivityFilters): number {
-  return Object.entries(f).filter(([k, v]) => k !== "q" && v !== undefined && v !== "all").length;
+  return Object.entries(f).filter(([k, v]) => k !== "q" && k !== "together" && v !== undefined && v !== "all").length;
 }

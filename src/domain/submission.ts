@@ -1,4 +1,17 @@
-import { ACCESSIBILITY_TAGS, CATEGORY_SLUGS, type AccessibilityTag, type CategorySlug, type LanguageCode, type Setting } from "./types";
+import {
+  ACCESSIBILITY_TAGS,
+  AMENITY_TAGS,
+  BRING_TAGS,
+  CATEGORY_SLUGS,
+  DISCOUNT_TAGS,
+  type AccessibilityTag,
+  type AmenityTag,
+  type BringTag,
+  type CategorySlug,
+  type DiscountTag,
+  type LanguageCode,
+  type Setting,
+} from "./types";
 import { addDays, berlinDate, berlinDateTime } from "./time";
 
 /** Köln's nine city districts (Stadtbezirke) with approximate centre points. */
@@ -30,6 +43,10 @@ export interface SubmissionInput {
   languages: LanguageCode[];
   setting: Setting;
   accessibility: AccessibilityTag[];
+  amenities: AmenityTag[];
+  discounts: DiscountTag[];
+  bring: BringTag[];
+  transit: string | null;
   venue: { name: string; street: string; postalCode: string; district: string; lat: number; lng: number };
   sessions: { startsAt: string; endsAt: string }[];
   bookingUrl: string | null;
@@ -98,6 +115,11 @@ export function parseSubmission(form: Form, now = new Date()): ParseResult {
     ACCESSIBILITY_TAGS.includes(a as AccessibilityTag),
   );
 
+  const amenities = [...new Set(form.getAll("amenities").map(clean))].filter((a): a is AmenityTag => AMENITY_TAGS.includes(a as AmenityTag));
+  const discounts = [...new Set(form.getAll("discounts").map(clean))].filter((d): d is DiscountTag => DISCOUNT_TAGS.includes(d as DiscountTag));
+  const bring = [...new Set(form.getAll("bring").map(clean))].filter((b): b is BringTag => BRING_TAGS.includes(b as BringTag));
+  const transit = text("transit", 2, 80, true) || null;
+
   const district = KOELN_DISTRICTS.find((d) => d.name === clean(form.get("district")));
   if (!district) errors.district = "required";
   const venueName = text("venueName", 2, 80);
@@ -154,6 +176,10 @@ export function parseSubmission(form: Form, now = new Date()): ParseResult {
       languages,
       setting,
       accessibility,
+      amenities,
+      discounts,
+      bring,
+      transit,
       venue: { name: venueName, street, postalCode, district: district!.name, lat: district!.lat, lng: district!.lng },
       sessions,
       bookingUrl,

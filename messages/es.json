@@ -69,6 +69,7 @@
     "rainToday": "Hoy llueve en Colonia – aquí tienes ideas bajo techo",
     "rainTomorrow": "Mañana lloverá en Colonia – aquí tienes ideas bajo techo",
     "rainEmpty": "Ahora mismo no hay actividades bajo techo para ese día.",
+    "rainForFamily": "Primero, lo que mejor encaja con tus hijos.",
     "weatherSource": "Datos meteorológicos: Deutscher Wetterdienst",
     "pickerTitle": "¿Qué hacemos hoy?",
     "pickerHint": "¡Pulsa el botón y déjate sorprender!",
@@ -81,7 +82,11 @@
     "moreTitle": "Más sobre Mivora",
     "aboutShort": "Sobre Mivora",
     "providersShort": "Para organizadores",
-    "pickerHintSoon": "Hoy ya no hay nada – ¡pulsa para una idea para los próximos días!"
+    "pickerHintSoon": "Hoy ya no hay nada – ¡pulsa para una idea para los próximos días!",
+    "togetherTitle": "Para todos juntos",
+    "togetherText": "Encaja a la vez para {names}",
+    "togetherEmpty": "Ahora mismo no hay nada que encaje para todos tus hijos a la vez.",
+    "ageShortName": "Niño/a ({age})"
   },
   "date": {
     "today": "Hoy",
@@ -139,7 +144,11 @@
     "mapConsentTitle": "¿Mostrar el mapa?",
     "mapConsentText": "El mapa se carga desde OpenStreetMap, que recibe tu dirección IP.",
     "mapLoad": "Cargar mapa",
-    "you": "Estás aquí"
+    "you": "Estás aquí",
+    "discount": "Descuento",
+    "anyDiscount": "Da igual",
+    "onlyFree": "Solo fechas con plazas libres",
+    "together": "Encaja para todos mis hijos juntos ({ages})"
   },
   "access": {
     "wheelchair": "Accesible en silla de ruedas",
@@ -182,7 +191,28 @@
     "notFound": "Esta actividad ya no está disponible.",
     "photoCredit": "Foto: {name} / Unsplash",
     "sourceProvider": "Enviado por el organizador, revisado por Mivora",
-    "photoByProvider": "Foto: {name}"
+    "photoByProvider": "Foto: {name}",
+    "amenitiesLabel": "En el lugar",
+    "discountsLabel": "Descuentos",
+    "discountsProvider": "Según el organizador. Muestra el justificante al inscribirte.",
+    "practicalLabel": "Información práctica",
+    "transitLabel": "Parada",
+    "invitedBanner": "Te han invitado a esta fecha: {date}. ¡Añádela a tu plan si venís!",
+    "inviteFriends": "Invitar a amigos",
+    "inviteText": "¿Os venís? {title} el {date}:",
+    "spotAlert": "Avísame si queda una plaza libre",
+    "spotAlertOn": "Te avisaremos",
+    "bookedOut": "Completo",
+    "fewSpots": "{count, plural, one {Solo queda # plaza} other {Solo quedan # plazas}}",
+    "spotStatus": {
+      "ok": "¡Hecho! Te escribiremos en cuanto quede una plaza libre.",
+      "geloescht": "De acuerdo, ya no te escribiremos sobre esta fecha.",
+      "aus": "Esta versión de prueba aún no tiene cuentas. Más adelante podrás pedir un aviso aquí.",
+      "limit": "Ya estás esperando muchas fechas. Borra primero algunas.",
+      "frei": "Buena noticia: esta fecha vuelve a tener plazas libres.",
+      "fehler": "No ha funcionado. Inténtalo de nuevo."
+    },
+    "bringLabel": "Traer"
   },
   "saved": {
     "title": "Guardados",
@@ -234,7 +264,16 @@
     "all": "Todos",
     "whoGoes": "¿Quién va?",
     "forChildren": "Para: {names}",
-    "conflictChild": "Atención: dos actividades a la vez para {names}."
+    "conflictChild": "Atención: dos actividades a la vez para {names}.",
+    "holidayPlanner": "Planificador de vacaciones",
+    "holidayPlannerHint": "¿Qué días de vacaciones siguen libres?",
+    "rainShort": "Se espera lluvia",
+    "rainWarn": "Se espera lluvia: ese día tienes algo planeado al aire libre.",
+    "rainSwapIntro": "¿Mejor bajo techo? Esto encaja ese día para las mismas edades:",
+    "rainNoSwap": "Lo sentimos, no tenemos una idea adecuada bajo techo para ese día.",
+    "rainSource": "Tiempo: servicio meteorológico alemán (vía Bright Sky), para Colonia.",
+    "stickerAlbum": "Álbum de pegatinas",
+    "stickerAlbumHint": "Una pegatina por cada salida"
   },
   "welcome": {
     "title": "Bienvenido a Mivora",
@@ -302,7 +341,11 @@
     "remindersTitle": "Recordatorios",
     "remindersText": "La tarde anterior te enviamos un correo con las actividades de mañana.",
     "remindersOn": "Recordatorios activados",
-    "remindersOff": "Recordatorios desactivados"
+    "remindersOff": "Recordatorios desactivados",
+    "occasionsTitle": "Ideas para fiestas y vacaciones",
+    "occasionsText": "Una semana antes de Navidad, carnaval, San Martín, Semana Santa o las vacaciones escolares, te enviamos ideas que encajan con tus hijos. Como máximo un correo por semana; puedes desactivarlo cuando quieras.",
+    "occasionsOn": "Ideas de fiestas activadas",
+    "occasionsOff": "Ideas de fiestas desactivadas"
   },
   "email": {
     "subject": "Tu código de Mivora: {code}",
@@ -403,7 +446,10 @@
     "currentPhoto": "Foto actual: elige una nueva abajo para sustituirla.",
     "staleQuestion": "¿Sigue vigente?",
     "confirmCurrent": "Sí, sigue vigente",
-    "confirmedDone": "¡Gracias! Tu anuncio está confirmado como vigente."
+    "confirmedDone": "¡Gracias! Tu anuncio está confirmado como vigente.",
+    "discountsHint": "Márcalo solo si de verdad aceptáis el KölnPass o el presupuesto de participación BuT.",
+    "transitLabel": "Parada más cercana (opcional)",
+    "transitHint": "Por ejemplo: KVB Neumarkt"
   },
   "admin": {
     "title": "Panel de administración",
@@ -431,7 +477,16 @@
     "allEmpty": "Aún no hay actividades.",
     "noUpcoming": "Sin fechas próximas",
     "saved": "Guardado – la actividad está pendiente de revisión.",
-    "expired": "Caducada"
+    "expired": "Caducada",
+    "spots": "Plazas",
+    "spotsTitle": "Plazas libres",
+    "spotsHint": "Indica cuántas plazas quedan o marca una fecha como completa. Cuando una fecha completa se libera, las familias en espera reciben un correo al instante.",
+    "spotsSaved": "Guardado. Se está avisando a las familias en espera.",
+    "spotsNothing": "No ha cambiado nada.",
+    "spotsNone": "No hay próximas fechas.",
+    "spotsLeftLabel": "Plazas libres",
+    "spotsFull": "Completo",
+    "spotsSave": "Guardar"
   },
   "system": {
     "notFoundTitle": "Vaya, esta página no existe",
@@ -571,5 +626,265 @@
     "footerText": "Escanea y lleva Mivora en tu móvil.",
     "qrAlt": "Código QR a la app Mivora",
     "previewAlt": "Mivora en un móvil: inicio"
+  },
+  "occasionEmail": {
+    "subject": {
+      "carnival": "Llega el carnaval 🎉 Ideas para vosotros",
+      "easter": "Llega la Pascua 🐣 Ideas para vosotros",
+      "halloween": "Llega Halloween 🎃 Ideas para vosotros",
+      "stMartin": "Llega San Martín 🏮 Ideas para vosotros",
+      "nikolaus": "Llega San Nicolás 🎁 Ideas para vosotros",
+      "christmas": "Llega la Navidad 🎄 Ideas para vosotros",
+      "easterBreak": "Llegan las vacaciones de Pascua ☀️ Ideas para vosotros",
+      "summerBreak": "Llegan las vacaciones de verano ☀️ Ideas para vosotros",
+      "autumnBreak": "Llegan las vacaciones de otoño 🍂 Ideas para vosotros",
+      "christmasBreak": "Llegan las vacaciones de Navidad ❄️ Ideas para vosotros"
+    },
+    "intro": "¡Hola! Para {dates} hemos encontrado estas ideas para tu familia:",
+    "more": "Más ideas: {url}",
+    "optOut": "Recibes este correo porque activaste las ideas de fiestas. Puedes desactivarlas en tu perfil: {url}"
+  },
+  "amenity": {
+    "changingTable": "Cambiador de bebé",
+    "toilets": "Aseos",
+    "pramParking": "Sitio para cochecitos",
+    "parking": "Aparcamiento"
+  },
+  "discount": {
+    "koelnPass": "KölnPass",
+    "butTeilhabe": "Bildung und Teilhabe (BuT, paquete de educación y participación)"
+  },
+  "holiday": {
+    "title": "Planificador de vacaciones",
+    "intro": "Para madres y padres que trabajan: elige los días de vacaciones escolares y cuántas horas de cuidado necesitáis al día. Mivora muestra qué días siguen libres para cada niño y sugiere actividades de vacaciones adecuadas.",
+    "whenTitle": "¿Cuándo son las vacaciones?",
+    "break": {
+      "easterBreak": "Vacaciones de Pascua",
+      "summerBreak": "Vacaciones de verano",
+      "autumnBreak": "Vacaciones de otoño",
+      "christmasBreak": "Vacaciones de Navidad"
+    },
+    "nextWeek": "La semana que viene",
+    "nextTwoWeeks": "Las próximas 2 semanas",
+    "from": "Desde",
+    "to": "Hasta",
+    "needLabel": "Cuidado por día",
+    "needHours": "{count, plural, one {# hora} other {# horas}}",
+    "badRange": "Elige un periodo a partir de hoy, con «Hasta» después de «Desde».",
+    "tooLong": "Mostramos las primeras {count} semanas.",
+    "breaksSoon": "Pronto añadiremos las fechas oficiales de vacaciones escolares de NRW. Mientras tanto, elige tú los días.",
+    "summaryTitle": "Resumen: {range}",
+    "family": "Familia",
+    "covered": "{covered} de {total} días cubiertos",
+    "gapsLeft": "{count, plural, one {Queda # día libre} other {Quedan # días libres}}",
+    "noKidsHint": "Con perfiles de niños verás lo que falta para cada uno.",
+    "addKids": "Añadir niños",
+    "daysLabel": "Días de vacaciones",
+    "dayCovered": "{name}: {hours} h",
+    "dayGap": "{name}: libre ({hours} h)",
+    "ideasTitle": "Encaja este día:",
+    "camp": "Programa de vacaciones",
+    "planFor": "Planificar para {name}",
+    "noIdeas": "Todavía no tenemos una oferta adecuada para este día.",
+    "privacyNote": "El plan se crea en tu dispositivo a partir de tu calendario familiar. Mivora no guarda nada nuevo para ello.",
+    "ageChild": "Niño/a ({age})"
+  },
+  "spotEmail": {
+    "subject": "Plaza libre: {title}",
+    "intro": "¡Buena noticia! Vuelve a haber una plaza libre en «{title}» el {date}.",
+    "link": "Date prisa: {url}",
+    "note": "Recibes este correo porque pediste un aviso. Las plazas las asigna el organizador, no Mivora."
+  },
+  "help": {
+    "title": "Ayuda y asesoramiento",
+    "lead": "Mivora te ayuda con el tiempo libre. Para preguntas sobre dinero, crianza, salud o momentos difíciles hay servicios gratuitos. Estos son los más importantes.",
+    "emergencyTitle": "En caso de emergencia",
+    "talkTitle": "Hablar ayuda",
+    "talkText": "Gratis y anónimo, aunque sea «solo» una pregunta. Sobre todo en alemán.",
+    "portalsTitle": "Información y asesoramiento en NRW",
+    "numbers": {
+      "emergency": "Emergencias: bomberos y ambulancia",
+      "police": "Policía",
+      "doctorOnCall": "Médico de guardia (noches, fines de semana)",
+      "poison": "Centro de toxicología NRW",
+      "kidsLine": "Nummer gegen Kummer: teléfono para niños y jóvenes",
+      "kidsLineHint": "Para niños y adolescentes",
+      "parentsLine": "Teléfono para madres y padres (Elterntelefon)",
+      "parentsLineHint": "Para madres, padres y todas las personas que crían",
+      "violenceLine": "Línea de ayuda contra la violencia hacia las mujeres",
+      "violenceLineHint": "Día y noche, en muchos idiomas"
+    },
+    "portals": {
+      "familienportal": "Familienportal.NRW",
+      "familienportalText": "Prestación parental, solicitudes y centros de asesoramiento cerca de ti. También en otros idiomas.",
+      "fruehehilfen": "Frühe Hilfen NRW",
+      "fruehehilfenText": "Apoyo local para familias con bebés y niños pequeños."
+    },
+    "notConnected": "Mivora no está vinculado a estos servicios. Los enlaces abren otras webs.",
+    "easyLink": "Mivora en alemán fácil (Leichte Sprache)"
+  },
+  "easy": {
+    "title": "Alemán fácil (Leichte Sprache)",
+    "germanOnly": "Esta página está en alemán, escrita en lenguaje fácil de leer (Leichte Sprache).",
+    "helpLink": "Ayuda y asesoramiento"
+  },
+  "bring": {
+    "swimwear": "Bañador",
+    "towel": "Toalla",
+    "indoorShoes": "Zapatillas de interior",
+    "gripSocks": "Calcetines antideslizantes",
+    "sportsClothes": "Ropa de deporte",
+    "messyClothes": "Ropa que se pueda manchar",
+    "weatherClothes": "Ropa para el tiempo",
+    "sunProtection": "Protección solar",
+    "drink": "Algo de beber",
+    "snack": "Merienda",
+    "helmet": "Casco"
+  },
+  "stickers": {
+    "title": "Álbum de pegatinas",
+    "intro": "Cada salida da una pegatina. ¿Cuántas vais a coleccionar?",
+    "count": "{count, plural, =0 {Aún no hay pegatinas} one {# pegatina conseguida} other {# pegatinas conseguidas}}",
+    "whoseAlbum": "¿De quién es el álbum?",
+    "everyone": "Todos",
+    "askTitle": "¿Estuvisteis allí?",
+    "stick": "¡Sí! Pegar la pegatina",
+    "albumTitle": "Mis pegatinas",
+    "stickerCount": "{count, plural, one {# pegatina} other {# pegatinas}}",
+    "notYet": "todavía ninguna",
+    "badgesTitle": "Insignias",
+    "badgeDone": "¡Conseguido!",
+    "badge": {
+      "first": "Primera salida",
+      "explorer": "Explorador",
+      "allRounder": "Todoterreno",
+      "superstar": "Superestrella"
+    },
+    "badgeHow": {
+      "first": "Pega tu primera pegatina.",
+      "explorer": "Consigue 5 pegatinas.",
+      "allRounder": "5 pegatinas de 3 áreas distintas.",
+      "superstar": "Consigue 15 pegatinas."
+    },
+    "emptyHint": "Planea una fecha en el calendario. Cuando pase, podrás pegar aquí tu pegatina.",
+    "findSomething": "Buscar algo",
+    "privacy": "El álbum se queda en este dispositivo. Mivora no guarda nada de él.",
+    "pathsTitle": "Mi camino",
+    "pathsIntro": "Para cursos largos: marca lo que ya has conseguido.",
+    "path": {
+      "swimming": {
+        "name": "Natación",
+        "water": "Amigo del agua",
+        "seepferdchen": "Seepferdchen (primera insignia)",
+        "bronze": "Bronce",
+        "silver": "Plata",
+        "gold": "Oro"
+      },
+      "music": {
+        "name": "Música",
+        "firstSong": "Primera canción",
+        "playForFamily": "Tocado para la familia",
+        "firstConcert": "Primera actuación"
+      },
+      "team": {
+        "name": "Deporte de equipo",
+        "firstTraining": "Primer entrenamiento",
+        "firstGoal": "Primer gol",
+        "firstMatch": "Primer partido"
+      },
+      "stage": {
+        "name": "Escenario (danza y teatro)",
+        "firstRehearsal": "Primer ensayo",
+        "firstPiece": "Primer baile o texto aprendido",
+        "firstShow": "Primera función"
+      }
+    }
+  },
+  "prep": {
+    "title": "Listos para la primera vez",
+    "intro": "Mirad juntos lo que pasará la primera vez. Así tu hijo se siente valiente.",
+    "cta": "¿Listos para la primera vez?",
+    "ctaHint": "Un cuento corto con imágenes y frases útiles en alemán para tu hijo",
+    "storyRole": "Cuento con imágenes",
+    "storyTitle": "¿Qué pasa la primera vez?",
+    "readAloud": "Leer en voz alta",
+    "back": "Atrás",
+    "next": "Siguiente",
+    "progress": "Página {page} de {total}",
+    "toPhrases": "A las frases",
+    "phrasesTitle": "Frases útiles en alemán",
+    "phrasesIntro": "Toca una frase para escucharla. ¡Repítela!",
+    "phrasesNoVoice": "Este dispositivo no tiene voz alemana para leer. Leed las frases juntos.",
+    "privacy": "La voz sale del propio dispositivo. No se envía nada a internet.",
+    "story": {
+      "arrive": "Vamos a {venue}, en {district}.",
+      "hello": "Allí alguien nos saluda con cariño. Hay más niños, algunos también por primera vez.",
+      "bring": "Llevo conmigo: {items}.",
+      "quiet": "Aquí hay calma. Si es demasiado para mí, puedo descansar.",
+      "toilet": "Si tengo que ir al baño o necesito ayuda, lo digo.",
+      "end": "Al final estamos orgullosos y volvemos juntos a casa."
+    },
+    "doing": {
+      "sports": "Nos movemos, jugamos y probamos cosas nuevas. Todos empiezan poco a poco.",
+      "music": "Cantamos, damos palmas y hacemos sonidos. Todos los sonidos valen.",
+      "dance": "Bailamos con música e imitamos movimientos.",
+      "arts": "Pintamos, moldeamos o hacemos manualidades. Se puede uno manchar.",
+      "stem": "Investigamos y construimos. Aquí hacer preguntas es genial.",
+      "theatre": "Miramos o participamos. Se vale reír.",
+      "museum": "Miramos cosas emocionantes. Algunas se pueden tocar y otras no.",
+      "outdoors": "Estamos fuera, en la naturaleza, y descubrimos plantas y animales.",
+      "baby": "Jugamos, cantamos y nos abrazamos. Mamá o papá está todo el tiempo.",
+      "holidayCamp": "Estamos juntos casi todo el día, jugamos mucho y también comemos juntos."
+    },
+    "phrase": {
+      "hello": "Hola, me llamo …",
+      "new": "Hoy es mi primera vez aquí.",
+      "toilet": "¿Puedo ir al baño, por favor?",
+      "help": "¿Me ayudas, por favor?",
+      "notUnderstood": "No lo he entendido.",
+      "slowly": "¿Puedes decirlo otra vez despacio, por favor?",
+      "drink": "Tengo sed.",
+      "hurt": "Me duele algo.",
+      "pause": "Necesito un pequeño descanso.",
+      "cantSwim": "Todavía no sé nadar.",
+      "cold": "Tengo frío.",
+      "turn": "¿Puedo probar yo también?",
+      "look": "¿Puedo tocar esto?",
+      "mama": "¿Cuándo viene mi mamá o mi papá?",
+      "bye": "¡Adiós, hasta la próxima!"
+    }
+  },
+  "vote": {
+    "title": "Consejo familiar",
+    "intro": "Los niños votan qué vais a hacer. En secreto, con el móvil que va pasando de mano en mano.",
+    "cta": "Que voten los niños",
+    "pickTitle": "Elige 2 o {max} ideas",
+    "fromSaved": "De tu lista de guardados",
+    "fromIdeas": "Ideas para el fin de semana",
+    "notEnough": "Hacen falta al menos dos ideas.",
+    "findSome": "Buscar ideas",
+    "whoTitle": "¿Quién vota?",
+    "fewer": "Menos niños",
+    "more": "Más niños",
+    "voters": "{count, plural, one {# niño} other {# niños}}",
+    "start": "Empezar la votación",
+    "privacy": "La votación se queda en este móvil y no se guarda.",
+    "kidAge": "Niño/a ({age})",
+    "kidN": "Niño/a {n}",
+    "turn": "¡Le toca a {name}!",
+    "othersLookAway": "Los demás miran a otro lado un momento.",
+    "ready": "Estoy listo",
+    "question": "{name}, ¿qué te gustaría hacer?",
+    "voteFor": "Votar por",
+    "thanks": "¡Gracias, {name}!",
+    "passOn": "Pasa el móvil.",
+    "allDone": "¡Todos han votado!",
+    "nextVoter": "Ahora le toca a {name}",
+    "showResult": "Ver el resultado",
+    "winner": "Y el ganador es …",
+    "tie": "¡Empate!",
+    "tieHint": "Ahora deciden los mayores.",
+    "votesCount": "{count, plural, =0 {ningún voto} one {# voto} other {# votos}}",
+    "again": "Votar otra vez"
   }
 }

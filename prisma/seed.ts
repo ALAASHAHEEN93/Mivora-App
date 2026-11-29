@@ -56,6 +56,10 @@ async function main() {
         setting: a.setting,
         accessibility: a.accessibility,
         accessibilitySource: a.accessibilitySource,
+        amenities: a.amenities,
+        discounts: a.discounts,
+        bring: a.bring,
+        transit: a.transit ?? null,
         bookingMode: a.bookingMode,
         externalUrl: a.externalUrl ?? null,
         cancellationPolicy: a.cancellationPolicy,
@@ -77,7 +81,7 @@ async function main() {
           ),
         },
         sessions: {
-          create: a.sessions.map((s) => ({ startsAt: new Date(s.startsAt), endsAt: new Date(s.endsAt), status: s.status })),
+          create: a.sessions.map((s) => ({ startsAt: new Date(s.startsAt), endsAt: new Date(s.endsAt), status: s.status, spotsLeft: s.spotsLeft ?? null })),
         },
       },
     });

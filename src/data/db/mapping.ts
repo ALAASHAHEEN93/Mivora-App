@@ -35,6 +35,10 @@ export function toDomain(row: ActivityRow): D.Activity {
     setting: row.setting as D.Setting,
     accessibility: row.accessibility as D.AccessibilityTag[],
     accessibilitySource: row.accessibilitySource as D.Activity["accessibilitySource"],
+    amenities: row.amenities as D.AmenityTag[],
+    discounts: row.discounts as D.DiscountTag[],
+    bring: row.bring as D.BringTag[],
+    ...(row.transit ? { transit: row.transit } : {}),
     bookingMode: row.bookingMode as D.Activity["bookingMode"],
     ...(row.externalUrl ? { externalUrl: row.externalUrl } : {}),
     cancellationPolicy: row.cancellationPolicy,
@@ -52,7 +56,13 @@ export function toDomain(row: ActivityRow): D.Activity {
     },
     sessions: [...row.sessions]
       .sort((a, b) => a.startsAt.getTime() - b.startsAt.getTime())
-      .map((s) => ({ id: s.id, startsAt: toBerlinIso(s.startsAt), endsAt: toBerlinIso(s.endsAt), status: s.status })),
+      .map((s) => ({
+        id: s.id,
+        startsAt: toBerlinIso(s.startsAt),
+        endsAt: toBerlinIso(s.endsAt),
+        status: s.status,
+        ...(s.spotsLeft !== null ? { spotsLeft: s.spotsLeft } : {}),
+      })),
     source: { type: row.sourceType as D.SourceType, reference: row.sourceReference },
     lastVerifiedAt: row.lastVerifiedAt.toISOString(),
     expiresAt: row.expiresAt.toISOString(),

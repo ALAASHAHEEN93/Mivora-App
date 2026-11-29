@@ -49,3 +49,14 @@ export async function sendInquiryEmail(input: {
     text: lines.join("\n"),
   });
 }
+
+/** Sender for the job functions in server/jobs.ts when they run inside the app (e.g. after an admin frees a place). */
+export function appMailer(): ((m: { to: string; subject: string; text: string }) => Promise<void>) | null {
+  const url = process.env.SMTP_URL;
+  const from = process.env.EMAIL_FROM;
+  if (!url || !from) return null;
+  const transport = nodemailer.createTransport(url);
+  return async (m) => {
+    await transport.sendMail({ from, to: m.to, subject: m.subject, text: m.text });
+  };
+}

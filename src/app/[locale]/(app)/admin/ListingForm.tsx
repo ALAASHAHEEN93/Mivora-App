@@ -2,7 +2,7 @@
 
 import { useActionState, useEffect, useId, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { ACCESSIBILITY_TAGS, CATEGORY_SLUGS } from "@/domain/types";
+import { ACCESSIBILITY_TAGS, AMENITY_TAGS, BRING_TAGS, CATEGORY_SLUGS, DISCOUNT_TAGS } from "@/domain/types";
 import { KOELN_DISTRICTS, MAX_REPEAT_WEEKS } from "@/domain/submission";
 import { localeNames, locales } from "@/i18n/routing";
 import { submitListing, type SubmitState } from "./listing-actions";
@@ -238,6 +238,46 @@ export function ListingForm({
               ))}
             </div>
           </div>
+          <div className="flex flex-col gap-2" role="group" aria-labelledby={`${uid}-amen`}>
+            <span id={`${uid}-amen`} className="font-bold">
+              {t("activity.amenitiesLabel")}
+            </span>
+            <div className="flex flex-wrap gap-2">
+              {AMENITY_TAGS.map((a) => (
+                <label key={a} className={chip}>
+                  <input type="checkbox" name="amenities" value={a} defaultChecked={many("amenities").includes(a)} className="size-4 accent-[var(--kw-primary)]" />
+                  {t(`amenity.${a}`)}
+                </label>
+              ))}
+            </div>
+          </div>
+          <div className="flex flex-col gap-2" role="group" aria-labelledby={`${uid}-disc`}>
+            <span id={`${uid}-disc`} className="font-bold">
+              {t("activity.discountsLabel")}
+            </span>
+            <div className="flex flex-wrap gap-2">
+              {DISCOUNT_TAGS.map((d) => (
+                <label key={d} className={chip}>
+                  <input type="checkbox" name="discounts" value={d} defaultChecked={many("discounts").includes(d)} className="size-4 accent-[var(--kw-primary)]" />
+                  {t(`discount.${d}`)}
+                </label>
+              ))}
+            </div>
+            <p className="text-sm text-muted">{t("provider.discountsHint")}</p>
+          </div>
+          <div className="flex flex-col gap-2" role="group" aria-labelledby={`${uid}-bring`}>
+            <span id={`${uid}-bring`} className="font-bold">
+              {t("activity.bringLabel")}
+            </span>
+            <div className="flex flex-wrap gap-2">
+              {BRING_TAGS.map((b) => (
+                <label key={b} className={chip}>
+                  <input type="checkbox" name="bring" value={b} defaultChecked={many("bring").includes(b)} className="size-4 accent-[var(--kw-primary)]" />
+                  {t(`bring.${b}`)}
+                </label>
+              ))}
+            </div>
+          </div>
         </>,
       )}
 
@@ -263,6 +303,7 @@ export function ListingForm({
             <input id={`${uid}-postalCode`} name="postalCode" inputMode="numeric" maxLength={5} defaultValue={one("postalCode")} dir="ltr" className={field} {...a11y("postalCode")} />
             <Err k="postalCode" />
           </div>
+          {text("transit", t("provider.transitLabel"), { max: 80, hint: t("provider.transitHint") })}
         </>,
       )}
 

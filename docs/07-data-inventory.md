@@ -12,9 +12,11 @@ Status: factual list of what the code does today (2026-11-17). **This is not a p
 | Child profile: optional nickname, birth year, interests | Parent's children | Age-fitting suggestions, per-child calendar | Typed in by parent | Editable in Profil; deleted with account |
 | Saved activities, planned dates, which child goes | Parent | Sync across devices, reminders | Parent's taps | Removable anytime; deleted with account |
 | Reminder setting, "reminder sent" times | Parent | Evening-before reminder email | Setting in Profil | Deleted with account |
+| "Tell me when a place is free": activity, date, when asked, when sent | Parent | One email when a booked-out date has a free place again | "Platz frei? Sag mir Bescheid" button | Removable by tapping again; deleted after the date, and with the account; in the data export |
+| Holiday-ideas opt-in time, which holiday emails were sent and when | Parent | Opt-in holiday idea emails (proof of consent; once per occasion, at most weekly) | Switch in Profil, off by default | Switching off clears the opt-in; all deleted with account |
 | Booking requests: preferred date, optional child age, message | Parent → provider | Forwarded to the provider by email (Reply-To = parent) | Request form, with explicit consent checkbox | Deleted with parent account; retention period still to decide |
 | Problem reports: reason, optional note, optional reporter | Anyone | Fixing wrong listings | Report form | Retention still to decide |
-| Provider listings: organisation, venue address, dates, texts, booking link, terms, optional photo | Provider | Publishing the activity | Provider form | Until deleted/archived; photo deleted when declined |
+| Provider listings: organisation, venue address, dates, free places, texts, booking link, terms, KölnPass/BuT, practical info, nearest stop, optional photo | Provider | Publishing the activity | Provider form | Until deleted/archived; photo deleted when declined |
 | Audit log: who submitted / approved / edited / confirmed which listing | Provider / admin | Accountability for published content | Automatic | Retention still to decide |
 
 Not collected: children's real names, birthdays, family photos, health data, payment data, precise location.
@@ -29,6 +31,9 @@ Not collected: children's real names, birthdays, family photos, health data, pay
 | `mv_login_email` | Cookie, httpOnly, 10 min | Email between "send code" and "enter code" |
 | `NEXT_LOCALE` | Cookie | Language |
 | `kw.saved.v1`, `mv.planned.v1`, `mv.syncedAccount.v1` | localStorage | Saved / planned lists and which account they synced with |
+| `mv.paths.v1` | localStorage | Sticker album "Mein Weg": ticked course milestones per child (child id or "all"). Never sent to the server, not synced |
+| Family vote (Familienrat) | Browser memory | The children's votes, only while the vote runs; nothing stored |
+| `mv.stickers.v1` | localStorage | Sticker album: which past planned dates the family confirmed ("Wir waren da"). Never sent to the server, not synced |
 | `mv.mapConsent.v1` | localStorage | Parent agreed to load the OpenStreetMap map |
 | "Near me" position | Browser memory | Sorting by distance; never sent to the server |
 
@@ -39,9 +44,11 @@ All cookies are functional. There is no analytics or advertising tracking.
 | Who | When | What they receive |
 |---|---|---|
 | Hosting provider (planned: German cloud server) | Always | All data above (processor, needs a DPA/AVV) |
-| Email provider (planned: EU SMTP service) | Sign-in codes, booking requests, reminders, "still current?" | Recipient address and email content (processor, needs a DPA/AVV) |
+| Email provider (planned: EU SMTP service) | Sign-in codes, booking requests, reminders, "still current?", holiday ideas, "a place is free" | Recipient address and email content (processor, needs a DPA/AVV) |
 | OpenStreetMap tile servers | Only after the parent taps "Karte laden" | Parent's IP address and the map area viewed |
 | Unsplash | Demo photos only, fetched by our server | Nothing about visitors |
+| Device text-to-speech ("Bereit fürs erste Mal") | When a child taps a phrase or "Vorlesen" | Nobody: only voices installed on the device (`localService`) are used; online voices are skipped |
+| Familienportal.NRW, Frühe Hilfen NRW | Only when the parent taps a link on the Help page (normal outbound link) | What any visited website receives; Mivora sends nothing |
 
 ## Open questions for the lawyer
 
@@ -51,3 +58,4 @@ All cookies are functional. There is no analytics or advertising tracking.
 4. Booking requests forward the parent's email to providers: wording of the consent and the provider's duties.
 5. Is a cookie banner needed with only functional cookies and the two-click map?
 6. Impressum details (company form, address, responsible person).
+7. Holiday idea emails (advertising, § 7 UWG): is the in-app opt-in switch with a stored time enough (the address is proven by the sign-in code), or is a double opt-in email needed? Wording of the switch and the unsubscribe line.
