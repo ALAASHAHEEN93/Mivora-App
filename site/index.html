@@ -167,7 +167,7 @@ footer a { color: #f6b9a3; }
         <p class="lead" data-i18n="heroLead"></p>
         <div class="ctas">
           <a class="btn btn-primary" href="#demos" data-i18n="ctaTry"></a>
-          <a class="btn btn-ghost" href="#tour" data-i18n="ctaTour"></a>
+          <a class="btn btn-ghost" id="openApp" href="https://mivora-weld.vercel.app/ar" data-i18n="ctaTour"></a>
         </div>
         <ul class="chips">
           <li data-i18n="chip1"></li><li data-i18n="chip2"></li><li data-i18n="chip3"></li><li data-i18n="chip4"></li>
@@ -273,7 +273,7 @@ footer a { color: #f6b9a3; }
       dir: "rtl",
       heroTitle: "أنشطة الولاد بكولن، من الفكرة للتقويم",
       heroLead: "Mivora تطبيق موبايل للعائلات: بتلاقي كورسات وورشات وبرامج عطل، بتخطط أسبوع العيلة لكل ولد، والولاد نفسهم بيشاركوا بالقرار. بـ 9 لغات منها العربي.",
-      ctaTry: "جرّب بنفسك", ctaTour: "شوف التطبيق",
+      ctaTry: "جرّب بنفسك", ctaTour: "افتح التطبيق",
       chip1: "للموبايل", chip2: "9 لغات", chip3: "كولن أولاً", chip4: "نسخة تجريبية",
       altHome: "الصفحة الرئيسية لتطبيق Mivora",
       whyTitle: "ليش Mivora؟",
@@ -306,7 +306,7 @@ footer a { color: #f6b9a3; }
       dir: "ltr",
       heroTitle: "Kinderaktivitäten in Köln, von der Idee bis in den Kalender",
       heroLead: "Mivora ist eine Handy-App für Familien: Kurse, Workshops und Ferienprogramme finden, die Familienwoche für jedes Kind planen, und die Kinder entscheiden mit. In 9 Sprachen.",
-      ctaTry: "Selbst ausprobieren", ctaTour: "Die App ansehen",
+      ctaTry: "Selbst ausprobieren", ctaTour: "App öffnen",
       chip1: "Fürs Handy", chip2: "9 Sprachen", chip3: "Köln zuerst", chip4: "Prototyp",
       altHome: "Startseite der Mivora-App",
       whyTitle: "Warum Mivora?",
@@ -339,7 +339,7 @@ footer a { color: #f6b9a3; }
       dir: "ltr",
       heroTitle: "Kids' activities in Köln, from idea to calendar",
       heroLead: "Mivora is a phone app for families: find courses, workshops and holiday programmes, plan the family week for each child, and let the children have a say. In 9 languages.",
-      ctaTry: "Try it yourself", ctaTour: "See the app",
+      ctaTry: "Try it yourself", ctaTour: "Open the app",
       chip1: "Made for phones", chip2: "9 languages", chip3: "Köln first", chip4: "Prototype",
       altHome: "Home screen of the Mivora app",
       whyTitle: "Why Mivora?",
@@ -399,6 +399,8 @@ footer a { color: #f6b9a3; }
   ];
 
   const $ = (id) => document.getElementById(id);
+  // The live demo of the app (Vercel, demo data, no accounts).
+  const APP_URL = "https://mivora-weld.vercel.app";
   let lang = "ar", stuck = 0;
   const svg = (paths) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
   const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -455,6 +457,7 @@ footer a { color: #f6b9a3; }
     document.querySelectorAll("[data-i18n-alt]").forEach((el) => { el.alt = t[el.dataset.i18nAlt] || ""; });
     document.querySelectorAll("[data-i18n-html]").forEach((el) => { el.innerHTML = t[el.dataset.i18nHtml]; });
     document.querySelectorAll(".langs button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    $("openApp").href = `${APP_URL}/${lang}`;
     $("features").innerHTML = t.features.map(([h, p]) => `<li><b>${esc(h)}</b><span>${esc(p)}</span></li>`).join("");
     $("privList").innerHTML = t.priv.map((p) => `<li>${esc(p)}</li>`).join("");
     renderFit(); renderAlbum(); renderPhrases();
