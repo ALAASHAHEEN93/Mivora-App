@@ -17,7 +17,7 @@ _Last updated: 2026-11-29 (official NRW school holidays, siblings filter, what t
 | 7 | Saved & My Week | ✅ | Synced with account, per-child calendar, overlap warnings, rain warnings with indoor swaps, .ics, holiday planner ([ADR-0005](decisions/0005-free-places-alerts-and-invite-links.md)) |
 | 8 | Provider submit + admin | 🟡 | Admin create/edit/approve, audit log, reports, photo upload, free places per date with "place free" emails. Provider self-submission removed; no re-verify queue |
 | 9 | Inquiry / external booking | 🟡 | Inquiry email done, external link done. Cookieless click tracking not done |
-| 10 | Hardening & deploy | 🟡 | Security headers, Docker, Caddy, backups prepared. Not deployed; no Sentry or analytics yet |
+| 10 | Hardening & deploy | 🟡 | Security headers, Docker, Caddy, backups prepared. App not deployed; only the static showcase page (`site/`) is on GitHub Pages. No Sentry or analytics yet |
 | 11 | Phase 2 | 💤 | After Phase 1 go/no-go |
 | 12 | Phase 3 | 💤 | City picker ready for 20 cities, only Köln live |
 

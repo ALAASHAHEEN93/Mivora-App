@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mivora – Familienaktivitäten in Köln</title>
+<meta name="description" content="Mivora: find, plan and prepare children's activities in Köln. Prototype with demo data.">
+<meta property="og:title" content="Mivora">
+<meta property="og:description" content="Entdecken. Spielen. Wachsen. – Kinderaktivitäten in Köln finden und planen.">
+<meta property="og:image" content="assets/home.jpg">
+<meta name="theme-color" content="#fff7f1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4l7.8 16.6 18.2 2.2-13.4 12.6 3.5 18L32 44.6 15.9 53.4l3.5-18L6 22.8l18.2-2.2z' fill='%23f3d077' stroke='%23263847' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts.css">
+<style>
+/* Mivora showcase: brand tokens from the app (src/app/globals.css). One column story, phone screenshots, three small live demos. */
+:root {
+  --bg: #fff7f1; --surface: #ffffff; --ink: #263847; --muted: #55606b; --line: #f0e2d6;
+  --coral: #f2a68a; --accent: #a8432a; --sun: #fbefc9; --mint: #d3ece8; --lav: #ebe5f6; --peach: #fde3d8;
+  --meadow-far: #bfe2c9; --meadow-near: #9fd3b0; --shadow: rgba(42, 47, 58, 0.18);
+  --display: "Fredoka", "Nunito", "Noto Sans Arabic", ui-rounded, system-ui, sans-serif;
+  --body: "Nunito", "Noto Sans Arabic", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17232c; --surface: #203240; --ink: #fff3ea; --muted: #c9c3b4; --line: #34495a;
+    --coral: #f2a68a; --accent: #f6b9a3; --sun: #3a3418; --mint: #1c3440; --lav: #2a2f45; --peach: #3a2a26;
+    --meadow-far: #22494a; --meadow-near: #2a5a56; --shadow: rgba(0, 0, 0, 0.45);
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.7; }
+:lang(ar) body, body:lang(ar) { font-family: "Noto Sans Arabic", var(--body); }
+img { max-width: 100%; display: block; }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 10px; }
+.wrap { max-width: 1060px; margin: 0 auto; padding-left: max(18px, env(safe-area-inset-left, 0px)); padding-right: max(18px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { margin: 0; line-height: 1.25; text-wrap: balance; font-weight: 800; }
+h2 { font-family: var(--display); font-size: clamp(1.7rem, 4.4vw, 2.5rem); }
+:lang(ar) h1, :lang(ar) h2, :lang(ar) h3 { font-family: "Noto Sans Arabic", var(--body); }
+p { margin: 0; }
+
+/* top bar */
+.bar { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); padding-top: env(safe-area-inset-top, 0px); }
+.bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 60px; }
+.logo { font-family: "Fredoka", ui-rounded, sans-serif; font-weight: 700; font-size: 1.9rem; color: var(--coral); -webkit-text-stroke: 2px #263847; paint-order: stroke fill; text-decoration: none; direction: ltr; }
+.langs { display: flex; gap: 4px; background: var(--surface); border-radius: 999px; padding: 4px; box-shadow: 0 3px 10px -6px var(--shadow); }
+.langs button { border: 0; background: transparent; color: var(--ink); font: 800 0.9rem var(--body); padding: 0.35rem 0.8rem; border-radius: 999px; cursor: pointer; min-height: 36px; }
+.langs button[aria-pressed="true"] { background: var(--coral); color: #263847; }
+
+/* hero */
+.hero { position: relative; overflow: hidden; background: linear-gradient(180deg, var(--mint), var(--bg)); }
+.hero .wrap { display: grid; grid-template-columns: 1.1fr 0.9fr; align-items: center; gap: 2rem; padding-block: 3rem 6rem; position: relative; z-index: 1; }
+.hero-text { display: grid; gap: 1.1rem; min-width: 0; }
+.eyebrow { font-family: "Fredoka", var(--body); font-weight: 600; letter-spacing: 0.02em; color: var(--accent); direction: ltr; unicode-bidi: isolate; }
+.hero h1 { font-family: var(--display); font-size: clamp(2.1rem, 6vw, 3.6rem); }
+.hero .lead { font-size: 1.15rem; color: var(--muted); max-width: 46ch; }
+.ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.btn { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 50px; padding: 0 1.4rem; border-radius: 999px; font: 800 1rem var(--body); text-decoration: none; cursor: pointer; border: 0; }
+.btn-primary { background: var(--coral); color: #263847; box-shadow: 0 4px 0 #c9785c; }
+.btn-primary:active { transform: translateY(3px); box-shadow: 0 1px 0 #c9785c; }
+.btn-ghost { background: var(--surface); color: var(--ink); border: 2px solid var(--ink); }
+.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; margin: 0; list-style: none; }
+.chips li { background: var(--surface); border: 2px solid var(--ink); border-radius: 999px; padding: 0.1rem 0.85rem; font-weight: 800; font-size: 0.9rem; box-shadow: 0 3px 0 var(--ink); }
+.meadow { position: absolute; inset: auto 0 0 0; width: 100%; height: 120px; }
+
+/* phones */
+.phone { position: relative; width: min(290px, 78vw); aspect-ratio: 750 / 1624; border-radius: 44px; padding: 10px; background: #263847; box-shadow: 0 30px 60px -28px var(--shadow), 0 0 0 2px #3e5260 inset; margin-inline: auto; }
+.phone img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 34px; }
+.phone::before { content: ""; position: absolute; top: 18px; left: 50%; translate: -50% 0; width: 70px; height: 18px; border-radius: 12px; background: #263847; z-index: 1; }
+.hero .phone { transform: rotate(3deg); animation: float 6s ease-in-out infinite; }
+:dir(rtl) .hero .phone, [dir="rtl"] .hero .phone { transform: rotate(-3deg); }
+@keyframes float { 50% { translate: 0 -10px; } }
+
+section { padding-block: 4rem 0; }
+.section-head { display: grid; gap: 0.6rem; max-width: 62ch; margin-bottom: 2rem; }
+.section-head p { color: var(--muted); font-size: 1.08rem; }
+
+/* why */
+.why { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+.why > div { border-radius: 24px; padding: 1.3rem 1.4rem; min-width: 0; }
+.why .them { border: 2px dashed var(--line); color: var(--muted); }
+.why .us { background: var(--sun); }
+.why b { display: block; color: var(--ink); font-size: 1.1rem; margin-bottom: 0.3rem; }
+
+/* tour */
+.tour { display: grid; gap: 4rem; }
+.step { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 2.5rem; }
+.step:nth-child(even) .phone { order: -1; }
+.step-text { display: grid; gap: 0.75rem; min-width: 0; }
+.step-text .tag { width: fit-content; font-weight: 800; font-size: 0.85rem; border-radius: 999px; padding: 0.1rem 0.8rem; background: var(--peach); }
+.step-text h3 { font-family: var(--display); font-size: clamp(1.4rem, 3.4vw, 2rem); }
+:lang(ar) .step-text h3 { font-family: "Noto Sans Arabic", var(--body); }
+.step-text p { color: var(--muted); }
+.step-text ul { margin: 0; padding-inline-start: 1.2rem; color: var(--muted); display: grid; gap: 0.25rem; }
+
+/* demos */
+.demos { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; }
+.demo { background: var(--surface); border-radius: 28px; padding: 1.4rem; display: grid; gap: 1rem; align-content: start; box-shadow: 0 10px 30px -18px var(--shadow); min-width: 0; }
+.demo h3 { font-size: 1.25rem; }
+.demo .hint { color: var(--muted); font-size: 0.95rem; }
+.ages { display: grid; gap: 0.6rem; }
+.ages label { display: grid; grid-template-columns: 5.5rem 1fr 2.5rem; align-items: center; gap: 0.6rem; font-weight: 800; }
+.ages output { font-variant-numeric: tabular-nums; text-align: center; background: var(--sun); border-radius: 10px; }
+input[type="range"] { width: 100%; accent-color: #e48d6c; }
+.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.45rem; }
+.list li { display: flex; justify-content: space-between; gap: 0.6rem; align-items: center; padding: 0.55rem 0.8rem; border-radius: 14px; background: var(--bg); transition: opacity 0.2s; }
+.list li.off { opacity: 0.35; text-decoration: line-through; }
+.list .range { font-size: 0.85rem; font-weight: 800; background: var(--lav); border-radius: 999px; padding: 0 0.6rem; white-space: nowrap; direction: ltr; }
+.count { font-weight: 800; }
+.album { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.9rem; justify-items: center; }
+.sticker { width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; border: 3px dashed var(--line); color: var(--muted); }
+.sticker svg { width: 34px; height: 34px; }
+.sticker.on { border: 5px solid #fff7f1; color: #263847; box-shadow: 0 6px 14px -6px rgba(0,0,0,0.55); animation: pop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.sticker.on:nth-child(odd) { rotate: -6deg; } .sticker.on:nth-child(even) { rotate: 5deg; }
+@keyframes pop { 0% { transform: scale(0.3); } 60% { transform: scale(1.15); } 100% { transform: scale(1); } }
+.badge-line { min-height: 1.7em; font-weight: 800; color: var(--accent); }
+.phrases { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.phrases button { width: 100%; display: flex; gap: 0.75rem; align-items: center; text-align: start; border: 0; cursor: pointer; background: var(--bg); color: var(--ink); border-radius: 16px; padding: 0.7rem 0.9rem; font: inherit; }
+.phrases .play { flex: none; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--coral); color: #263847; }
+.phrases .de { display: block; font-weight: 800; direction: ltr; text-align: left; }
+.phrases .tr { display: block; color: var(--muted); font-size: 0.92rem; }
+
+/* features grid */
+.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; list-style: none; margin: 0; padding: 0; }
+.features li { background: var(--surface); border: 1.5px solid var(--line); border-radius: 22px; padding: 1.1rem 1.2rem; display: grid; gap: 0.3rem; align-content: start; min-width: 0; }
+.features b { font-size: 1.05rem; }
+.features span { color: var(--muted); font-size: 0.96rem; }
+
+.privacy { background: var(--lav); border-radius: 32px; padding: 2rem; display: grid; gap: 1rem; }
+.privacy ul { margin: 0; padding-inline-start: 1.2rem; display: grid; gap: 0.35rem; }
+.status { border: 2px dashed var(--accent); border-radius: 26px; padding: 1.5rem; display: grid; gap: 0.5rem; }
+.status p { color: var(--muted); }
+
+footer { margin-top: 4rem; background: #263847; color: #fff3ea; padding-bottom: env(safe-area-inset-bottom, 0px); }
+footer .wrap { padding-block: 2.2rem 2.6rem; display: grid; gap: 0.5rem; text-align: center; }
+footer .logo { font-size: 2.2rem; -webkit-text-stroke: 0; color: #f2a68a; }
+footer p { color: #d9e3e8; font-size: 0.92rem; }
+footer a { color: #f6b9a3; }
+
+@media (max-width: 800px) {
+  .hero .wrap { grid-template-columns: 1fr; padding-block: 2rem 6rem; }
+  .step { grid-template-columns: 1fr; gap: 1.5rem; }
+  .step:nth-child(even) .phone { order: 0; }
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Mivora">Mivora</a>
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" data-lang="ar">العربية</button>
+      <button type="button" data-lang="de">Deutsch</button>
+      <button type="button" data-lang="en">English</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div class="hero-text">
+        <p class="eyebrow">Entdecken. Spielen. Wachsen.</p>
+        <h1 data-i18n="heroTitle"></h1>
+        <p class="lead" data-i18n="heroLead"></p>
+        <div class="ctas">
+          <a class="btn btn-primary" href="#demos" data-i18n="ctaTry"></a>
+          <a class="btn btn-ghost" href="#tour" data-i18n="ctaTour"></a>
+        </div>
+        <ul class="chips">
+          <li data-i18n="chip1"></li><li data-i18n="chip2"></li><li data-i18n="chip3"></li><li data-i18n="chip4"></li>
+        </ul>
+      </div>
+      <div class="phone"><img src="assets/home.jpg" alt="" data-i18n-alt="altHome" width="750" height="1624"></div>
+    </div>
+    <svg class="meadow" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 64C70 34 140 34 210 56S330 86 400 50V120H0Z" fill="var(--meadow-far)"/>
+      <path d="M0 90C80 68 160 76 240 92S350 102 400 84V120H0Z" fill="var(--meadow-near)"/>
+      <path d="M0 112C90 104 180 108 270 114S360 116 400 110V120H0Z" fill="var(--bg)"/>
+    </svg>
+  </div>
+
+  <section class="wrap" aria-labelledby="why-h">
+    <div class="section-head"><h2 id="why-h" data-i18n="whyTitle"></h2><p data-i18n="whyLead"></p></div>
+    <div class="why">
+      <div class="them"><b data-i18n="whyThemT"></b><span data-i18n="whyThem"></span></div>
+      <div class="us"><b>Mivora</b><span data-i18n="whyUs"></span></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="tour" aria-labelledby="tour-h">
+    <div class="section-head"><h2 id="tour-h" data-i18n="tourTitle"></h2><p data-i18n="tourLead"></p></div>
+    <div class="tour">
+      <article class="step">
+        <div class="step-text"><span class="tag" data-i18n="t1tag"></span><h3 data-i18n="t1h"></h3><p data-i18n="t1p"></p></div>
+        <div class="phone"><img src="assets/spots.jpg" alt="" data-i18n-alt="t1h" loading="lazy" width="750" height="1624"></div>
+      </article>
+      <article class="step">
+        <div class="step-text"><span class="tag" data-i18n="t2tag"></span><h3 data-i18n="t2h"></h3><p data-i18n="t2p"></p></div>
+        <div class="phone"><img src="assets/planner.jpg" alt="" data-i18n-alt="t2h" loading="lazy" width="750" height="1624"></div>
+      </article>
+      <article class="step">
+        <div class="step-text"><span class="tag" data-i18n="t3tag"></span><h3 data-i18n="t3h"></h3><p data-i18n="t3p"></p></div>
+        <div class="phone"><img src="assets/prep.jpg" alt="" data-i18n-alt="t3h" loading="lazy" width="750" height="1624"></div>
+      </article>
+      <article class="step">
+        <div class="step-text"><span class="tag" data-i18n="t4tag"></span><h3 data-i18n="t4h"></h3><p data-i18n="t4p"></p></div>
+        <div class="phone"><img src="assets/vote.jpg" alt="" data-i18n-alt="t4h" loading="lazy" width="750" height="1624"></div>
+      </article>
+      <article class="step">
+        <div class="step-text"><span class="tag" data-i18n="t5tag"></span><h3 data-i18n="t5h"></h3><p data-i18n="t5p"></p></div>
+        <div class="phone"><img src="assets/stickers.jpg" alt="" data-i18n-alt="t5h" loading="lazy" width="750" height="1624"></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap" id="demos" aria-labelledby="demos-h">
+    <div class="section-head"><h2 id="demos-h" data-i18n="demosTitle"></h2><p data-i18n="demosLead"></p></div>
+    <div class="demos">
+      <div class="demo">
+        <h3 data-i18n="d1h"></h3>
+        <p class="hint" data-i18n="d1p"></p>
+        <div class="ages">
+          <label><span data-i18n="kid1"></span><input id="age1" type="range" min="0" max="14" value="4"><output id="age1o">4</output></label>
+          <label><span data-i18n="kid2"></span><input id="age2" type="range" min="0" max="14" value="9"><output id="age2o">9</output></label>
+        </div>
+        <p class="count" id="fitCount" aria-live="polite"></p>
+        <ul class="list" id="fitList"></ul>
+      </div>
+      <div class="demo">
+        <h3 data-i18n="d2h"></h3>
+        <p class="hint" data-i18n="d2p"></p>
+        <div class="album" id="album"></div>
+        <p class="badge-line" id="badgeLine" aria-live="polite"></p>
+        <div class="ctas"><button class="btn btn-primary" id="stickBtn" type="button" data-i18n="stick"></button><button class="btn btn-ghost" id="resetBtn" type="button" data-i18n="reset"></button></div>
+      </div>
+      <div class="demo">
+        <h3 data-i18n="d3h"></h3>
+        <p class="hint" id="voiceHint"></p>
+        <ul class="phrases" id="phrases"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="all-h">
+    <div class="section-head"><h2 id="all-h" data-i18n="allTitle"></h2></div>
+    <ul class="features" id="features"></ul>
+  </section>
+
+  <section class="wrap" aria-labelledby="priv-h">
+    <div class="privacy">
+      <h2 id="priv-h" data-i18n="privTitle"></h2>
+      <ul id="privList"></ul>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="st-h">
+    <div class="status">
+      <h2 id="st-h" data-i18n="statusTitle"></h2>
+      <p data-i18n="statusText"></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="logo">Mivora</div>
+    <p data-i18n="footer"></p>
+    <p data-i18n-html="credits"></p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const T = {
+    ar: {
+      dir: "rtl",
+      heroTitle: "أنشطة الولاد بكولن، من الفكرة للتقويم",
+      heroLead: "Mivora تطبيق موبايل للعائلات: بتلاقي كورسات وورشات وبرامج عطل، بتخطط أسبوع العيلة لكل ولد، والولاد نفسهم بيشاركوا بالقرار. بـ 9 لغات منها العربي.",
+      ctaTry: "جرّب بنفسك", ctaTour: "شوف التطبيق",
+      chip1: "للموبايل", chip2: "9 لغات", chip3: "كولن أولاً", chip4: "نسخة تجريبية",
+      altHome: "الصفحة الرئيسية لتطبيق Mivora",
+      whyTitle: "ليش Mivora؟",
+      whyLead: "بكولن في مواقع عائلية رسمية منيحة، بس هي أدلة للاستشارات والمساعدات. السؤال اللي بيسأله كل أهل كل أسبوع ما إله جواب.",
+      whyThemT: "المواقع الموجودة", whyThem: "عناوين ومراكز وأرقام هواتف. ما في مواعيد، ولا تقويم، ولا شي للولاد.",
+      whyUs: "«شو نعمل السبت مع الولاد؟» بتلاقي، بتخطط، والولد بيتحضّر.",
+      tourTitle: "جولة بالتطبيق",
+      tourLead: "صور حقيقية من النسخة التجريبية (الأنشطة والمزوّدين خيالية).",
+      t1tag: "لاقي", t1h: "بتشوف الأماكن الفاضية فوراً", t1p: "جنب كل موعد بيبيّن «بقي مكان واحد» أو «محجوز بالكامل». إذا الكورس محجوز، بتضغط عالجرس وبيوصلك إيميل أول ما يفضى مكان. وزر الصحاب بيبعت رابط لنفس الموعد بالواتساب.",
+      t2tag: "خطّط", t2h: "مخطط العطلة للأهل الشغّيلة", t2p: "مواعيد عطل NRW الرسمية جاهزة. بتختار كم ساعة رعاية بدك باليوم، وبيطلعلك لكل ولد أي يوم لسا مش مغطّى، مع اقتراحات مخيمات العطلة.",
+      t3tag: "للولاد", t3h: "جاهز للمرة الأولى", t3p: "قبل أول مرة بيروح الولد على نشاط جديد، بتقلّبوا معه قصة صغيرة بالصور عن شو رح يصير، فبيخاف أقل. ومعها جمل ألماني مهمة بيسمعها وبيعيدها.",
+      t4tag: "للولاد", t4h: "مجلس العيلة", t4p: "الأهل بيختاروا فكرتين أو 3، والموبايل بيلف على الولاد. كل واحد بيصوّت سرّاً، والفايز بينحط بالتقويم بضغطة.",
+      t5tag: "للولاد", t5h: "ألبوم الملصقات", t5p: "بعد كل نشاط الولد بيلزق ملصق، وبياخد أوسمة متل «المستكشف». وفي «طريقي» للكورسات الطويلة، متل السباحة من Seepferdchen لـ Gold.",
+      demosTitle: "جرّب بنفسك",
+      demosLead: "تلات تجارب صغيرة من أفكار Mivora، شغالة هون مباشرة.",
+      d1h: "«بيناسب كل ولادي مع بعض»", d1p: "حرّك الأعمار، وبيضل بس اللي بياخد الولدين بنفس الوقت.",
+      kid1: "الولد 1", kid2: "الولد 2", fit: (n) => n === 0 ? "ولا نشاط بياخد الاتنين" : n === 1 ? "نشاط واحد بيناسب الاتنين" : `${n} أنشطة بتناسب الاتنين`,
+      d2h: "ألبوم الملصقات", d2p: "بعد كل نشاط: «كنا هناك!» والملصق بينلزق.",
+      stick: "كنا هناك!", reset: "من جديد", badge1: "وسام: أول نزهة 🎉", badge5: "وسام: المستكشف ⭐", full: "الألبوم كامل!",
+      d3h: "جمل ألماني للمرة الأولى",
+      voiceOn: "اضغط على جملة لتسمعها. الصوت من جهازك نفسه.", voiceOff: "ما في صوت ألماني على هالجهاز، فاقرأ الجمل بس.",
+      allTitle: "وكمان…",
+      features: [["بحث بفلاتر", "العمر، الحي، السعر، لغة النشاط، داخل أو برا، وسهولة الوصول، مع خريطة."], ["KölnPass وBuT", "فلتر للأنشطة اللي بتقبل KölnPass أو دعم «Bildung und Teilhabe»."], ["شو بتجيب معك", "مايوه، منشفة، شبشب… وكمان طاولة تغيير حفاضات ومكان لعربية الطفل."], ["تحذير المطر", "إذا عندك نشاط برا ومتوقع مطر، بيقترح بديل داخلي."], ["تقويم لكل ولد", "مين رايح على شو، مع تحذير التعارض وتصدير لتقويم الموبايل."], ["9 لغات", "ألماني، إنجليزي، عربي، تركي، أوكراني، بولندي، فرنسي، إسباني، إيطالي."], ["Leichte Sprache", "صفحة بتشرح التطبيق بألماني مبسّط جداً."], ["مساعدة واستشارة", "أرقام الطوارئ وخطوط المساعدة المجانية، وروابط للمواقع الرسمية."]],
+      privTitle: "الخصوصية أولاً",
+      priv: ["عن الولد بنخزّن بس لقب اختياري وسنة الميلاد والاهتمامات. ما في أسماء حقيقية ولا صور.", "ألبوم الملصقات والتصويت ومخطط العطلة بيضلوا على موبايلكم.", "صوت الجمل الألمانية من الجهاز نفسه، وما بيروح ولا حرف للإنترنت.", "عمر الولاد ما بينحط بالروابط أبداً."],
+      statusTitle: "وين وصلنا",
+      statusText: "Mivora نسخة تجريبية ببيانات أمثلة (كل الأنشطة والمزوّدين خيالية). البداية بكولن. رأيكم بيهمنا: شو عجبكم، وشو ناقص؟",
+      footer: "اكتشف. العب. انمُ. · للعائلات بكولن · نسخة تجريبية، غير مرتبطة بمدينة كولن",
+      credits: "الصور التوضيحية بالتطبيق من <a href=\"https://unsplash.com/license\" target=\"_blank\" rel=\"noopener\">Unsplash</a>.",
+    },
+    de: {
+      dir: "ltr",
+      heroTitle: "Kinderaktivitäten in Köln, von der Idee bis in den Kalender",
+      heroLead: "Mivora ist eine Handy-App für Familien: Kurse, Workshops und Ferienprogramme finden, die Familienwoche für jedes Kind planen, und die Kinder entscheiden mit. In 9 Sprachen.",
+      ctaTry: "Selbst ausprobieren", ctaTour: "Die App ansehen",
+      chip1: "Fürs Handy", chip2: "9 Sprachen", chip3: "Köln zuerst", chip4: "Prototyp",
+      altHome: "Startseite der Mivora-App",
+      whyTitle: "Warum Mivora?",
+      whyLead: "Köln hat gute offizielle Familienportale, aber sie sind Verzeichnisse für Beratung und Hilfe. Die Frage, die Eltern jede Woche stellen, beantworten sie nicht.",
+      whyThemT: "Bestehende Portale", whyThem: "Adressen, Beratungsstellen, Telefonnummern. Keine Termine, kein Kalender, nichts für Kinder.",
+      whyUs: "„Was machen wir am Samstag mit den Kindern?“ Finden, planen, und das Kind ist vorbereitet.",
+      tourTitle: "Rundgang durch die App",
+      tourLead: "Echte Bilder aus dem Prototyp (Angebote und Anbieter sind erfunden).",
+      t1tag: "Finden", t1h: "Freie Plätze auf einen Blick", t1p: "Bei jedem Termin steht „Nur noch 1 Platz“ oder „Ausgebucht“. Ist ein Kurs voll, tippst du auf die Glocke und bekommst eine E-Mail, sobald ein Platz frei wird. Mit dem Freunde-Knopf teilst du genau diesen Termin.",
+      t2tag: "Planen", t2h: "Ferienplaner für berufstätige Eltern", t2p: "Die offiziellen NRW-Ferien sind schon drin. Du wählst, wie viele Stunden Betreuung ihr pro Tag braucht, und siehst für jedes Kind, welche Tage noch offen sind, mit passenden Ferien-Camps.",
+      t3tag: "Für Kinder", t3h: "Bereit fürs erste Mal", t3p: "Vor dem ersten Besuch schaut ihr gemeinsam eine kleine Bildergeschichte an, was passieren wird. Das macht Mut. Dazu wichtige Sätze auf Deutsch zum Anhören und Nachsprechen.",
+      t4tag: "Für Kinder", t4h: "Familienrat", t4p: "Eltern wählen 2 oder 3 Ideen, das Handy geht reihum. Jedes Kind stimmt geheim ab, der Gewinner landet mit einem Tipp im Kalender.",
+      t5tag: "Für Kinder", t5h: "Sticker-Album", t5p: "Nach jedem Ausflug klebt das Kind einen Sticker ein und sammelt Abzeichen wie „Entdecker“. Mit „Mein Weg“ für lange Kurse, beim Schwimmen vom Seepferdchen bis Gold.",
+      demosTitle: "Selbst ausprobieren",
+      demosLead: "Drei kleine Proben aus Mivora, die hier direkt funktionieren.",
+      d1h: "„Passt für alle meine Kinder“", d1p: "Verschiebe die Alter. Es bleibt nur, was beide Kinder gleichzeitig mitnimmt.",
+      kid1: "Kind 1", kid2: "Kind 2", fit: (n) => n === 0 ? "Nichts passt für beide" : n === 1 ? "1 Angebot passt für beide" : `${n} Angebote passen für beide`,
+      d2h: "Sticker-Album", d2p: "Nach jedem Ausflug: „Wir waren da!“, und der Sticker klebt.",
+      stick: "Wir waren da!", reset: "Neu starten", badge1: "Abzeichen: Erster Ausflug 🎉", badge5: "Abzeichen: Entdecker ⭐", full: "Album voll!",
+      d3h: "Deutsche Sätze fürs erste Mal",
+      voiceOn: "Tippe auf einen Satz, dann hörst du ihn. Die Stimme kommt von deinem Gerät.", voiceOff: "Auf diesem Gerät gibt es keine deutsche Stimme. Lies die Sätze einfach.",
+      allTitle: "Und außerdem …",
+      features: [["Suche mit Filtern", "Alter, Stadtteil, Preis, Sprache, drinnen oder draußen, Barrierefreiheit, mit Karte."], ["KölnPass und BuT", "Filter für Angebote, die KölnPass oder das Teilhabe-Budget annehmen."], ["Bitte mitbringen", "Badesachen, Handtuch, Hausschuhe … und ob es einen Wickeltisch gibt."], ["Regenwarnung", "Draußen geplant und Regen angesagt? Mivora schlägt etwas für drinnen vor."], ["Kalender pro Kind", "Wer geht wohin, mit Überschneidungs-Warnung und Export in den Handykalender."], ["9 Sprachen", "Deutsch, Englisch, Arabisch, Türkisch, Ukrainisch, Polnisch, Französisch, Spanisch, Italienisch."], ["Leichte Sprache", "Eine Seite erklärt die App in Leichter Sprache."], ["Hilfe & Beratung", "Notrufnummern, kostenlose Hilfetelefone und Links zu offiziellen Portalen."]],
+      privTitle: "Datenschutz zuerst",
+      priv: ["Über Kinder speichern wir nur einen freiwilligen Spitznamen, das Geburtsjahr und Interessen. Keine echten Namen, keine Fotos.", "Sticker-Album, Abstimmung und Ferienplaner bleiben auf eurem Handy.", "Die Stimme für die deutschen Sätze kommt vom Gerät selbst. Nichts geht ins Internet.", "Das Alter der Kinder steht nie in einem Link."],
+      statusTitle: "Wo wir stehen",
+      statusText: "Mivora ist ein Prototyp mit Beispieldaten (alle Angebote und Anbieter sind erfunden). Los geht's in Köln. Eure Meinung zählt: Was gefällt euch, was fehlt?",
+      footer: "Entdecken. Spielen. Wachsen. · Für Familien in Köln · Prototyp, nicht mit der Stadt Köln verbunden",
+      credits: "Beispielfotos in der App von <a href=\"https://unsplash.com/license\" target=\"_blank\" rel=\"noopener\">Unsplash</a>.",
+    },
+    en: {
+      dir: "ltr",
+      heroTitle: "Kids' activities in Köln, from idea to calendar",
+      heroLead: "Mivora is a phone app for families: find courses, workshops and holiday programmes, plan the family week for each child, and let the children have a say. In 9 languages.",
+      ctaTry: "Try it yourself", ctaTour: "See the app",
+      chip1: "Made for phones", chip2: "9 languages", chip3: "Köln first", chip4: "Prototype",
+      altHome: "Home screen of the Mivora app",
+      whyTitle: "Why Mivora?",
+      whyLead: "Köln has good official family portals, but they are directories of advice and support. They don't answer the question parents ask every week.",
+      whyThemT: "Existing portals", whyThem: "Addresses, advice centres, phone numbers. No dates, no calendar, nothing for children.",
+      whyUs: "“What shall we do with the kids on Saturday?” Find it, plan it, and get your child ready.",
+      tourTitle: "A tour of the app",
+      tourLead: "Real screens from the prototype (activities and providers are invented).",
+      t1tag: "Find", t1h: "Free places at a glance", t1p: "Every date shows “Only 1 place left” or “Booked out”. If a course is full, tap the bell and get an email as soon as a place frees up. The friends button shares that exact date.",
+      t2tag: "Plan", t2h: "Holiday planner for working parents", t2p: "The official NRW school holidays are built in. Choose how many hours of care you need per day and see, for each child, which days are still open, with matching holiday camps.",
+      t3tag: "For kids", t3h: "Ready for the first time", t3p: "Before a first visit, you look at a short picture story together about what will happen. It makes children feel brave. Plus useful German phrases to listen to and repeat.",
+      t4tag: "For kids", t4h: "Family vote", t4p: "Parents pick 2 or 3 ideas and the phone goes round. Each child votes in secret, and the winner goes into the calendar with one tap.",
+      t5tag: "For kids", t5h: "Sticker album", t5p: "After each outing the child sticks in a sticker and earns badges like “Explorer”. Plus “My path” for long courses, in swimming from Seepferdchen to Gold.",
+      demosTitle: "Try it yourself",
+      demosLead: "Three small samples of Mivora's ideas, working right here.",
+      d1h: "“Fits all my children”", d1p: "Move the ages. Only what takes both children at once stays.",
+      kid1: "Child 1", kid2: "Child 2", fit: (n) => n === 0 ? "Nothing fits both" : n === 1 ? "1 activity fits both" : `${n} activities fit both`,
+      d2h: "Sticker album", d2p: "After each outing: “We were there!” and the sticker goes in.",
+      stick: "We were there!", reset: "Start over", badge1: "Badge: First outing 🎉", badge5: "Badge: Explorer ⭐", full: "Album complete!",
+      d3h: "German phrases for the first time",
+      voiceOn: "Tap a phrase to hear it. The voice comes from your own device.", voiceOff: "This device has no German voice, so just read the phrases.",
+      allTitle: "And also…",
+      features: [["Search with filters", "Age, district, price, language, indoors or outdoors, accessibility, with a map."], ["KölnPass and BuT", "Filter for activities that accept KölnPass or the “Bildung und Teilhabe” budget."], ["What to bring", "Swimwear, towel, indoor shoes… and whether there's a changing table."], ["Rain warning", "Outdoor plan and rain forecast? Mivora suggests something indoors."], ["A calendar per child", "Who goes where, with clash warnings and export to your phone calendar."], ["9 languages", "German, English, Arabic, Turkish, Ukrainian, Polish, French, Spanish, Italian."], ["Easy German", "A page explains the app in Leichte Sprache."], ["Help & advice", "Emergency numbers, free helplines and links to official portals."]],
+      privTitle: "Privacy first",
+      priv: ["For children we store only an optional nickname, birth year and interests. No real names, no photos.", "The sticker album, the vote and the holiday planner stay on your phone.", "The voice for the German phrases comes from the device itself. Nothing goes to the internet.", "Children's ages never appear in a link."],
+      statusTitle: "Where we are",
+      statusText: "Mivora is a prototype with sample data (all activities and providers are invented). It starts in Köln. Your opinion matters: what do you like, and what's missing?",
+      footer: "Entdecken. Spielen. Wachsen. · For families in Köln · Prototype, not affiliated with the City of Köln",
+      credits: "Sample photos in the app from <a href=\"https://unsplash.com/license\" target=\"_blank\" rel=\"noopener\">Unsplash</a>.",
+    },
+  };
+
+  // Fictional sample activities (like the app's demo data).
+  const ACTS = [
+    { de: "Familien-Yoga", ar: "يوغا عائلية", en: "Family yoga", min: 3, max: 6 },
+    { de: "Töpfern für Kids", ar: "فخّار للأطفال", en: "Pottery for kids", min: 6, max: 12 },
+    { de: "Reizarmes Familienkino", ar: "سينما عائلية هادئة", en: "Calm family cinema", min: 4, max: 10 },
+    { de: "Museums-Rallye", ar: "رالي المتحف", en: "Museum rally", min: 4, max: 14 },
+    { de: "Kindertheater", ar: "مسرح أطفال", en: "Children's theatre", min: 4, max: 9 },
+    { de: "Krabbelgruppe", ar: "مجموعة الرضّع", en: "Baby group", min: 0, max: 2 },
+    { de: "Schwimmkurs Seepferdchen", ar: "دورة سباحة للمبتدئين", en: "Beginner swimming", min: 5, max: 8 },
+    { de: "Naturforscher im Wald", ar: "مستكشفو الغابة", en: "Forest explorers", min: 5, max: 10 },
+    { de: "Mitmach-Zirkus", ar: "سيرك للجميع", en: "Join-in circus", min: 4, max: 12 },
+  ];
+  const PHRASES = [
+    { de: "Hallo, ich heiße …", ar: "مرحبًا، اسمي …", en: "Hello, my name is …" },
+    { de: "Darf ich bitte auf die Toilette?", ar: "فيني روح عالحمام؟", en: "May I go to the toilet, please?" },
+    { de: "Ich habe das nicht verstanden.", ar: "ما فهمت.", en: "I didn't understand that." },
+    { de: "Ich kann noch nicht schwimmen.", ar: "لسا ما بعرف أسبح.", en: "I can't swim yet." },
+    { de: "Tschüss, bis zum nächsten Mal!", ar: "باي، للمرة الجاية!", en: "Bye, see you next time!" },
+  ];
+  const ICONS = [
+    ["#f2a68a", '<circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 4.5h-5L8 10z"/>'],
+    ["#af9fd5", '<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>'],
+    ["#82c3b8", '<path d="M12 3a9 9 0 100 18c1.2 0 2-.8 2-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 004-4c0-4.4-4-8-9-8z"/>'],
+    ["#f3d077", '<path d="M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6"/>'],
+    ["#82c3b8", '<path d="M12 3l6 9h-4l4 6H6l4-6H6z"/><path d="M12 18v3"/>'],
+    ["#fde3d8", '<path d="M8 4h8v6a4 4 0 01-8 0zM6 21h12M12 14v7"/>'],
+  ];
+
+  const $ = (id) => document.getElementById(id);
+  let lang = "ar", stuck = 0;
+  const svg = (paths) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+
+  // Device voice only: online voices would send the text to a third party.
+  let voice = null;
+  function pickVoice() {
+    if (!("speechSynthesis" in window)) return;
+    const vs = speechSynthesis.getVoices().filter((v) => v.localService && v.lang.toLowerCase().startsWith("de"));
+    voice = vs.find((v) => v.lang.toLowerCase().startsWith("de-de")) || vs[0] || null;
+    renderPhrases();
+  }
+  if ("speechSynthesis" in window) { speechSynthesis.addEventListener("voiceschanged", pickVoice); }
+
+  function renderFit() {
+    const a = +$("age1").value, b = +$("age2").value;
+    $("age1o").textContent = a; $("age2o").textContent = b;
+    let n = 0;
+    $("fitList").innerHTML = ACTS.map((x) => {
+      const ok = x.min <= Math.min(a, b) && x.max >= Math.max(a, b);
+      if (ok) n++;
+      return `<li class="${ok ? "" : "off"}"><span>${esc(x[lang])}</span><span class="range">${x.min}–${x.max}</span></li>`;
+    }).join("");
+    $("fitCount").textContent = T[lang].fit(n);
+  }
+  function renderAlbum(fresh = -1) {
+    $("album").innerHTML = ICONS.map(([c, p], i) =>
+      i < stuck ? `<span class="sticker on" style="background:${c}">${svg(p)}</span>` : `<span class="sticker" style="${i === fresh ? "" : ""}">${svg(p)}</span>`,
+    ).join("");
+    const t = T[lang];
+    $("badgeLine").textContent = stuck >= ICONS.length ? t.full : stuck >= 5 ? t.badge5 : stuck >= 1 ? t.badge1 : "";
+    $("stickBtn").disabled = stuck >= ICONS.length;
+  }
+  function renderPhrases() {
+    const t = T[lang];
+    $("voiceHint").textContent = voice ? t.voiceOn : t.voiceOff;
+    $("phrases").innerHTML = PHRASES.map((p, i) => `<li><button type="button" data-i="${i}"${voice ? "" : " disabled"}><span class="play" aria-hidden="true">${svg('<path d="M8 5v14l11-7z"/>')}</span><span><span class="de" lang="de">${esc(p.de)}</span>${lang === "de" ? "" : `<span class="tr">${esc(p[lang])}</span>`}</span></button></li>`).join("");
+  }
+  $("phrases").addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-i]");
+    if (!btn || !voice) return;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(PHRASES[+btn.dataset.i].de);
+    u.voice = voice; u.lang = voice.lang; u.rate = 0.85;
+    speechSynthesis.speak(u);
+  });
+
+  function apply(l) {
+    lang = T[l] ? l : "en";
+    const t = T[lang];
+    document.documentElement.lang = lang;
+    document.documentElement.dir = t.dir;
+    document.querySelectorAll("[data-i18n]").forEach((el) => { const v = t[el.dataset.i18n]; if (typeof v === "string") el.textContent = v; });
+    document.querySelectorAll("[data-i18n-alt]").forEach((el) => { el.alt = t[el.dataset.i18nAlt] || ""; });
+    document.querySelectorAll("[data-i18n-html]").forEach((el) => { el.innerHTML = t[el.dataset.i18nHtml]; });
+    document.querySelectorAll(".langs button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    $("features").innerHTML = t.features.map(([h, p]) => `<li><b>${esc(h)}</b><span>${esc(p)}</span></li>`).join("");
+    $("privList").innerHTML = t.priv.map((p) => `<li>${esc(p)}</li>`).join("");
+    renderFit(); renderAlbum(); renderPhrases();
+    try { localStorage.setItem("mivora-site-lang", lang); } catch {}
+  }
+
+  document.querySelectorAll(".langs button").forEach((b) => b.addEventListener("click", () => apply(b.dataset.lang)));
+  $("age1").addEventListener("input", renderFit);
+  $("age2").addEventListener("input", renderFit);
+  $("stickBtn").addEventListener("click", () => { if (stuck < ICONS.length) { stuck++; renderAlbum(); } });
+  $("resetBtn").addEventListener("click", () => { stuck = 0; renderAlbum(); });
+
+  let start = "ar";
+  try {
+    const saved = localStorage.getItem("mivora-site-lang");
+    const nav = (navigator.language || "").slice(0, 2);
+    start = saved || (nav === "de" ? "de" : nav === "en" ? "en" : "ar");
+  } catch {}
+  apply(start);
+  pickVoice();
+})();
+</script>
+</body>
+</html>
