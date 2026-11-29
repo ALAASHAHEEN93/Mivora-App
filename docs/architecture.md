@@ -144,6 +144,7 @@ sequenceDiagram
 | OpenStreetMap tile server | Explore map | Visitor's IP (tile requests) | Only after a consent click. Production needs an EU tile provider with an agreement |
 | images.unsplash.com | Demo listing photos | Visitor's IP | Demo only (Unsplash License). Real listings use uploaded photos |
 | SMTP provider | Sign-in codes, inquiries, reminders, holiday ideas, "a place is free" | Recipient email and content | Mailpit locally. EU provider + DPA before going live |
+| GitHub Pages | Hosts the static showcase `site/` (not the app) | Visitor IP to GitHub | Fonts self-hosted; no trackers |
 | Device speech (Web Speech API) | Phrases and "read aloud" on `/aktivitaet/[slug]/vorbereiten` | Nothing leaves the device | Only `localService` voices; without one the page shows text only |
 | Familienportal.NRW, Frühe Hilfen NRW | Outbound links on `/hilfe` | Nothing (plain links, opened only when tapped) | No requests from Mivora |
 

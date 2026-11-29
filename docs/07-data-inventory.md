@@ -47,6 +47,7 @@ All cookies are functional. There is no analytics or advertising tracking.
 | Email provider (planned: EU SMTP service) | Sign-in codes, booking requests, reminders, "still current?", holiday ideas, "a place is free" | Recipient address and email content (processor, needs a DPA/AVV) |
 | OpenStreetMap tile servers | Only after the parent taps "Karte laden" | Parent's IP address and the map area viewed |
 | Unsplash | Demo photos only, fetched by our server | Nothing about visitors |
+| GitHub Pages | Only the showcase page `site/` (not the app) | Visitor IP and request data, as with any web host (GitHub's own privacy terms). The page loads no third-party resources (fonts are self-hosted) and only remembers the chosen language in `localStorage` (`mivora-site-lang`) |
 | Device text-to-speech ("Bereit fürs erste Mal") | When a child taps a phrase or "Vorlesen" | Nobody: only voices installed on the device (`localService`) are used; online voices are skipped |
 | Familienportal.NRW, Frühe Hilfen NRW | Only when the parent taps a link on the Help page (normal outbound link) | What any visited website receives; Mivora sends nothing |
 

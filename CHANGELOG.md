@@ -5,6 +5,7 @@ Notable changes, newest first. Format based on [Keep a Changelog](https://keepac
 ## [Unreleased]
 
 ### Added
+- 2026-11-29: **Showcase site** in `site/` (Arabic, German, English): screenshots from the demo, three small live demos (siblings filter, sticker album, German phrases with on-device voice), privacy and status. Published to GitHub Pages by `.github/workflows/pages.yml`. Only this page is public; the app itself is still not deployed.
 - 2026-11-29: **"Bereit fürs erste Mal"** (`/aktivitaet/[slug]/vorbereiten`, button on every activity page): a picture story, page by page, of what happens at a first visit, built only from the listing's facts (venue, category, what to bring, quiet room when sensory-friendly). Plus 9–13 useful German phrases ("Darf ich bitte auf die Toilette?", "Ich kann noch nicht schwimmen" for swimming …) with the meaning in the app language. Tapping a phrase plays it with a voice installed on the device; online voices are never used, so nothing is sent.
 - 2026-11-29: **Familienrat** `/familienrat` (linked from Gemerkt, Profil, footer): parents pick 2–3 ideas (saved list or weekend ideas), the phone goes round, each child votes secretly, then the result with stars and a one-tap "Einplanen" for the winner. Ties go to the grown-ups. Nothing is stored.
 - 2026-11-29: **"Mein Weg"** in the sticker album: tick off course milestones per child. Swimming (Wasser-Freund, Seepferdchen, Bronze, Silber, Gold), music, team sport and stage. Device only (`mv.paths.v1`).
