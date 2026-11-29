@@ -140,7 +140,10 @@
     "mapConsentTitle": "Harita gösterilsin mi?",
     "mapConsentText": "Harita OpenStreetMap'ten yüklenir; IP adresin OpenStreetMap'e iletilir.",
     "mapLoad": "Haritayı yükle",
-    "you": "Buradasın"
+    "you": "Buradasın",
+    "discount": "İndirim",
+    "anyDiscount": "Fark etmez",
+    "onlyFree": "Sadece boş yeri olan tarihler"
   },
   "access": {
     "wheelchair": "Tekerlekli sandalyeye uygun",
@@ -183,7 +186,27 @@
     "notFound": "Bu etkinlik artık mevcut değil.",
     "photoCredit": "Fotoğraf: {name} / Unsplash",
     "sourceProvider": "Sağlayıcı tarafından gönderildi, Mivora tarafından kontrol edildi",
-    "photoByProvider": "Fotoğraf: {name}"
+    "photoByProvider": "Fotoğraf: {name}",
+    "amenitiesLabel": "Yerinde pratik olanaklar",
+    "discountsLabel": "İndirimler",
+    "discountsProvider": "Sağlayıcının beyanına göre. Lütfen kayıt sırasında belgenizi gösterin.",
+    "practicalLabel": "Pratik bilgiler",
+    "transitLabel": "Durak",
+    "invitedBanner": "Bu tarihe davet edildiniz: {date}. Geliyorsanız planınıza ekleyin!",
+    "inviteFriends": "Arkadaşları davet et",
+    "inviteText": "Siz de gelir misiniz? {title}, {date}:",
+    "spotAlert": "Yer açılınca bana haber ver",
+    "spotAlertOn": "Haber vereceğiz",
+    "bookedOut": "Dolu",
+    "fewSpots": "{count, plural, one {Sadece # yer kaldı} other {Sadece # yer kaldı}}",
+    "spotStatus": {
+      "ok": "Tamam! Bir yer açılır açılmaz size e-posta göndereceğiz.",
+      "geloescht": "Tamam, bu tarih için artık haber vermeyeceğiz.",
+      "aus": "Bu önizlemede henüz hesap yok. İleride burada bildirim isteyebilirsiniz.",
+      "limit": "Zaten çok sayıda tarih için bekliyorsunuz. Önce birkaçını silin.",
+      "frei": "İyi haber: Bu tarihte yine boş yer var.",
+      "fehler": "Bu işe yaramadı. Lütfen tekrar deneyin."
+    }
   },
   "saved": {
     "title": "Kaydedilenler",
@@ -235,7 +258,9 @@
     "all": "Hepsi",
     "whoGoes": "Kim gidiyor?",
     "forChildren": "Kimin için: {names}",
-    "conflictChild": "Dikkat: {names} için aynı saatte iki etkinlik var."
+    "conflictChild": "Dikkat: {names} için aynı saatte iki etkinlik var.",
+    "holidayPlanner": "Tatil planlayıcı",
+    "holidayPlannerHint": "Hangi tatil günleri hâlâ boş?"
   },
   "welcome": {
     "title": "Mivora'ya hoş geldin",
@@ -408,7 +433,10 @@
     "currentPhoto": "Mevcut fotoğraf – değiştirmek için aşağıdan yenisini seç.",
     "staleQuestion": "Hâlâ güncel mi?",
     "confirmCurrent": "Evet, hâlâ güncel",
-    "confirmedDone": "Teşekkürler! İlanın güncel olarak onaylandı."
+    "confirmedDone": "Teşekkürler! İlanın güncel olarak onaylandı.",
+    "discountsHint": "Yalnızca KölnPass'ı veya BuT katılım bütçesini gerçekten kabul ediyorsanız işaretleyin.",
+    "transitLabel": "En yakın durak (isteğe bağlı)",
+    "transitHint": "Örneğin: KVB Neumarkt"
   },
   "admin": {
     "title": "Yönetim paneli",
@@ -436,7 +464,16 @@
     "allEmpty": "Henüz etkinlik yok.",
     "noUpcoming": "Yaklaşan tarih yok",
     "saved": "Kaydedildi – etkinlik incelemeyi bekliyor.",
-    "expired": "Süresi doldu"
+    "expired": "Süresi doldu",
+    "spots": "Yerler",
+    "spotsTitle": "Boş yerler",
+    "spotsHint": "Kaç yer boş olduğunu girin ya da bir tarihi dolu olarak işaretleyin. Dolu bir tarihte yer açılınca bekleyen ebeveynler hemen e-posta alır.",
+    "spotsSaved": "Kaydedildi. Bekleyen ebeveynlere haber veriliyor.",
+    "spotsNothing": "Hiçbir şey değişmedi.",
+    "spotsNone": "Yaklaşan tarih yok.",
+    "spotsLeftLabel": "Boş yerler",
+    "spotsFull": "Dolu",
+    "spotsSave": "Kaydet"
   },
   "system": {
     "notFoundTitle": "Hoppala, bu sayfa yok",
@@ -593,5 +630,89 @@
     "intro": "Merhaba! {dates} için ailen için şu fikirleri bulduk:",
     "more": "Daha fazla fikir: {url}",
     "optOut": "Bu e-postayı bayram fikirlerini açtığın için alıyorsun. Profilinden kapatabilirsin: {url}"
+  },
+  "amenity": {
+    "changingTable": "Bebek bezi değiştirme masası",
+    "toilets": "Tuvalet",
+    "pramParking": "Bebek arabası için yer",
+    "parking": "Otopark"
+  },
+  "discount": {
+    "koelnPass": "KölnPass",
+    "butTeilhabe": "Bildung und Teilhabe (BuT, eğitim ve katılım paketi)"
+  },
+  "holiday": {
+    "title": "Tatil planlayıcı",
+    "intro": "Çalışan ebeveynler için: Okul tatili günlerini ve günde kaç saat bakım gerektiğini seçin. Mivora her çocuk için hangi günlerin hâlâ boş olduğunu gösterir ve uygun tatil etkinlikleri önerir.",
+    "whenTitle": "Tatil ne zaman?",
+    "break": {
+      "easterBreak": "Paskalya tatili",
+      "summerBreak": "Yaz tatili",
+      "autumnBreak": "Sonbahar tatili",
+      "christmasBreak": "Noel tatili"
+    },
+    "nextWeek": "Gelecek hafta",
+    "nextTwoWeeks": "Gelecek 2 hafta",
+    "from": "Başlangıç",
+    "to": "Bitiş",
+    "needLabel": "Günlük bakım",
+    "needHours": "{count, plural, one {# saat} other {# saat}}",
+    "badRange": "Lütfen bugünden başlayan ve „Bitiş“ tarihi „Başlangıç“tan sonra olan bir dönem seçin.",
+    "tooLong": "İlk {count} haftayı gösteriyoruz.",
+    "breaksSoon": "Resmî NRW okul tatili tarihleri yakında eklenecek. O zamana kadar günleri kendiniz seçin.",
+    "summaryTitle": "Genel bakış: {range}",
+    "family": "Aile",
+    "covered": "{total} günün {covered} günü planlı",
+    "gapsLeft": "{count, plural, one {# gün hâlâ boş} other {# gün hâlâ boş}}",
+    "noKidsHint": "Çocuk profilleriyle her çocuk için neyin eksik olduğunu ayrı ayrı görürsünüz.",
+    "addKids": "Çocuk ekle",
+    "daysLabel": "Tatil günleri",
+    "dayCovered": "{name}: {hours} sa.",
+    "dayGap": "{name}: boş ({hours} sa.)",
+    "ideasTitle": "Bu güne uygun:",
+    "camp": "Tatil programı",
+    "planFor": "{name} için planla",
+    "noIdeas": "Bu gün için henüz uygun bir etkinliğimiz yok.",
+    "privacyNote": "Plan, aile takviminizden cihazınızda oluşturulur. Mivora bunun için yeni bir şey kaydetmez.",
+    "ageChild": "Çocuk ({age})"
+  },
+  "spotEmail": {
+    "subject": "Yer açıldı: {title}",
+    "intro": "İyi haber! {date} tarihindeki „{title}“ için yine bir yer boş.",
+    "link": "Acele edin: {url}",
+    "note": "Bu e-postayı haber verilmesini istediğiniz için alıyorsunuz. Yerleri Mivora değil, sağlayıcı verir."
+  },
+  "help": {
+    "title": "Yardım ve danışmanlık",
+    "lead": "Mivora boş zaman için yardımcı olur. Para, çocuk eğitimi, sağlık veya zor zamanlarla ilgili sorular için ücretsiz kurumlar var. En önemlileri burada.",
+    "emergencyTitle": "Acil durumda",
+    "talkTitle": "Konuşmak iyi gelir",
+    "talkText": "Ücretsiz ve isimsiz, „sadece“ bir soru olsa bile. Çoğunlukla Almanca.",
+    "portalsTitle": "NRW'de bilgi ve danışmanlık",
+    "numbers": {
+      "emergency": "Acil çağrı: itfaiye ve ambulans",
+      "police": "Polis",
+      "doctorOnCall": "Nöbetçi doktor (gece, hafta sonu)",
+      "poison": "NRW zehir danışma hattı",
+      "kidsLine": "Nummer gegen Kummer: çocuk ve genç hattı",
+      "kidsLineHint": "Çocuklar ve gençler için",
+      "parentsLine": "Ebeveyn hattı (Elterntelefon)",
+      "parentsLineHint": "Anneler, babalar ve çocuk yetiştiren herkes için",
+      "violenceLine": "Kadına yönelik şiddet yardım hattı",
+      "violenceLineHint": "7/24, birçok dilde"
+    },
+    "portals": {
+      "familienportal": "Familienportal.NRW",
+      "familienportalText": "Ebeveyn parası, başvurular ve yakınınızdaki danışma merkezleri. Türkçe de mevcut.",
+      "fruehehilfen": "Frühe Hilfen NRW",
+      "fruehehilfenText": "Bebekli ve küçük çocuklu ailelere yerel destek."
+    },
+    "notConnected": "Mivora bu kurumlarla bağlantılı değildir. Bağlantılar başka web sitelerini açar.",
+    "easyLink": "Kolay Almanca ile Mivora (Leichte Sprache)"
+  },
+  "easy": {
+    "title": "Kolay Almanca (Leichte Sprache)",
+    "germanOnly": "Bu sayfa Almanca, kolay okunur dilde (Leichte Sprache) yazılmıştır.",
+    "helpLink": "Yardım ve danışmanlık"
   }
 }

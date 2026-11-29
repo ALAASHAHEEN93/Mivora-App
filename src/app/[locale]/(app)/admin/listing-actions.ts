@@ -12,7 +12,7 @@ import { getCurrentUser } from "@/server/auth/session";
 
 export type SubmitState = { errors: Record<string, string>; values: Record<string, string | string[]>; limit?: boolean; hadPhoto?: boolean } | null;
 
-const MULTI = new Set(["categories", "languages", "accessibility"]);
+const MULTI = new Set(["categories", "languages", "accessibility", "amenities", "discounts"]);
 
 /** Keeps what the provider typed, so a mistake never wipes the form. */
 function valuesOf(formData: FormData) {

@@ -34,6 +34,23 @@ describe("freshness rules", () => {
 });
 
 describe("filters", () => {
+  it("filters by KölnPass / BuT", () => {
+    const res = searchActivities(data, { discount: "butTeilhabe" }, NOW);
+    expect(res.length).toBeGreaterThan(0);
+    for (const r of res) expect(r.activity.discounts).toContain("butTeilhabe");
+  });
+
+  it("drops booked-out dates with 'only free places'", () => {
+    const a = structuredClone(data[0]!);
+    a.sessions = [
+      { id: "full", startsAt: "2026-11-20T09:00:00+01:00", endsAt: "2026-11-20T10:00:00+01:00", status: "full" },
+      { id: "zero", startsAt: "2026-11-21T09:00:00+01:00", endsAt: "2026-11-21T10:00:00+01:00", status: "scheduled", spotsLeft: 0 },
+      { id: "ok", startsAt: "2026-11-22T09:00:00+01:00", endsAt: "2026-11-22T10:00:00+01:00", status: "scheduled", spotsLeft: 2 },
+    ];
+    expect(searchActivities([a], { available: true }, NOW)[0]!.sessions.map((s) => s.id)).toEqual(["ok"]);
+    expect(searchActivities([a], {}, NOW)[0]!.sessions).toHaveLength(3);
+  });
+
   it("filters by child age inclusively", () => {
     const res = searchActivities(data, { age: 2 }, NOW);
     expect(res.length).toBeGreaterThan(0);

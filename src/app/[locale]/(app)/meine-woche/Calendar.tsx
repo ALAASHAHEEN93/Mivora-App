@@ -16,13 +16,14 @@ import {
 } from "@/domain/calendar";
 import { searchActivities, upcomingSessions } from "@/domain/filters";
 import { addDays, berlinDate } from "@/domain/time";
-import { formatTime, intlLocale } from "@/domain/format";
+import { formatSessionStart, formatTime, intlLocale } from "@/domain/format";
 import { pickContent } from "@/domain/localize";
 import { useFamily, usePlanned } from "@/components/saved-store";
 import { childColor as colorAt } from "@/domain/children";
 import { ActivityCard } from "@/components/ActivityCard";
 import { ListingPicture } from "@/components/ListingPicture";
 import { PlanButton } from "@/components/PlanButton";
+import { ShareButton } from "@/components/ShareButton";
 import { Icon } from "@/components/Icon";
 import { Link } from "@/i18n/navigation";
 
@@ -35,6 +36,7 @@ const asDate = (isoDay: string) => new Date(`${isoDay}T12:00:00Z`);
 export function Calendar({ activities, today, nowIso, note }: { activities: Activity[]; today: string; nowIso: string; note?: React.ReactNode }) {
   const t = useTranslations("calendar");
   const tf = useTranslations("family");
+  const ta = useTranslations("activity");
   const locale = useLocale();
   const now = useMemo(() => new Date(nowIso), [nowIso]);
   const fmt = (opts: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(intlLocale(locale), { ...opts, timeZone: "UTC" });
@@ -184,6 +186,18 @@ export function Calendar({ activities, today, nowIso, note }: { activities: Acti
           {t("today")}
         </button>
       </div>
+
+      <Link
+        href="/ferienplaner"
+        className="flex items-center gap-3 rounded-3xl bg-sun-100 px-4 py-3 font-bold shadow-[0_4px_14px_-8px_rgba(42,47,58,0.35)] hover:-translate-y-0.5"
+      >
+        <Icon name="sun" className="size-6 shrink-0 text-accent" />
+        <span className="flex flex-col">
+          {t("holidayPlanner")}
+          <span className="text-sm font-semibold text-muted">{t("holidayPlannerHint")}</span>
+        </span>
+        <Icon name="forward" className="ms-auto size-5" />
+      </Link>
 
       <div role="group" aria-label={t("views")} className="grid grid-cols-2 rounded-full bg-surface p-1.5 shadow-[0_4px_14px_-8px_rgba(42,47,58,0.35)]">
         {(["week", "month"] as const).map((v) => (
@@ -355,7 +369,15 @@ export function Calendar({ activities, today, nowIso, note }: { activities: Acti
                         </div>
                       )}
                     </div>
-                    <div className="flex items-center pe-3">
+                    <div className="flex flex-col items-center justify-center gap-2 pe-3">
+                      <ShareButton
+                        compact
+                        title={text.title}
+                        label={ta("inviteFriends")}
+                        text={ta("inviteText", { title: text.title, date: formatSessionStart(p.startsAt, locale) })}
+                        path={`/${locale}/aktivitaet/${a.slug}`}
+                        query={`termin=${encodeURIComponent(p.startsAt)}`}
+                      />
                       <PlanButton item={p} label={text.title} compact />
                     </div>
                   </li>

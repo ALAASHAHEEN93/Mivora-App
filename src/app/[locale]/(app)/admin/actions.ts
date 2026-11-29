@@ -4,7 +4,9 @@ import { notFound, redirect } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { routing } from "@/i18n/routing";
 import { getPrisma } from "@/data/db/client";
-import { approveSubmission, isAdmin, rejectSubmission } from "@/server/listings";
+import { approveSubmission, isAdmin, parseAvailabilityForm, rejectSubmission, updateAvailability } from "@/server/listings";
+import { sendSpotAlerts } from "@/server/jobs";
+import { appMailer } from "@/server/mail";
 import { resolveReport } from "@/server/reports";
 import { getCurrentUser } from "@/server/auth/session";
 
@@ -35,4 +37,21 @@ export async function resolveReportAction(formData: FormData) {
   const user = await requireAdmin();
   await resolveReport(getPrisma(), user, String(formData.get("id")));
   redirect(`/${localeOf(formData)}/admin?tab=meldungen`);
+}
+
+/** Saves free places per date, then tells waiting parents right away (the daily job catches the rest). */
+export async function availabilityAction(formData: FormData) {
+  const user = await requireAdmin();
+  const id = String(formData.get("id") ?? "");
+  const db = getPrisma();
+  const changed = await updateAvailability(db, user, id, parseAvailabilityForm(formData));
+  const send = appMailer();
+  if (changed > 0 && send) {
+    try {
+      await sendSpotAlerts(db, send, (process.env.APP_URL ?? "http://localhost:3000").replace(/\/$/, ""));
+    } catch (error) {
+      console.error("Sending free-place alerts failed", error);
+    }
+  }
+  redirect(`/${localeOf(formData)}/admin/plaetze/${encodeURIComponent(id)}?ergebnis=${changed > 0 ? "gespeichert" : "fehler"}`);
 }

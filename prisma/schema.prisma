@@ -60,6 +60,9 @@ model Activity {
   setting             String // "indoor" | "outdoor" | "both"
   accessibility       String[]
   accessibilitySource String // "provider" | "verified"
+  amenities           String[]      @default([]) // changingTable | toilets | pramParking | parking (provider-stated)
+  discounts           String[]      @default([]) // koelnPass | butTeilhabe (provider-stated)
+  transit             String? // nearest public-transport stop, as the provider names it
   bookingMode         String // "external_link" | "inquiry"
   externalUrl         String?
   cancellationPolicy  String
@@ -118,6 +121,8 @@ model Session {
   startsAt   DateTime      @db.Timestamptz(3)
   endsAt     DateTime      @db.Timestamptz(3)
   status     SessionStatus @default(scheduled)
+  /// Free places left, when the provider tells us; null = unknown.
+  spotsLeft  Int?
 
   @@index([activityId, startsAt])
   @@index([startsAt])
@@ -148,6 +153,22 @@ model User {
   inquiries   Inquiry[]
   resolved    Report[]   @relation("Resolver")
   occasionNotices OccasionNotice[]
+  spotAlerts      SpotAlert[]
+}
+
+/// "Tell me when a place is free" for one booked-out date. Keyed by activity + start time
+/// (not the session row), so it survives a listing edit that re-creates future sessions.
+model SpotAlert {
+  id         String    @id @default(cuid())
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId     String
+  activityId String
+  startsAt   DateTime  @db.Timestamptz(3)
+  createdAt  DateTime  @default(now())
+  sentAt     DateTime?
+
+  @@unique([userId, activityId, startsAt])
+  @@index([sentAt, startsAt])
 }
 
 /// One holiday-ideas email sent to a parent, so each occasion goes out once (and at most weekly).

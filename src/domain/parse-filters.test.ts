@@ -16,7 +16,16 @@ describe("parseFilters", () => {
       language: "ar",
       setting: "indoor",
       accessibility: "wheelchair",
+      discount: undefined,
+      available: undefined,
     });
+  });
+
+  it("parses the discount and free-places filters", () => {
+    const f = parseFilters({ ermaessigung: "koelnPass", frei: "1" });
+    expect(f.discount).toBe("koelnPass");
+    expect(f.available).toBe(true);
+    expect(parseFilters({ ermaessigung: "gold", frei: "yes" })).toMatchObject({ discount: undefined, available: undefined });
   });
 
   it("drops invalid or hostile values", () => {

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { activityRepository } from "@/data/repository";
 import { parseFilters, countActiveFilters } from "@/domain/parse-filters";
-import { ACCESSIBILITY_TAGS, CATEGORY_SLUGS } from "@/domain/types";
+import { ACCESSIBILITY_TAGS, CATEGORY_SLUGS, DISCOUNT_TAGS } from "@/domain/types";
 import { locales } from "@/i18n/routing";
 import { languageName } from "@/domain/localize";
 import { ExploreResults } from "@/components/ExploreResults";
@@ -185,6 +185,16 @@ export default async function ExplorePage({
                 ...ACCESSIBILITY_TAGS.map((a) => ({ value: a, label: t(`access.${a}`) })),
               ]}
             />
+            <Select
+              name="ermaessigung"
+              label={t("explore.discount")}
+              value={filters.discount}
+              options={[{ value: "", label: t("explore.anyDiscount") }, ...DISCOUNT_TAGS.map((d) => ({ value: d, label: t(`discount.${d}`) }))]}
+            />
+            <label className="flex min-h-12 items-center gap-3 text-sm font-bold">
+              <input type="checkbox" name="frei" value="1" defaultChecked={filters.available === true} className="size-5 accent-[var(--kw-primary)]" />
+              {t("explore.onlyFree")}
+            </label>
             <div className="flex flex-wrap gap-2">
               <button type="submit" className={buttonPrimary}>
                 {t("explore.apply")}

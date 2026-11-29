@@ -1,4 +1,5 @@
-import type { Activity, AccessibilityTag, CategorySlug, LanguageCode, Session, Setting } from "./types";
+import type { Activity, AccessibilityTag, CategorySlug, DiscountTag, LanguageCode, Session, Setting } from "./types";
+import { isBookedOut } from "./availability";
 import { berlinDate, dateRange, type DateRangeKey } from "./time";
 
 export interface ActivityFilters {
@@ -17,6 +18,10 @@ export interface ActivityFilters {
   language?: LanguageCode;
   setting?: Exclude<Setting, "both">;
   accessibility?: AccessibilityTag;
+  /** Only listings that accept KölnPass / the BuT Teilhabe budget. */
+  discount?: DiscountTag;
+  /** Only dates that are not booked out. */
+  available?: boolean;
 }
 
 /**
@@ -72,6 +77,7 @@ export function searchActivities(
         return d >= range.from && d <= range.to;
       });
     }
+    if (filters.available) sessions = sessions.filter((s) => !isBookedOut(s));
     if (sessions.length === 0) continue;
 
     if (filters.q && !matchesText(activity, filters.q)) continue;
@@ -85,6 +91,7 @@ export function searchActivities(
     if (filters.language && !activity.languages.includes(filters.language)) continue;
     if (filters.setting && activity.setting !== filters.setting && activity.setting !== "both") continue;
     if (filters.accessibility && !activity.accessibility.includes(filters.accessibility)) continue;
+    if (filters.discount && !activity.discounts.includes(filters.discount)) continue;
 
     results.push({ activity, sessions });
   }

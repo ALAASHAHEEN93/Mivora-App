@@ -232,6 +232,9 @@ export default async function AdminPage({ params, searchParams }: { params: Prom
                     <Link href={`/admin/bearbeiten/${a.id}`} className="inline-flex min-h-10 items-center text-sm font-bold text-accent underline underline-offset-4">
                       {t("provider.edit")}
                     </Link>
+                    <Link href={`/admin/plaetze/${a.id}`} className="inline-flex min-h-10 items-center text-sm font-bold text-accent underline underline-offset-4">
+                      {t("admin.spots")}
+                    </Link>
                     {a.status === "published" && a.expiresAt > now && (
                       <Link href={`/aktivitaet/${a.slug}`} className="inline-flex min-h-10 items-center text-sm font-bold text-accent underline underline-offset-4">
                         {t("provider.view")}

@@ -168,6 +168,47 @@ export async function sendOccasionSuggestions(
   return sent;
 }
 
+/**
+ * "A place is free again": parents who asked about a booked-out date get one email as soon as
+ * the provider (or an admin) marks it as having places. Alerts for dates that are over or
+ * cancelled are deleted; nothing about the parent is sent to the provider.
+ */
+export async function sendSpotAlerts(db: PrismaClient, send: Send, appUrl: string, now = new Date()) {
+  await db.spotAlert.deleteMany({ where: { startsAt: { lte: now } } });
+  const alerts = await db.spotAlert.findMany({
+    where: { sentAt: null },
+    include: { user: { select: { email: true, locale: true } } },
+    orderBy: { createdAt: "asc" },
+  });
+  let sent = 0;
+  for (const alert of alerts) {
+    const session = await db.session.findFirst({
+      where: { activityId: alert.activityId, startsAt: alert.startsAt },
+      select: { status: true, spotsLeft: true, activity: { select: { slug: true, status: true, expiresAt: true, translations: { select: { locale: true, title: true } } } } },
+    });
+    const live = session && session.activity.status === "published" && session.activity.expiresAt > now && session.status !== "cancelled";
+    if (!live) {
+      await db.spotAlert.delete({ where: { id: alert.id } });
+      continue;
+    }
+    if (session.status === "full" || session.spotsLeft === 0) continue;
+
+    const { locale, email } = alert.user;
+    const t = translator(locale, "spotEmail");
+    const titles = session.activity.translations;
+    const title = titles.find((x) => x.locale === locale)?.title ?? titles.find((x) => x.locale === "de")?.title ?? titles[0]?.title ?? "";
+    const when = formatSessionStart(alert.startsAt.toISOString(), locale);
+    await send({
+      to: email,
+      subject: t("subject", { title }),
+      text: [t("intro", { title, date: when }), "", t("link", { url: `${appUrl}/${locale}/aktivitaet/${session.activity.slug}` }), "", t("note"), "– Mivora"].join("\n"),
+    });
+    await db.spotAlert.update({ where: { id: alert.id }, data: { sentAt: now } });
+    sent++;
+  }
+  return sent;
+}
+
 /** Provider confirms their listing is still current (own listings only). */
 export async function confirmListing(db: PrismaClient, userId: string, activityId: string, now = new Date()) {
   const res = await db.activity.updateMany({ where: { id: activityId, submittedById: userId, status: "published" }, data: { lastVerifiedAt: now, recheckSentAt: null } });

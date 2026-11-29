@@ -143,7 +143,8 @@ sequenceDiagram
 | Bright Sky (DWD open data) | Rain banner | Fixed Köln coordinates | Server-side; failure means no banner |
 | OpenStreetMap tile server | Explore map | Visitor's IP (tile requests) | Only after a consent click. Production needs an EU tile provider with an agreement |
 | images.unsplash.com | Demo listing photos | Visitor's IP | Demo only (Unsplash License). Real listings use uploaded photos |
-| SMTP provider | Sign-in codes, inquiries, reminders, holiday ideas | Recipient email and content | Mailpit locally. EU provider + DPA before going live |
+| SMTP provider | Sign-in codes, inquiries, reminders, holiday ideas, "a place is free" | Recipient email and content | Mailpit locally. EU provider + DPA before going live |
+| Familienportal.NRW, Frühe Hilfen NRW | Outbound links on `/hilfe` | Nothing (plain links, opened only when tapped) | No requests from Mivora |
 
 ---
 
@@ -176,7 +177,7 @@ sequenceDiagram
 
 ## 9. Background jobs
 
-`pnpm jobs:daily` (`scripts/daily-jobs.ts` → `server/jobs.ts`) sends reminder emails for the evening before planned activities, and "still current?" emails to providers. In production it is scheduled at 18:00 on the server ([06](06-test-version-online.md)).
+`pnpm jobs:daily` (`scripts/daily-jobs.ts` → `server/jobs.ts`) sends reminder emails for the evening before planned activities, "still current?" emails to providers, opt-in holiday ideas, and "a place is free" emails (also sent right away when an admin frees a place, [ADR-0005](decisions/0005-free-places-alerts-and-invite-links.md)). In production it is scheduled at 18:00 on the server ([06](06-test-version-online.md)).
 
 ---
 

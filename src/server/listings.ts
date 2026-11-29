@@ -57,6 +57,9 @@ export async function createSubmission(
         setting: input.setting,
         accessibility: input.accessibility,
         accessibilitySource: "provider",
+        amenities: input.amenities,
+        discounts: input.discounts,
+        transit: input.transit,
         bookingMode: input.bookingUrl ? "external_link" : "inquiry",
         externalUrl: input.bookingUrl,
         cancellationPolicy: input.cancellation,
@@ -186,8 +189,16 @@ export async function updateSubmission(
     } else {
       await tx.activityTranslation.deleteMany({ where: { activityId, locale: "en" } });
     }
+    // Keep free-place info for dates that stay the same (so "a place is free" alerts keep working).
+    const before = await tx.session.findMany({ where: { activityId, startsAt: { gte: now } }, select: { startsAt: true, status: true, spotsLeft: true } });
+    const kept = new Map(before.map((s) => [s.startsAt.getTime(), s]));
     await tx.session.deleteMany({ where: { activityId, startsAt: { gte: now } } });
-    await tx.session.createMany({ data: input.sessions.map((s) => ({ activityId, startsAt: new Date(s.startsAt), endsAt: new Date(s.endsAt) })) });
+    await tx.session.createMany({
+      data: input.sessions.map((s) => {
+        const old = kept.get(new Date(s.startsAt).getTime());
+        return { activityId, startsAt: new Date(s.startsAt), endsAt: new Date(s.endsAt), ...(old ? { status: old.status, spotsLeft: old.spotsLeft } : {}) };
+      }),
+    });
     await tx.activity.update({
       where: { id: activityId },
       data: {
@@ -202,6 +213,9 @@ export async function updateSubmission(
         languages: input.languages,
         setting: input.setting,
         accessibility: input.accessibility,
+        amenities: input.amenities,
+        discounts: input.discounts,
+        transit: input.transit,
         bookingMode: input.bookingUrl ? "external_link" : "inquiry",
         externalUrl: input.bookingUrl,
         cancellationPolicy: input.cancellation,
@@ -249,6 +263,9 @@ export async function submissionFormValues(db: PrismaClient, userId: string, act
     languages: a.languages,
     setting: a.setting,
     accessibility: a.accessibility,
+    amenities: a.amenities,
+    discounts: a.discounts,
+    transit: a.transit ?? "",
     district: a.venue.district,
     venueName: a.venue.name,
     street: a.venue.street,
@@ -292,4 +309,48 @@ export async function adminStats(db: PrismaClient, actor: Actor, now = new Date(
     db.user.count(),
   ]);
   return { live, pending, reports, accounts };
+}
+
+/** Future dates of one listing with their free places, for the admin "places" screen. */
+export async function listFutureSessions(db: PrismaClient, actor: Actor, activityId: string, now = new Date()) {
+  if (!isAdmin(actor.email)) throw new Error("forbidden");
+  return db.activity.findUnique({
+    where: { id: activityId },
+    select: {
+      id: true,
+      slug: true,
+      translations: { where: { locale: "de" }, select: { title: true } },
+      sessions: { where: { startsAt: { gte: now }, status: { not: "cancelled" } }, orderBy: { startsAt: "asc" }, select: { id: true, startsAt: true, endsAt: true, status: true, spotsLeft: true } },
+    },
+  });
+}
+
+export type AvailabilityUpdate = { sessionId: string; full: boolean; spotsLeft: number | null };
+
+/** Parses the admin "places" form: per date a "booked out" box and an optional number of free places. */
+export function parseAvailabilityForm(form: { getAll(name: string): unknown[]; get(name: string): unknown }): AvailabilityUpdate[] {
+  const ids = form.getAll("sessionId").filter((v): v is string => typeof v === "string" && v.length > 0 && v.length <= 60);
+  return ids.map((sessionId) => {
+    const raw = String(form.get(`spots-${sessionId}`) ?? "").trim();
+    const n = /^\d{1,4}$/.test(raw) ? Number(raw) : null;
+    return { sessionId, full: form.get(`full-${sessionId}`) === "yes" || n === 0, spotsLeft: n };
+  });
+}
+
+/**
+ * Admin sets free places per date. Only future, non-cancelled dates of this listing change.
+ * Returns how many dates changed; the caller then sends "a place is free" alerts.
+ */
+export async function updateAvailability(db: PrismaClient, actor: Actor, activityId: string, updates: AvailabilityUpdate[], now = new Date()) {
+  if (!isAdmin(actor.email)) throw new Error("forbidden");
+  let changed = 0;
+  for (const u of updates) {
+    const res = await db.session.updateMany({
+      where: { id: u.sessionId, activityId, startsAt: { gte: now }, status: { not: "cancelled" } },
+      data: { status: u.full ? "full" : "scheduled", spotsLeft: u.full ? 0 : u.spotsLeft },
+    });
+    changed += res.count;
+  }
+  if (changed > 0) await db.auditLog.create({ data: { activityId, actorId: actor.id, action: "availability_updated" } });
+  return changed;
 }

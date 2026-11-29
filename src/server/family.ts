@@ -50,6 +50,7 @@ export async function exportAccount(db: PrismaClient, userId: string) {
       saved: { select: { activityId: true, createdAt: true } },
       planned: { select: { activityId: true, startsAt: true, endsAt: true, childIds: true, createdAt: true } },
       occasionNotices: { select: { occasionKey: true, sentAt: true } },
+      spotAlerts: { select: { activityId: true, startsAt: true, createdAt: true, sentAt: true } },
     },
   });
   if (!user) return null;
@@ -62,6 +63,7 @@ export async function exportAccount(db: PrismaClient, userId: string) {
     signedInDevices: user.sessions,
     emailSettings: { reminders: user.remindersEnabled, holidayIdeasSince: user.occasionEmailsSince },
     holidayIdeasSent: user.occasionNotices,
+    placeFreeAlerts: user.spotAlerts,
   };
 }
 

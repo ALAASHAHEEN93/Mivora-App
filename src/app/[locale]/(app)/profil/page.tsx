@@ -281,6 +281,15 @@ export default async function ProfilePage({
         <Link href="/fuer-anbieter" className="min-h-10 py-2 font-bold text-ink underline underline-offset-4">
           {t("home.providersShort")}
         </Link>
+        <Link href="/ferienplaner" className="min-h-10 py-2 font-bold text-ink underline underline-offset-4">
+          {t("holiday.title")}
+        </Link>
+        <Link href="/hilfe" className="min-h-10 py-2 font-bold text-ink underline underline-offset-4">
+          {t("help.title")}
+        </Link>
+        <Link href="/leichte-sprache" className="min-h-10 py-2 font-bold text-ink underline underline-offset-4">
+          {t("easy.title")}
+        </Link>
       </section>
 
       <section className="flex flex-col gap-1 rounded-2xl bg-surface p-4 text-sm text-muted">

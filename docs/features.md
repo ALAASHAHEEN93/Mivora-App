@@ -5,7 +5,7 @@ What Mivora does today and what is planned, grouped by area. Every feature has a
 - **Scope source:** [01-product-brief-and-mvp.md §4](01-product-brief-and-mvp.md) (MoSCoW). **Build order:** [05-implementation-plan.md](05-implementation-plan.md). **Progress:** [status.md](status.md).
 - **Status:** ✅ Done (works locally) · 🟡 Partly done · 💤 Not started. Nothing is deployed; everything runs on **demo data** unless a local database is set up.
 
-_Last updated: 2026-11-25, from the code at commit `af30ef3`._
+_Last updated: 2026-11-29 (holiday planner, free places and alerts, invite links, KölnPass/BuT, practical info, help and Leichte Sprache pages)._
 
 ---
 
@@ -25,8 +25,14 @@ _Last updated: 2026-11-25, from the code at commit `af30ef3`._
 | F-ACT-03 | Report a problem | ✅ | `ReportProblem.tsx`, `server/reports.ts` |
 | F-ACT-04 | Booking request by email (inquiry) | ✅ | `InquiryForm.tsx`, `server/inquiries.ts` |
 | F-ACT-05 | External booking link | ✅ | `Activity.externalUrl` |
+| F-ACT-06 | Free places per date ("Nur noch 3 Plätze", "Ausgebucht") | ✅ | `domain/availability.ts`, `SpotBadge.tsx`, admin `/admin/plaetze/[id]` |
+| F-ACT-07 | "Platz frei? Sag mir Bescheid" email alert | ✅ | `server/spot-alerts.ts`, `sendSpotAlerts` in `server/jobs.ts`, [ADR-0005](decisions/0005-free-places-alerts-and-invite-links.md) |
+| F-ACT-08 | Invite friends to one date (stateless link `?termin=`) | ✅ | `ShareButton.tsx` (compact), activity page, calendar |
+| F-ACT-09 | KölnPass / Bildung und Teilhabe accepted (provider-stated) + filter | ✅ | `Activity.discounts`, `domain/filters.ts` |
+| F-ACT-10 | Practical info: changing table, toilets, pram space, parking, nearest stop | ✅ | `Activity.amenities`, `Activity.transit` |
 | F-SAV-01 | Saved list (device, synced with account) | ✅ | `app/[locale]/(app)/gemerkt`, `saved-store.ts`, `server/lists.ts` |
 | F-CAL-01 | Calendar: month/week, per child, overlap warnings, .ics | ✅ | `app/[locale]/(app)/meine-woche`, `domain/calendar.ts` |
+| F-CAL-02 | Holiday planner: open school-break days per child + ideas | ✅ | `app/[locale]/(app)/ferienplaner`, `domain/holiday-plan.ts` |
 | F-ACC-01 | Family account: email code sign-in | ✅ | `app/[locale]/anmelden`, `server/auth/*` |
 | F-ACC-02 | Child profiles, data export, account deletion | ✅ | `app/[locale]/(app)/profil`, `server/family.ts`, `api/account/export` |
 | F-ACC-03 | Reminder and "still current?" emails | ✅ | `server/jobs.ts`, `scripts/daily-jobs.ts` |
@@ -48,6 +54,8 @@ _Last updated: 2026-11-25, from the code at commit `af30ef3`._
 | F-PLAT-05 | SEO: schema.org `Event` | ✅ | activity page |
 | F-PLAT-06 | Legal pages | 🟡 | Placeholders in `rechtliches/[page]`; texts need a lawyer |
 | F-PLAT-07 | About page | ✅ | `app/[locale]/(app)/ueber` |
+| F-PLAT-10 | Help & advice page (help lines, NRW portals) | ✅ | `app/[locale]/(app)/hilfe`, `content/help-contacts.ts` |
+| F-PLAT-11 | Mivora in Leichte Sprache | 🟡 | `app/[locale]/(app)/leichte-sprache`, `content/leichte-sprache.ts`. Not yet checked by a test reader |
 | F-PLAT-08 | Cookieless analytics | 💤 | — |
 | F-PLAT-09 | Re-verify queue for stale listings | 🟡 | "Still current?" email exists; no admin queue |
 | F-OPS-01 | Password-protected test version online | 🟡 | Prepared in `deploy/` ([06](06-test-version-online.md)); not deployed |
@@ -66,7 +74,7 @@ _Last updated: 2026-11-25, from the code at commit `af30ef3`._
 - **F-HOME-02 Suggestions:** for signed-in families, "Für {child}" rows are computed from birth year and interests. Nothing extra is stored.
 - **F-HOME-03 Surprise picker:** kids tap, the card shuffles through today's activities and lands on one. If nothing is left today, it suggests the coming days.
 - **F-HOME-04 Rain banner:** the Deutscher Wetterdienst rain outlook for Köln, via the free Bright Sky API. Only fixed city coordinates are sent. Any failure means no banner. Indoor ideas that fit the family's children (child profiles, or the welcome-screen ages) come first: more children by age, then interests, then the soonest date (`rankForFamily` in `domain/suggestions.ts`). Nothing is filtered out.
-- **F-EXP-01 Explore:** filters for text, date, child's age, category, district, price, language, indoor/outdoor and accessibility. It is a plain GET form, so it works without JavaScript, and filters live in the URL.
+- **F-EXP-01 Explore:** filters for text, date, child's age, category, district, price, language, indoor/outdoor, accessibility, KölnPass/BuT and "only dates with free places". It is a plain GET form, so it works without JavaScript, and filters live in the URL.
 - **F-EXP-02 Map:** Leaflet with OpenStreetMap tiles, loaded only after the user clicks to agree (tiles come from a third party). "Near me" uses the device location, which never leaves the device.
 - **Categories:** `sports, music, dance, arts, stem, theatre, museum, outdoors, baby, holidayCamp` (`domain/types.ts`).
 
@@ -75,7 +83,11 @@ _Last updated: 2026-11-25, from the code at commit `af30ef3`._
 - **Freshness rule:** drafts, expired listings and past or cancelled sessions never show as upcoming (`domain/filters.ts`, `upcomingSessions`).
 - **F-ACT-04 Inquiry:** a form with an explicit consent checkbox. The email goes to the provider with Reply-To set to the parent.
 
+- **F-ACT-06/07 Free places:** admins set free places or "booked out" per date. On a booked-out date, signed-in parents tap the bell and get one email when a place frees up (keyed by activity + start time, so edits don't lose it). The provider still gives out places; Mivora only tells.
+- **F-ACT-08 Invite:** the people button on each date opens the share sheet with a link to that date. The friend's page highlights it. Nothing is stored.
+
 ### Planning
+- **F-CAL-02 Holiday planner:** choose dates (Mon–Fri, up to 6 weeks) and care hours per day (2/4/6/8). For each child it shows covered vs. open days (overlapping dates counted once; a date with no child assigned counts for everyone) and up to 3 ideas per open day: holiday camps first, then longer offers, never booked-out dates. "Plan for {child}" also assigns the child. Calculated on the device.
 - **F-SAV-01 / F-CAL-01:** Saved and Calendar work on the device without an account. After sign-in they sync with the family account: merged on first sign-in, the account wins afterwards, and the device copy is cleared on sign-out. The calendar assigns children to dates, filters by child, uses child colours, warns only when the *same* child is double-booked, and exports `.ics`.
 
 ### Accounts

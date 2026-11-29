@@ -5,6 +5,16 @@ Notable changes, newest first. Format based on [Keep a Changelog](https://keepac
 ## [Unreleased]
 
 ### Added
+- 2026-11-29: Features the regional family portals don't have ([ADR-0005](docs/decisions/0005-free-places-alerts-and-invite-links.md)):
+  - **Holiday planner** `/ferienplaner`: pick the school-break days and the care hours you need per day. It shows which weekdays are still open for each child and suggests holiday camps and longer offers to fill them. Calculated on the device from the family calendar; nothing new is stored. Linked from Meine Woche, Profil and the footer.
+  - **Free places:** "Nur noch 3 Plätze" / "Ausgebucht" on each date. Admins set free places per date at `/admin/plaetze/[id]`. Explore filter "Nur Termine mit freien Plätzen".
+  - **"Platz frei? Sag mir Bescheid":** on a booked-out date, signed-in parents get one email when a place frees up (sent right away after an admin change, and by `pnpm jobs:daily`). New `SpotAlert` table.
+  - **Invite friends:** an invite button on every date (activity page and calendar) shares a link to that exact date. The friend sees it highlighted and can plan it in one tap. Nothing is stored.
+  - **KölnPass and Bildung und Teilhabe (BuT):** listings can say they accept them (provider-stated). Explore filter "Ermäßigung".
+  - **Practical info:** changing table, toilets, space for prams, parking and the nearest stop on the activity page (provider-stated). New admin form fields.
+  - **Hilfe & Beratung** `/hilfe`: free help lines (112, 110, 116 117, Giftnotruf NRW, Nummer gegen Kummer, Elterntelefon, Hilfetelefon) and links to Familienportal.NRW and Frühe Hilfen NRW.
+  - **Leichte Sprache** `/leichte-sprache`: how Mivora works in easy-to-read German.
+  - Migration `practical_info_spots`: `Activity.amenities/discounts/transit`, `Session.spotsLeft`, `SpotAlert`. Demo data shows all of it (invented).
 - 2026-11-27: Holiday idea emails (opt-in, [ADR-0004](docs/decisions/0004-holiday-idea-emails-opt-in.md)): about a week before Christmas, Köln carnival, St. Martin, Nikolaus, Halloween, Easter or NRW school holidays, `pnpm jobs:daily` emails parents up to 5 activities in that window that fit their children. Off by default; switch "Ideen zu Feiertagen & Ferien" in Profil. Once per occasion, at most weekly, never empty. Occasion calendar with Easter/carnival dates in `domain/occasions.ts`; NRW school-break dates still to fill in. New `User.occasionEmailsSince` and `OccasionNotice` (migration `occasion_emails`); both included in the data export.
 - 2026-11-27: Rainy days on the home screen: the indoor ideas that fit the family's children (by age, then interests) now come first, with the line "Passend für eure Kinder zuerst." Uses child profiles or the welcome-screen ages; nothing new is stored or sent.
 - 2026-11-26: Empty-state scenes with the star mascot (`components/illustrations/EmptyArt.tsx`): nothing saved (empty heart), no search results (magnifier), nothing planned today (napping star + calendar), not found (signpost), screen error (plaster), offline (cloud). Used on Gemerkt, Entdecken, Kalender, the not-found pages, the error screen and `offline.html`. The star now has sleepy, curious and "oops" faces.

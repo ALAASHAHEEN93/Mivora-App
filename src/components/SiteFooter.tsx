@@ -64,6 +64,15 @@ export async function SiteFooter() {
             <Link href="/entdecken" className={link}>
               {t("nav.explore")}
             </Link>
+            <Link href="/ferienplaner" className={link}>
+              {t("holiday.title")}
+            </Link>
+            <Link href="/hilfe" className={link}>
+              {t("help.title")}
+            </Link>
+            <Link href="/leichte-sprache" className={link}>
+              {t("easy.title")}
+            </Link>
             {email && (
               <a href={`mailto:${email}`} className={link}>
                 {t("footer.contact")}

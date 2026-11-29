@@ -140,7 +140,10 @@
     "mapConsentTitle": "Show the map?",
     "mapConsentText": "The map is loaded from OpenStreetMap, which receives your IP address.",
     "mapLoad": "Load map",
-    "you": "You are here"
+    "you": "You are here",
+    "discount": "Discount",
+    "anyDiscount": "Any",
+    "onlyFree": "Only dates with free places"
   },
   "access": {
     "wheelchair": "Wheelchair accessible",
@@ -183,7 +186,27 @@
     "notFound": "This activity is no longer available.",
     "photoCredit": "Photo: {name} / Unsplash",
     "sourceProvider": "Submitted by the provider, reviewed by Mivora",
-    "photoByProvider": "Photo: {name}"
+    "photoByProvider": "Photo: {name}",
+    "amenitiesLabel": "Practical things on site",
+    "discountsLabel": "Discounts",
+    "discountsProvider": "As stated by the provider. Please show your proof when you sign up.",
+    "practicalLabel": "Practical info",
+    "transitLabel": "Stop",
+    "invitedBanner": "You've been invited to this date: {date}. Add it to your plan if you're coming!",
+    "inviteFriends": "Invite friends",
+    "inviteText": "Want to come along? {title} on {date}:",
+    "spotAlert": "Tell me when a place is free",
+    "spotAlertOn": "We'll let you know",
+    "bookedOut": "Booked out",
+    "fewSpots": "{count, plural, one {Only # place left} other {Only # places left}}",
+    "spotStatus": {
+      "ok": "Done! We'll email you as soon as a place becomes free.",
+      "geloescht": "Okay, we won't contact you about this date any more.",
+      "aus": "This preview has no accounts yet. Later you can ask to be notified here.",
+      "limit": "You're already waiting for a lot of dates. Please remove a few first.",
+      "frei": "Good news: this date has free places again.",
+      "fehler": "That didn't work. Please try again."
+    }
   },
   "saved": {
     "title": "Saved",
@@ -235,7 +258,9 @@
     "all": "Everyone",
     "whoGoes": "Who's going?",
     "forChildren": "For: {names}",
-    "conflictChild": "Heads up: two things at the same time for {names}."
+    "conflictChild": "Heads up: two things at the same time for {names}.",
+    "holidayPlanner": "Holiday planner",
+    "holidayPlannerHint": "Which holiday days are still open?"
   },
   "welcome": {
     "title": "Welcome to Mivora",
@@ -408,7 +433,10 @@
     "currentPhoto": "Current photo – choose a new one below to replace it.",
     "staleQuestion": "Still current?",
     "confirmCurrent": "Yes, still current",
-    "confirmedDone": "Thanks! Your listing is confirmed as current."
+    "confirmedDone": "Thanks! Your listing is confirmed as current.",
+    "discountsHint": "Only tick this if you really accept the KölnPass or the BuT participation budget.",
+    "transitLabel": "Nearest stop (optional)",
+    "transitHint": "For example: KVB Neumarkt"
   },
   "admin": {
     "title": "Admin dashboard",
@@ -436,7 +464,16 @@
     "allEmpty": "No activities yet.",
     "noUpcoming": "No upcoming dates",
     "saved": "Saved – the activity is waiting for review.",
-    "expired": "Expired"
+    "expired": "Expired",
+    "spots": "Places",
+    "spotsTitle": "Free places",
+    "spotsHint": "Enter how many places are free, or mark a date as booked out. When a booked-out date frees up, waiting parents get an email right away.",
+    "spotsSaved": "Saved. Waiting parents are being notified.",
+    "spotsNothing": "Nothing changed.",
+    "spotsNone": "No upcoming dates.",
+    "spotsLeftLabel": "Free places",
+    "spotsFull": "Booked out",
+    "spotsSave": "Save"
   },
   "system": {
     "notFoundTitle": "Oops, this page doesn't exist",
@@ -593,5 +630,89 @@
     "intro": "Hello! For {dates} we found these ideas for your family:",
     "more": "More ideas: {url}",
     "optOut": "You get this email because you switched on holiday ideas. You can switch them off in your profile: {url}"
+  },
+  "amenity": {
+    "changingTable": "Baby changing table",
+    "toilets": "Toilets",
+    "pramParking": "Space for prams",
+    "parking": "Parking"
+  },
+  "discount": {
+    "koelnPass": "KölnPass",
+    "butTeilhabe": "Bildung und Teilhabe (BuT, education package)"
+  },
+  "holiday": {
+    "title": "Holiday planner",
+    "intro": "For working parents: choose the school holiday days and how many hours of care you need each day. Mivora shows which days are still open for each child and suggests holiday offers that fit.",
+    "whenTitle": "When are the holidays?",
+    "break": {
+      "easterBreak": "Easter holidays",
+      "summerBreak": "Summer holidays",
+      "autumnBreak": "Autumn holidays",
+      "christmasBreak": "Christmas holidays"
+    },
+    "nextWeek": "Next week",
+    "nextTwoWeeks": "Next 2 weeks",
+    "from": "From",
+    "to": "To",
+    "needLabel": "Care per day",
+    "needHours": "{count, plural, one {# hour} other {# hours}}",
+    "badRange": "Please choose dates from today on, with “To” after “From”.",
+    "tooLong": "We show the first {count} weeks.",
+    "breaksSoon": "The official NRW school holiday dates are coming soon. Until then, choose the days yourself.",
+    "summaryTitle": "Overview: {range}",
+    "family": "Family",
+    "covered": "{covered} of {total} days covered",
+    "gapsLeft": "{count, plural, one {# day still open} other {# days still open}}",
+    "noKidsHint": "With child profiles you see what's missing for each child.",
+    "addKids": "Add children",
+    "daysLabel": "Holiday days",
+    "dayCovered": "{name}: {hours} h",
+    "dayGap": "{name}: open ({hours} h)",
+    "ideasTitle": "Fits this day:",
+    "camp": "Holiday programme",
+    "planFor": "Plan for {name}",
+    "noIdeas": "We don't have a matching offer for this day yet.",
+    "privacyNote": "The plan is made on your device from your family calendar. Mivora stores nothing new for it.",
+    "ageChild": "Child ({age})"
+  },
+  "spotEmail": {
+    "subject": "Place free: {title}",
+    "intro": "Good news! A place is free again for “{title}” on {date}.",
+    "link": "Be quick: {url}",
+    "note": "You get this email because you asked to be told. Places are given out by the provider, not by Mivora."
+  },
+  "help": {
+    "title": "Help & advice",
+    "lead": "Mivora helps with free time. For questions about money, parenting, health or hard times, there are free services. Here are the most important ones.",
+    "emergencyTitle": "In an emergency",
+    "talkTitle": "Talking helps",
+    "talkText": "Free and anonymous, even if it's “just” a question. Mostly in German.",
+    "portalsTitle": "Information and advice in NRW",
+    "numbers": {
+      "emergency": "Emergency: fire brigade and ambulance",
+      "police": "Police",
+      "doctorOnCall": "On-call doctor (nights, weekends)",
+      "poison": "Poison emergency line NRW",
+      "kidsLine": "Nummer gegen Kummer: helpline for children and teens",
+      "kidsLineHint": "For children and young people",
+      "parentsLine": "Parents' helpline (Elterntelefon)",
+      "parentsLineHint": "For mothers, fathers and everyone raising children",
+      "violenceLine": "Helpline for violence against women",
+      "violenceLineHint": "Day and night, in many languages"
+    },
+    "portals": {
+      "familienportal": "Familienportal.NRW",
+      "familienportalText": "Parental allowance, applications and advice centres near you. Also in several languages.",
+      "fruehehilfen": "Frühe Hilfen NRW",
+      "fruehehilfenText": "Local support for families with babies and small children."
+    },
+    "notConnected": "Mivora is not connected to these services. The links open other websites.",
+    "easyLink": "Mivora in easy German (Leichte Sprache)"
+  },
+  "easy": {
+    "title": "Easy German (Leichte Sprache)",
+    "germanOnly": "This page is in German, written in easy-to-read language (Leichte Sprache).",
+    "helpLink": "Help & advice"
   }
 }
