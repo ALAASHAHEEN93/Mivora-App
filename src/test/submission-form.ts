@@ -16,6 +16,7 @@ export function validSubmissionForm(over: Record<string, string | string[] | nul
     accessibility: ["stroller"],
     amenities: ["changingTable", "toilets"],
     discounts: ["koelnPass"],
+    bring: ["indoorShoes", "drink"],
     transit: "Haltestelle Teststraße",
     district: "Kalk",
     venueName: "Turnhalle",

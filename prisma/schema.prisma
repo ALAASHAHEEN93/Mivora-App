@@ -62,6 +62,7 @@ model Activity {
   accessibilitySource String // "provider" | "verified"
   amenities           String[]      @default([]) // changingTable | toilets | pramParking | parking (provider-stated)
   discounts           String[]      @default([]) // koelnPass | butTeilhabe (provider-stated)
+  bring               String[]      @default([]) // what to bring, BRING_TAGS (provider-stated)
   transit             String? // nearest public-transport stop, as the provider names it
   bookingMode         String // "external_link" | "inquiry"
   externalUrl         String?

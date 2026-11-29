@@ -18,6 +18,7 @@ describe("parseFilters", () => {
       accessibility: "wheelchair",
       discount: undefined,
       available: undefined,
+      familyTogether: undefined,
     });
   });
 
@@ -51,5 +52,11 @@ describe("parseFilters", () => {
 
   it("counts active filters except search text", () => {
     expect(countActiveFilters(parseFilters({ q: "a", alter: "5", preis: "0" }))).toBe(2);
+  });
+
+  it("'all my children together' is only a flag; ages never come from the URL", () => {
+    expect(parseFilters({ zusammen: "1" }).familyTogether).toBe(true);
+    expect(parseFilters({ zusammen: "4,9" }).familyTogether).toBeUndefined();
+    expect(parseFilters({ kinder: "3,7" })).not.toHaveProperty("together");
   });
 });

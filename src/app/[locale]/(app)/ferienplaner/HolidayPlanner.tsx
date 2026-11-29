@@ -37,7 +37,8 @@ export function HolidayPlanner({
   const now = useMemo(() => new Date(nowIso), [nowIso]);
   const nextMonday = addDays(startOfWeek(today), 7);
 
-  const [from, setFrom] = useState(breaks[0]?.from ?? nextMonday);
+  // A break that already started is planned from today on.
+  const [from, setFrom] = useState(breaks[0] ? (breaks[0].from < today ? today : breaks[0].from) : nextMonday);
   const [to, setTo] = useState(breaks[0]?.to ?? addDays(nextMonday, 4));
   const [needHours, setNeedHours] = useState<number>(4);
 
@@ -61,7 +62,7 @@ export function HolidayPlanner({
   const rangeLabel = (a: string, b: string) => `${shortFmt.format(asDate(a))} – ${shortFmt.format(asDate(b))}`;
 
   function setRange(f: string, l: string) {
-    setFrom(f);
+    setFrom(f < today ? today : f);
     setTo(l);
   }
 
@@ -94,7 +95,7 @@ export function HolidayPlanner({
         <div className="-mx-1 flex flex-wrap gap-2">
           {breaks.map((b) => (
             <button key={b.id + b.from} type="button" onClick={() => setRange(b.from, b.to)} className="min-h-11 rounded-full bg-sun-100 px-4 font-bold">
-              {t(`break.${b.id}`)}
+              {t(`break.${b.id}`)} {b.from.slice(0, 4)}
             </button>
           ))}
           <button type="button" onClick={() => setRange(nextMonday, addDays(nextMonday, 4))} className="min-h-11 rounded-full bg-sun-100 px-4 font-bold">

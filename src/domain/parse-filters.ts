@@ -39,9 +39,12 @@ export function parseFilters(raw: Raw): ActivityFilters {
     accessibility: oneOf(one(raw, "barrierefrei"), ACCESSIBILITY_TAGS),
     discount: oneOf(one(raw, "ermaessigung"), DISCOUNT_TAGS),
     available: one(raw, "frei") === "1" ? true : undefined,
+    // Only a flag in the URL: the children's ages come from the profile or the device cookie,
+    // so they never appear in links or server logs.
+    familyTogether: one(raw, "zusammen") === "1" ? true : undefined,
   };
 }
 
 export function countActiveFilters(f: ActivityFilters): number {
-  return Object.entries(f).filter(([k, v]) => k !== "q" && v !== undefined && v !== "all").length;
+  return Object.entries(f).filter(([k, v]) => k !== "q" && k !== "together" && v !== undefined && v !== "all").length;
 }

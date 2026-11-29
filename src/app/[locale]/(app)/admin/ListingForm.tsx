@@ -2,7 +2,7 @@
 
 import { useActionState, useEffect, useId, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { ACCESSIBILITY_TAGS, AMENITY_TAGS, CATEGORY_SLUGS, DISCOUNT_TAGS } from "@/domain/types";
+import { ACCESSIBILITY_TAGS, AMENITY_TAGS, BRING_TAGS, CATEGORY_SLUGS, DISCOUNT_TAGS } from "@/domain/types";
 import { KOELN_DISTRICTS, MAX_REPEAT_WEEKS } from "@/domain/submission";
 import { localeNames, locales } from "@/i18n/routing";
 import { submitListing, type SubmitState } from "./listing-actions";
@@ -264,6 +264,19 @@ export function ListingForm({
               ))}
             </div>
             <p className="text-sm text-muted">{t("provider.discountsHint")}</p>
+          </div>
+          <div className="flex flex-col gap-2" role="group" aria-labelledby={`${uid}-bring`}>
+            <span id={`${uid}-bring`} className="font-bold">
+              {t("activity.bringLabel")}
+            </span>
+            <div className="flex flex-wrap gap-2">
+              {BRING_TAGS.map((b) => (
+                <label key={b} className={chip}>
+                  <input type="checkbox" name="bring" value={b} defaultChecked={many("bring").includes(b)} className="size-4 accent-[var(--kw-primary)]" />
+                  {t(`bring.${b}`)}
+                </label>
+              ))}
+            </div>
           </div>
         </>,
       )}

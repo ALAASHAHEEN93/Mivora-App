@@ -36,7 +36,11 @@ self.addEventListener("fetch", (event) => {
         (hit) =>
           hit ||
           fetch(req).then((res) => {
-            if (res.ok) caches.open(STATIC).then((c) => c.put(req, res.clone()));
+            // Clone now: by the time the cache opens, the page may already have read the body.
+            if (res.ok) {
+              const copy = res.clone();
+              caches.open(STATIC).then((c) => c.put(req, copy));
+            }
             return res;
           }),
       ),

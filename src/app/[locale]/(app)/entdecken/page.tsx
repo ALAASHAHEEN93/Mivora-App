@@ -9,6 +9,8 @@ import { ExploreResults } from "@/components/ExploreResults";
 import { ChipLink, EmptyState, buttonPrimary, buttonSecondary } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
 import { Icon } from "@/components/Icon";
+import { homeChildren } from "@/server/home-children";
+import { childSpans } from "@/server/family-spans";
 
 type SearchParams = Record<string, string | string[] | undefined>;
 
@@ -64,6 +66,13 @@ export default async function ExplorePage({
   const raw = await searchParams;
   const filters = parseFilters(raw);
   const t = await getTranslations();
+  // "All my children together": ages from the profile or the welcome-screen cookie (never the URL).
+  const now = new Date();
+  const kids = await homeChildren(now);
+  const spans = childSpans(kids, now);
+  const canTogether = spans.length >= 2;
+  if (filters.familyTogether && canTogether) filters.together = spans;
+  const kidsLabel = new Intl.ListFormat(locale, { type: "conjunction" }).format(spans.map(([l, h]) => (l === h ? String(l) : `${l}–${h}`)));
   const [results, districts] = await Promise.all([activityRepository.search(filters), activityRepository.districts()]);
   const activeCount = countActiveFilters(filters);
 
@@ -191,6 +200,12 @@ export default async function ExplorePage({
               value={filters.discount}
               options={[{ value: "", label: t("explore.anyDiscount") }, ...DISCOUNT_TAGS.map((d) => ({ value: d, label: t(`discount.${d}`) }))]}
             />
+            {canTogether && (
+              <label className="flex min-h-12 items-center gap-3 text-sm font-bold">
+                <input type="checkbox" name="zusammen" value="1" defaultChecked={filters.familyTogether === true} className="size-5 accent-[var(--kw-primary)]" />
+                {t("explore.together", { ages: kidsLabel })}
+              </label>
+            )}
             <label className="flex min-h-12 items-center gap-3 text-sm font-bold">
               <input type="checkbox" name="frei" value="1" defaultChecked={filters.available === true} className="size-5 accent-[var(--kw-primary)]" />
               {t("explore.onlyFree")}

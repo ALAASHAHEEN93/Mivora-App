@@ -37,6 +37,7 @@ export function toDomain(row: ActivityRow): D.Activity {
     accessibilitySource: row.accessibilitySource as D.Activity["accessibilitySource"],
     amenities: row.amenities as D.AmenityTag[],
     discounts: row.discounts as D.DiscountTag[],
+    bring: row.bring as D.BringTag[],
     ...(row.transit ? { transit: row.transit } : {}),
     bookingMode: row.bookingMode as D.Activity["bookingMode"],
     ...(row.externalUrl ? { externalUrl: row.externalUrl } : {}),

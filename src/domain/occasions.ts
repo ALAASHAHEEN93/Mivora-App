@@ -22,10 +22,28 @@ export interface Occasion {
 export const LEAD_DAYS = 7;
 
 /**
- * NRW school holidays. Fill in from the official list of the NRW school ministry
- * (Ferienordnung NRW); never guess dates. Without entries, only holidays are announced.
+ * NRW school holidays, first and last Ferientag as printed in the official Ferienordnung of the
+ * NRW school ministry: https://www.schulministerium.nrw/service/ferienordnung-nrw-bis-2029-30
+ * (read 2026-11-29). Never guess dates; add new school years from that page.
+ * Not included: single Pfingst days (18.05.2027, 22.05.2029) and each school's three or four
+ * "bewegliche Ferientage" (parents get those from the school).
  */
-export const NRW_SCHOOL_BREAKS: readonly { id: (typeof SCHOOL_BREAK_IDS)[number]; from: string; to: string }[] = [];
+export const NRW_SCHOOL_BREAKS: readonly { id: (typeof SCHOOL_BREAK_IDS)[number]; from: string; to: string }[] = [
+  // 2026/27
+  { id: "autumnBreak", from: "2026-10-17", to: "2026-10-31" },
+  { id: "christmasBreak", from: "2026-12-23", to: "2027-01-06" },
+  { id: "easterBreak", from: "2027-03-22", to: "2027-04-03" },
+  { id: "summerBreak", from: "2027-07-19", to: "2027-08-31" },
+  // 2027/28
+  { id: "autumnBreak", from: "2027-10-23", to: "2027-11-06" },
+  { id: "christmasBreak", from: "2027-12-24", to: "2028-01-08" },
+  { id: "easterBreak", from: "2028-04-10", to: "2028-04-22" },
+  { id: "summerBreak", from: "2028-07-10", to: "2028-08-22" },
+  // 2028/29
+  { id: "autumnBreak", from: "2028-10-23", to: "2028-11-04" },
+  { id: "christmasBreak", from: "2028-12-21", to: "2029-01-05" },
+  { id: "easterBreak", from: "2029-03-26", to: "2029-04-07" },
+];
 
 /** Easter Sunday (Gregorian calendar, anonymous algorithm by Meeus/Jones/Butcher). */
 export function easterSunday(year: number): string {

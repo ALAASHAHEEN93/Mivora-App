@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildDemoActivities } from "@/data/demo-activities";
-import { searchActivities, upcomingSessions } from "./filters";
+import { fitsAllChildren, searchActivities, upcomingSessions } from "./filters";
 import { berlinDate, dateRange, weekday } from "./time";
 
 // A Wednesday at 12:00 Berlin time (winter, UTC+1).
@@ -34,6 +34,18 @@ describe("freshness rules", () => {
 });
 
 describe("filters", () => {
+  it("siblings together: only activities whose age range fits every child", () => {
+    const res = searchActivities(data, { together: [[4, 4], [9, 9]] }, NOW);
+    expect(res.length).toBeGreaterThan(0);
+    for (const r of res) {
+      expect(r.activity.ageMin).toBeLessThanOrEqual(4);
+      expect(r.activity.ageMax).toBeGreaterThanOrEqual(9);
+    }
+    // A birth-year child "5 or 6" fits an activity for 6–10.
+    expect(fitsAllChildren({ ageMin: 6, ageMax: 10 }, [[5, 6], [9, 9]])).toBe(true);
+    expect(fitsAllChildren({ ageMin: 7, ageMax: 10 }, [[5, 6], [9, 9]])).toBe(false);
+  });
+
   it("filters by KölnPass / BuT", () => {
     const res = searchActivities(data, { discount: "butTeilhabe" }, NOW);
     expect(res.length).toBeGreaterThan(0);

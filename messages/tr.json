@@ -82,7 +82,11 @@
     "moreTitle": "Mivora hakkında",
     "aboutShort": "Mivora hakkında",
     "providersShort": "Sağlayıcılar için",
-    "pickerHintSoon": "Bugün başka etkinlik yok – önümüzdeki günler için bir fikir almak için dokun!"
+    "pickerHintSoon": "Bugün başka etkinlik yok – önümüzdeki günler için bir fikir almak için dokun!",
+    "togetherTitle": "Hep birlikte",
+    "togetherText": "{names} için aynı anda uygun",
+    "togetherEmpty": "Şu anda tüm çocuklarınıza aynı anda uyan bir şey yok.",
+    "ageShortName": "Çocuk ({age})"
   },
   "date": {
     "today": "Bugün",
@@ -143,7 +147,8 @@
     "you": "Buradasın",
     "discount": "İndirim",
     "anyDiscount": "Fark etmez",
-    "onlyFree": "Sadece boş yeri olan tarihler"
+    "onlyFree": "Sadece boş yeri olan tarihler",
+    "together": "Tüm çocuklarıma birlikte uygun ({ages})"
   },
   "access": {
     "wheelchair": "Tekerlekli sandalyeye uygun",
@@ -206,7 +211,8 @@
       "limit": "Zaten çok sayıda tarih için bekliyorsunuz. Önce birkaçını silin.",
       "frei": "İyi haber: Bu tarihte yine boş yer var.",
       "fehler": "Bu işe yaramadı. Lütfen tekrar deneyin."
-    }
+    },
+    "bringLabel": "Lütfen yanınızda getirin"
   },
   "saved": {
     "title": "Kaydedilenler",
@@ -260,7 +266,14 @@
     "forChildren": "Kimin için: {names}",
     "conflictChild": "Dikkat: {names} için aynı saatte iki etkinlik var.",
     "holidayPlanner": "Tatil planlayıcı",
-    "holidayPlannerHint": "Hangi tatil günleri hâlâ boş?"
+    "holidayPlannerHint": "Hangi tatil günleri hâlâ boş?",
+    "rainShort": "Yağmur bekleniyor",
+    "rainWarn": "Yağmur bekleniyor: Bu gün dışarıda bir şey planladınız.",
+    "rainSwapIntro": "İçeride mi kalmak istersiniz? Bu gün aynı yaşlara uygun olanlar:",
+    "rainNoSwap": "Maalesef bu gün için uygun bir kapalı alan fikrimiz yok.",
+    "rainSource": "Hava durumu: Alman Meteoroloji Servisi (Bright Sky üzerinden), Köln için.",
+    "stickerAlbum": "Çıkartma albümü",
+    "stickerAlbumHint": "Her gezi için bir çıkartma topla"
   },
   "welcome": {
     "title": "Mivora'ya hoş geldin",
@@ -714,5 +727,164 @@
     "title": "Kolay Almanca (Leichte Sprache)",
     "germanOnly": "Bu sayfa Almanca, kolay okunur dilde (Leichte Sprache) yazılmıştır.",
     "helpLink": "Yardım ve danışmanlık"
+  },
+  "bring": {
+    "swimwear": "Mayo",
+    "towel": "Havlu",
+    "indoorShoes": "Ev ayakkabısı",
+    "gripSocks": "Kaydırmaz çorap",
+    "sportsClothes": "Spor kıyafeti",
+    "messyClothes": "Kirlenebilecek kıyafet",
+    "weatherClothes": "Hava koşullarına uygun kıyafet",
+    "sunProtection": "Güneş koruması",
+    "drink": "İçecek",
+    "snack": "Atıştırmalık",
+    "helmet": "Kask"
+  },
+  "stickers": {
+    "title": "Çıkartma albümü",
+    "intro": "Her geziden sonra bir çıkartma var. Kaç tane toplayacaksınız?",
+    "count": "{count, plural, =0 {Henüz çıkartma yok} one {# çıkartma toplandı} other {# çıkartma toplandı}}",
+    "whoseAlbum": "Kimin albümü?",
+    "everyone": "Herkes",
+    "askTitle": "Oradaydınız mı?",
+    "stick": "Evet! Çıkartmayı yapıştır",
+    "albumTitle": "Çıkartmalarım",
+    "stickerCount": "{count, plural, one {# çıkartma} other {# çıkartma}}",
+    "notYet": "henüz yok",
+    "badgesTitle": "Rozetler",
+    "badgeDone": "Başardın!",
+    "badge": {
+      "first": "İlk gezi",
+      "explorer": "Kâşif",
+      "allRounder": "Çok yönlü",
+      "superstar": "Süperstar"
+    },
+    "badgeHow": {
+      "first": "İlk çıkartmanı yapıştır.",
+      "explorer": "5 çıkartma topla.",
+      "allRounder": "3 farklı alandan 5 çıkartma.",
+      "superstar": "15 çıkartma topla."
+    },
+    "emptyHint": "Takvimde bir tarih planla. Bittikten sonra çıkartmanı buraya yapıştırabilirsin.",
+    "findSomething": "Bir şey bul",
+    "privacy": "Albüm bu cihazda kalır. Mivora bundan hiçbir şey kaydetmez.",
+    "pathsTitle": "Benim yolum",
+    "pathsIntro": "Uzun kurslar için: başardıklarını işaretle.",
+    "path": {
+      "swimming": {
+        "name": "Yüzme",
+        "water": "Su dostu",
+        "seepferdchen": "Seepferdchen (ilk rozet)",
+        "bronze": "Bronz",
+        "silver": "Gümüş",
+        "gold": "Altın"
+      },
+      "music": {
+        "name": "Müzik",
+        "firstSong": "İlk şarkı",
+        "playForFamily": "Aileye çaldım",
+        "firstConcert": "İlk sahne"
+      },
+      "team": {
+        "name": "Takım sporu",
+        "firstTraining": "İlk antrenman",
+        "firstGoal": "İlk gol",
+        "firstMatch": "İlk maç"
+      },
+      "stage": {
+        "name": "Sahne (dans ve tiyatro)",
+        "firstRehearsal": "İlk prova",
+        "firstPiece": "İlk dansı ya da metni öğrendim",
+        "firstShow": "İlk gösteri"
+      }
+    }
+  },
+  "prep": {
+    "title": "İlk sefere hazır",
+    "intro": "İlk seferde ne olacağına birlikte bakın. Bu, çocuğa cesaret verir.",
+    "cta": "İlk sefere hazır mısın?",
+    "ctaHint": "Çocuğunuz için kısa bir resimli hikâye ve önemli Almanca cümleler",
+    "storyRole": "Resimli hikâye",
+    "storyTitle": "İlk seferde ne olur?",
+    "readAloud": "Sesli oku",
+    "back": "Geri",
+    "next": "İleri",
+    "progress": "Sayfa {page} / {total}",
+    "toPhrases": "Cümlelere geç",
+    "phrasesTitle": "Önemli Almanca cümleler",
+    "phrasesIntro": "Bir cümleye dokun, dinle ve tekrar et!",
+    "phrasesNoVoice": "Bu cihazda Almanca okuma sesi yok. Cümleleri birlikte okuyun.",
+    "privacy": "Ses cihazın kendisinden gelir. İnternete hiçbir şey gönderilmez.",
+    "story": {
+      "arrive": "{district} semtindeki {venue} yerine gidiyoruz.",
+      "hello": "Orada biri bizi güler yüzle karşılar. Başka çocuklar da var, bazıları ilk kez geliyor.",
+      "bring": "Yanımda şunlar var: {items}.",
+      "quiet": "Burası sakin. Bana fazla gelirse mola verebilirim.",
+      "toilet": "Tuvalete gitmem ya da yardıma ihtiyacım olursa söylerim.",
+      "end": "Sonunda gurur duyarız ve birlikte eve gideriz."
+    },
+    "doing": {
+      "sports": "Hareket eder, oynar ve yeni şeyler deneriz. Herkes küçük adımlarla başlar.",
+      "music": "Şarkı söyler, el çırpar ve ses çıkarırız. Her ses serbest.",
+      "dance": "Müzikle dans eder ve hareketleri taklit ederiz.",
+      "arts": "Resim yapar, yoğurur ya da bir şeyler yaparız. Kirlenmek serbest.",
+      "stem": "Araştırır ve inşa ederiz. Soru sormak burada harika.",
+      "theatre": "İzleriz ya da katılırız. Gülmek serbest.",
+      "museum": "Heyecanlı şeylere bakarız. Bazılarına dokunulabilir, bazılarına dokunulmaz.",
+      "outdoors": "Dışarıda doğadayız, bitkileri ve hayvanları keşfederiz.",
+      "baby": "Oynar, şarkı söyler ve sarılırız. Annem ya da babam hep yanımdadır.",
+      "holidayCamp": "Neredeyse bütün gün birlikteyiz, çok oynarız ve birlikte yemek de yeriz."
+    },
+    "phrase": {
+      "hello": "Merhaba, benim adım …",
+      "new": "Bugün buraya ilk kez geldim.",
+      "toilet": "Tuvalete gidebilir miyim lütfen?",
+      "help": "Bana yardım eder misin lütfen?",
+      "notUnderstood": "Bunu anlamadım.",
+      "slowly": "Lütfen bir daha yavaşça söyler misin?",
+      "drink": "Susadım.",
+      "hurt": "Bir yerim acıyor.",
+      "pause": "Küçük bir molaya ihtiyacım var.",
+      "cantSwim": "Henüz yüzme bilmiyorum.",
+      "cold": "Üşüyorum.",
+      "turn": "Ben de deneyebilir miyim?",
+      "look": "Buna dokunabilir miyim?",
+      "mama": "Annem ya da babam ne zaman gelecek?",
+      "bye": "Hoşça kal, bir dahaki sefere!"
+    }
+  },
+  "vote": {
+    "title": "Aile meclisi",
+    "intro": "Ne yapacağınıza çocuklar oy verir. Elden ele dolaşan telefonda, gizlice.",
+    "cta": "Çocuklar oy versin",
+    "pickTitle": "2 ya da {max} fikir seç",
+    "fromSaved": "Kaydettiklerinden",
+    "fromIdeas": "Hafta sonu için fikirler",
+    "notEnough": "Bunun için en az iki fikir gerekiyor.",
+    "findSome": "Fikir bul",
+    "whoTitle": "Kim oy veriyor?",
+    "fewer": "Daha az çocuk",
+    "more": "Daha çok çocuk",
+    "voters": "{count, plural, one {# çocuk} other {# çocuk}}",
+    "start": "Oylamayı başlat",
+    "privacy": "Oylama bu telefonda kalır ve kaydedilmez.",
+    "kidAge": "Çocuk ({age})",
+    "kidN": "Çocuk {n}",
+    "turn": "Sıra sende, {name}!",
+    "othersLookAway": "Diğerleri bir an başka yere baksın.",
+    "ready": "Hazırım",
+    "question": "{name}, ne yapmak istersin?",
+    "voteFor": "Oy ver",
+    "thanks": "Teşekkürler, {name}!",
+    "passOn": "Telefonu bir sonrakine ver.",
+    "allDone": "Herkes oy verdi!",
+    "nextVoter": "Sıradaki: {name}",
+    "showResult": "Sonucu göster",
+    "winner": "Kazanan …",
+    "tie": "Berabere!",
+    "tieHint": "Şimdi büyükler karar verir.",
+    "votesCount": "{count, plural, =0 {oy yok} one {# oy} other {# oy}}",
+    "again": "Yeniden oyla"
   }
 }

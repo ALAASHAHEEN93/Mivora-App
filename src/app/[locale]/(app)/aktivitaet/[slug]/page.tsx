@@ -10,6 +10,7 @@ import { SaveButton } from "@/components/SaveButton";
 import { ShareButton } from "@/components/ShareButton";
 import { PlanButton } from "@/components/PlanButton";
 import { Icon } from "@/components/Icon";
+import { Mascot } from "@/components/illustrations/Mascot";
 import { Link } from "@/i18n/navigation";
 import { buttonPrimary } from "@/components/ui";
 import { ReportProblem } from "@/components/ReportProblem";
@@ -196,6 +197,20 @@ export default async function ActivityPage({ params, searchParams }: { params: P
             {more > 0 && <p className="mt-2 text-sm text-muted">{t("activity.moreDates", { count: more })}</p>}
           </section>
 
+          <Link
+            href={`/aktivitaet/${activity.slug}/vorbereiten`}
+            className="mv-press flex items-center gap-4 rounded-[1.75rem] bg-lav-100 p-4 shadow-[0_4px_14px_-8px_rgba(42,47,58,0.35)]"
+          >
+            <span aria-hidden="true" className="grid size-14 shrink-0 place-items-center rounded-full bg-surface">
+              <Mascot className="size-10" mood="wow" />
+            </span>
+            <span className="flex flex-col">
+              <span className="font-display text-lg font-bold">{t("prep.cta")}</span>
+              <span className="text-sm">{t("prep.ctaHint")}</span>
+            </span>
+            <Icon name="forward" className="ms-auto size-5 shrink-0" />
+          </Link>
+
           <section aria-labelledby="about">
             <h2 id="about" className="mb-2 font-display text-2xl font-bold">
               {t("activity.about")}
@@ -204,6 +219,23 @@ export default async function ActivityPage({ params, searchParams }: { params: P
               {text.description}
             </p>
           </section>
+
+          {activity.bring.length > 0 && (
+            <section aria-labelledby="bring" className="rounded-3xl bg-sun-100 p-5">
+              <h2 id="bring" className="mb-2 font-display text-2xl font-bold">
+                {t("activity.bringLabel")}
+              </h2>
+              <ul className="flex flex-wrap gap-2">
+                {activity.bring.map((b) => (
+                  <li key={b} className="inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-1.5 font-bold">
+                    <Icon name="check" className="size-4 text-accent" />
+                    {t(`bring.${b}`)}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-2 text-sm">{t("activity.accessProvider")}</p>
+            </section>
+          )}
 
           <section aria-labelledby="cancel">
             <h2 id="cancel" className="mb-2 font-display text-2xl font-bold">

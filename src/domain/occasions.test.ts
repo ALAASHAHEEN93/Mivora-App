@@ -33,14 +33,27 @@ describe("occasionsForYear", () => {
 
 describe("dueOccasions", () => {
   it("announces an occasion during the 7 days before it starts", () => {
-    expect(dueOccasions("2026-12-10").map((o) => o.id)).toEqual([]);
-    expect(dueOccasions("2026-12-11").map((o) => o.id)).toEqual(["christmas"]);
-    expect(dueOccasions("2026-12-17").map((o) => o.id)).toEqual(["christmas"]);
-    expect(dueOccasions("2026-12-18").map((o) => o.id)).toEqual([]);
+    expect(dueOccasions("2026-12-10", []).map((o) => o.id)).toEqual([]);
+    expect(dueOccasions("2026-12-11", []).map((o) => o.id)).toEqual(["christmas"]);
+    expect(dueOccasions("2026-12-17", []).map((o) => o.id)).toEqual(["christmas"]);
+    expect(dueOccasions("2026-12-18", []).map((o) => o.id)).toEqual([]);
   });
 
   it("looks into the next year at the turn of the year", () => {
     const breaks = [{ id: "christmasBreak" as const, from: "2027-01-02", to: "2027-01-06" }];
     expect(dueOccasions("2026-12-30", breaks).map((o) => o.key)).toEqual(["christmasBreak:2027-01-02"]);
+  });
+});
+
+describe("NRW_SCHOOL_BREAKS table", () => {
+  it("has valid, ordered, non-overlapping dates", async () => {
+    const { NRW_SCHOOL_BREAKS } = await import("./occasions");
+    expect(NRW_SCHOOL_BREAKS.length).toBeGreaterThan(0);
+    for (let i = 0; i < NRW_SCHOOL_BREAKS.length; i++) {
+      const b = NRW_SCHOOL_BREAKS[i]!;
+      expect(b.from).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(b.from <= b.to).toBe(true);
+      if (i > 0) expect(NRW_SCHOOL_BREAKS[i - 1]!.to < b.from).toBe(true);
+    }
   });
 });

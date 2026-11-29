@@ -26,6 +26,22 @@ export type AmenityTag = (typeof AMENITY_TAGS)[number];
 export const DISCOUNT_TAGS = ["koelnPass", "butTeilhabe"] as const;
 export type DiscountTag = (typeof DISCOUNT_TAGS)[number];
 
+/** "What to bring" (provider-stated), translated in every language instead of free text. */
+export const BRING_TAGS = [
+  "swimwear",
+  "towel",
+  "indoorShoes",
+  "gripSocks",
+  "sportsClothes",
+  "messyClothes",
+  "weatherClothes",
+  "sunProtection",
+  "drink",
+  "snack",
+  "helmet",
+] as const;
+export type BringTag = (typeof BRING_TAGS)[number];
+
 /** Language codes for languages of instruction (ISO 639-1). */
 export type LanguageCode = "de" | "en" | "ar" | "tr" | "uk" | "fr" | "es" | "it" | "pl";
 
@@ -99,6 +115,8 @@ export interface Activity {
   amenities: AmenityTag[];
   /** KölnPass / BuT accepted (provider-stated). */
   discounts: DiscountTag[];
+  /** What children should bring (provider-stated). */
+  bring: BringTag[];
   /** Nearest public-transport stop, as the provider names it (e.g. "KVB Neumarkt"). */
   transit?: string;
   bookingMode: "external_link" | "inquiry";

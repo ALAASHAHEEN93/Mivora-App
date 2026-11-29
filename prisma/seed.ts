@@ -58,6 +58,7 @@ async function main() {
         accessibilitySource: a.accessibilitySource,
         amenities: a.amenities,
         discounts: a.discounts,
+        bring: a.bring,
         transit: a.transit ?? null,
         bookingMode: a.bookingMode,
         externalUrl: a.externalUrl ?? null,

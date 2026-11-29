@@ -31,6 +31,9 @@ Not collected: children's real names, birthdays, family photos, health data, pay
 | `mv_login_email` | Cookie, httpOnly, 10 min | Email between "send code" and "enter code" |
 | `NEXT_LOCALE` | Cookie | Language |
 | `kw.saved.v1`, `mv.planned.v1`, `mv.syncedAccount.v1` | localStorage | Saved / planned lists and which account they synced with |
+| `mv.paths.v1` | localStorage | Sticker album "Mein Weg": ticked course milestones per child (child id or "all"). Never sent to the server, not synced |
+| Family vote (Familienrat) | Browser memory | The children's votes, only while the vote runs; nothing stored |
+| `mv.stickers.v1` | localStorage | Sticker album: which past planned dates the family confirmed ("Wir waren da"). Never sent to the server, not synced |
 | `mv.mapConsent.v1` | localStorage | Parent agreed to load the OpenStreetMap map |
 | "Near me" position | Browser memory | Sorting by distance; never sent to the server |
 
@@ -44,6 +47,7 @@ All cookies are functional. There is no analytics or advertising tracking.
 | Email provider (planned: EU SMTP service) | Sign-in codes, booking requests, reminders, "still current?", holiday ideas, "a place is free" | Recipient address and email content (processor, needs a DPA/AVV) |
 | OpenStreetMap tile servers | Only after the parent taps "Karte laden" | Parent's IP address and the map area viewed |
 | Unsplash | Demo photos only, fetched by our server | Nothing about visitors |
+| Device text-to-speech ("Bereit fürs erste Mal") | When a child taps a phrase or "Vorlesen" | Nobody: only voices installed on the device (`localService`) are used; online voices are skipped |
 | Familienportal.NRW, Frühe Hilfen NRW | Only when the parent taps a link on the Help page (normal outbound link) | What any visited website receives; Mivora sends nothing |
 
 ## Open questions for the lawyer

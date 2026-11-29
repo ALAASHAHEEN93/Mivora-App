@@ -140,10 +140,11 @@ sequenceDiagram
 
 | Service | Used for | What is sent | Note |
 |---|---|---|---|
-| Bright Sky (DWD open data) | Rain banner | Fixed Köln coordinates | Server-side; failure means no banner |
+| Bright Sky (DWD open data) | Rain banner, calendar rain warnings (7 days) | Fixed Köln coordinates | Server-side, cached; failure means no banner or warnings |
 | OpenStreetMap tile server | Explore map | Visitor's IP (tile requests) | Only after a consent click. Production needs an EU tile provider with an agreement |
 | images.unsplash.com | Demo listing photos | Visitor's IP | Demo only (Unsplash License). Real listings use uploaded photos |
 | SMTP provider | Sign-in codes, inquiries, reminders, holiday ideas, "a place is free" | Recipient email and content | Mailpit locally. EU provider + DPA before going live |
+| Device speech (Web Speech API) | Phrases and "read aloud" on `/aktivitaet/[slug]/vorbereiten` | Nothing leaves the device | Only `localService` voices; without one the page shows text only |
 | Familienportal.NRW, Frühe Hilfen NRW | Outbound links on `/hilfe` | Nothing (plain links, opened only when tapped) | No requests from Mivora |
 
 ---

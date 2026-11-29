@@ -82,7 +82,11 @@
     "moreTitle": "Mehr über Mivora",
     "aboutShort": "Über Mivora",
     "providersShort": "Für Anbieter",
-    "pickerHintSoon": "Heute ist nichts mehr los – tippe für eine Idee in den nächsten Tagen!"
+    "pickerHintSoon": "Heute ist nichts mehr los – tippe für eine Idee in den nächsten Tagen!",
+    "togetherTitle": "Für alle zusammen",
+    "togetherText": "Passt gleichzeitig für {names}",
+    "togetherEmpty": "Gerade gibt es nichts, das für alle Kinder gleichzeitig passt.",
+    "ageShortName": "Kind ({age})"
   },
   "date": {
     "today": "Heute",
@@ -143,7 +147,8 @@
     "you": "Du bist hier",
     "discount": "Ermäßigung",
     "anyDiscount": "Egal",
-    "onlyFree": "Nur Termine mit freien Plätzen"
+    "onlyFree": "Nur Termine mit freien Plätzen",
+    "together": "Passt für alle meine Kinder zusammen ({ages})"
   },
   "access": {
     "wheelchair": "Rollstuhlgerecht",
@@ -206,7 +211,8 @@
       "limit": "Du wartest schon auf sehr viele Termine. Lösche erst ein paar.",
       "frei": "Gute Nachricht: Für diesen Termin gibt es schon wieder Plätze.",
       "fehler": "Das hat nicht geklappt. Bitte versuch es noch einmal."
-    }
+    },
+    "bringLabel": "Bitte mitbringen"
   },
   "saved": {
     "title": "Gemerkt",
@@ -260,7 +266,14 @@
     "forChildren": "Für: {names}",
     "conflictChild": "Achtung: zwei Termine gleichzeitig für {names}.",
     "holidayPlanner": "Ferienplaner",
-    "holidayPlannerHint": "Welche Ferientage sind noch offen?"
+    "holidayPlannerHint": "Welche Ferientage sind noch offen?",
+    "rainShort": "Regen erwartet",
+    "rainWarn": "Regen erwartet: An diesem Tag hast du etwas draußen geplant.",
+    "rainSwapIntro": "Lieber drinnen? Das passt an diesem Tag für dieselben Altersgruppen:",
+    "rainNoSwap": "Für diesen Tag haben wir leider keine passende Idee für drinnen.",
+    "rainSource": "Wetter: Deutscher Wetterdienst (über Bright Sky), für Köln.",
+    "stickerAlbum": "Sticker-Album",
+    "stickerAlbumHint": "Sticker für jeden Ausflug sammeln"
   },
   "welcome": {
     "title": "Willkommen bei Mivora",
@@ -714,5 +727,164 @@
     "title": "Leichte Sprache",
     "germanOnly": "Diese Seite gibt es auf Deutsch in Leichter Sprache.",
     "helpLink": "Hilfe und Beratung"
+  },
+  "bring": {
+    "swimwear": "Badesachen",
+    "towel": "Handtuch",
+    "indoorShoes": "Hausschuhe",
+    "gripSocks": "Stoppersocken",
+    "sportsClothes": "Sportsachen",
+    "messyClothes": "Kleidung, die schmutzig werden darf",
+    "weatherClothes": "Wetterfeste Kleidung",
+    "sunProtection": "Sonnenschutz",
+    "drink": "Etwas zu trinken",
+    "snack": "Snack",
+    "helmet": "Helm"
+  },
+  "stickers": {
+    "title": "Sticker-Album",
+    "intro": "Nach jedem Ausflug gibt es einen Sticker. Wie viele sammelt ihr?",
+    "count": "{count, plural, =0 {Noch keine Sticker} one {# Sticker gesammelt} other {# Sticker gesammelt}}",
+    "whoseAlbum": "Wessen Album?",
+    "everyone": "Alle",
+    "askTitle": "Wart ihr da?",
+    "stick": "Ja! Sticker einkleben",
+    "albumTitle": "Meine Sticker",
+    "stickerCount": "{count, plural, one {# Sticker} other {# Sticker}}",
+    "notYet": "noch keiner",
+    "badgesTitle": "Abzeichen",
+    "badgeDone": "Geschafft!",
+    "badge": {
+      "first": "Erster Ausflug",
+      "explorer": "Entdecker",
+      "allRounder": "Alleskönner",
+      "superstar": "Superstar"
+    },
+    "badgeHow": {
+      "first": "Klebe deinen ersten Sticker ein.",
+      "explorer": "Sammle 5 Sticker.",
+      "allRounder": "5 Sticker aus 3 verschiedenen Bereichen.",
+      "superstar": "Sammle 15 Sticker."
+    },
+    "emptyHint": "Plane einen Termin im Kalender. Wenn er vorbei ist, kannst du hier deinen Sticker einkleben.",
+    "findSomething": "Etwas finden",
+    "privacy": "Das Album bleibt auf diesem Gerät. Mivora speichert nichts davon.",
+    "pathsTitle": "Mein Weg",
+    "pathsIntro": "Für lange Kurse: Hake ab, was du schon geschafft hast.",
+    "path": {
+      "swimming": {
+        "name": "Schwimmen",
+        "water": "Wasser-Freund",
+        "seepferdchen": "Seepferdchen",
+        "bronze": "Bronze",
+        "silver": "Silber",
+        "gold": "Gold"
+      },
+      "music": {
+        "name": "Musik",
+        "firstSong": "Erstes Lied",
+        "playForFamily": "Der Familie vorgespielt",
+        "firstConcert": "Erster Auftritt"
+      },
+      "team": {
+        "name": "Mannschaftssport",
+        "firstTraining": "Erstes Training",
+        "firstGoal": "Erstes Tor",
+        "firstMatch": "Erstes Spiel"
+      },
+      "stage": {
+        "name": "Bühne (Tanz & Theater)",
+        "firstRehearsal": "Erste Probe",
+        "firstPiece": "Ersten Tanz oder Text gelernt",
+        "firstShow": "Erste Aufführung"
+      }
+    }
+  },
+  "prep": {
+    "title": "Bereit fürs erste Mal",
+    "intro": "Schaut euch zusammen an, was beim ersten Mal passiert. Das macht Mut.",
+    "cta": "Bereit fürs erste Mal?",
+    "ctaHint": "Eine kleine Bildergeschichte und wichtige Sätze auf Deutsch für dein Kind",
+    "storyRole": "Bildergeschichte",
+    "storyTitle": "Was passiert beim ersten Mal?",
+    "readAloud": "Vorlesen",
+    "back": "Zurück",
+    "next": "Weiter",
+    "progress": "Seite {page} von {total}",
+    "toPhrases": "Zu den Sätzen",
+    "phrasesTitle": "Wichtige Sätze auf Deutsch",
+    "phrasesIntro": "Tippe auf einen Satz, dann hörst du ihn. Sprich ihn nach!",
+    "phrasesNoVoice": "Auf diesem Gerät gibt es keine deutsche Vorlese-Stimme. Lest die Sätze einfach zusammen.",
+    "privacy": "Die Stimme kommt vom Gerät selbst. Nichts wird ins Internet geschickt.",
+    "story": {
+      "arrive": "Wir fahren zu {venue} in {district}.",
+      "hello": "Dort begrüßt uns jemand freundlich. Andere Kinder sind auch da, manche zum ersten Mal.",
+      "bring": "Ich habe dabei: {items}.",
+      "quiet": "Hier ist es ruhig. Wenn es mir zu viel wird, darf ich eine Pause machen.",
+      "toilet": "Wenn ich auf die Toilette muss oder Hilfe brauche, sage ich es einfach.",
+      "end": "Am Ende sind wir stolz und gehen zusammen nach Hause."
+    },
+    "doing": {
+      "sports": "Wir bewegen uns, spielen und probieren Neues aus. Alle fangen klein an.",
+      "music": "Wir singen, klatschen und spielen Töne. Jeder Ton ist erlaubt.",
+      "dance": "Wir tanzen zur Musik und machen Bewegungen nach.",
+      "arts": "Wir malen, kneten oder basteln. Es darf schmutzig werden.",
+      "stem": "Wir forschen und bauen. Fragen stellen ist hier super.",
+      "theatre": "Wir schauen zu oder spielen mit. Lachen ist erlaubt.",
+      "museum": "Wir schauen uns spannende Dinge an. Manches darf man anfassen, manches nicht.",
+      "outdoors": "Wir sind draußen in der Natur und entdecken Pflanzen und Tiere.",
+      "baby": "Wir spielen, singen und kuscheln. Mama oder Papa ist die ganze Zeit dabei.",
+      "holidayCamp": "Wir sind fast den ganzen Tag zusammen, spielen viel und essen auch zusammen."
+    },
+    "phrase": {
+      "hello": "Hallo, mein Name ist …",
+      "new": "Ich bin heute zum ersten Mal hier.",
+      "toilet": "Darf ich bitte auf die Toilette?",
+      "help": "Kannst du mir bitte helfen?",
+      "notUnderstood": "Ich habe das nicht verstanden.",
+      "slowly": "Kannst du das bitte noch einmal langsam sagen?",
+      "drink": "Ich habe Durst.",
+      "hurt": "Mir tut etwas weh.",
+      "pause": "Ich brauche eine kleine Pause.",
+      "cantSwim": "Ich kann noch nicht schwimmen.",
+      "cold": "Mir ist kalt.",
+      "turn": "Darf ich auch mal?",
+      "look": "Darf ich das anfassen?",
+      "mama": "Wann kommt meine Mama oder mein Papa?",
+      "bye": "Tschüss, bis zum nächsten Mal!"
+    }
+  },
+  "vote": {
+    "title": "Familienrat",
+    "intro": "Die Kinder stimmen ab, was ihr unternehmt. Geheim, mit dem Handy, das reihum geht.",
+    "cta": "Lasst die Kinder abstimmen",
+    "pickTitle": "Wähle 2 oder {max} Ideen",
+    "fromSaved": "Aus deiner Merkliste",
+    "fromIdeas": "Ideen fürs Wochenende",
+    "notEnough": "Dafür braucht ihr mindestens zwei Ideen.",
+    "findSome": "Ideen finden",
+    "whoTitle": "Wer stimmt ab?",
+    "fewer": "Weniger Kinder",
+    "more": "Mehr Kinder",
+    "voters": "{count, plural, one {# Kind} other {# Kinder}}",
+    "start": "Abstimmung starten",
+    "privacy": "Die Abstimmung bleibt auf diesem Handy und wird nicht gespeichert.",
+    "kidAge": "Kind ({age})",
+    "kidN": "Kind {n}",
+    "turn": "{name} ist dran!",
+    "othersLookAway": "Alle anderen schauen kurz weg.",
+    "ready": "Ich bin bereit",
+    "question": "{name}, was möchtest du machen?",
+    "voteFor": "Stimme für",
+    "thanks": "Danke, {name}!",
+    "passOn": "Gib das Handy weiter.",
+    "allDone": "Alle haben abgestimmt!",
+    "nextVoter": "Weiter zu {name}",
+    "showResult": "Ergebnis zeigen",
+    "winner": "Gewonnen hat …",
+    "tie": "Unentschieden!",
+    "tieHint": "Jetzt entscheiden die Großen.",
+    "votesCount": "{count, plural, =0 {keine Stimme} one {# Stimme} other {# Stimmen}}",
+    "again": "Nochmal abstimmen"
   }
 }

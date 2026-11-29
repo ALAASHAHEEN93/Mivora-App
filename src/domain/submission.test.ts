@@ -16,15 +16,17 @@ describe("provider submission form", () => {
     expect(r.value.en).toBeNull();
     expect(r.value.amenities).toEqual(["changingTable", "toilets"]);
     expect(r.value.discounts).toEqual(["koelnPass"]);
+    expect(r.value.bring).toEqual(["indoorShoes", "drink"]);
     expect(r.value.transit).toBe("Haltestelle Teststraße");
   });
 
   it("drops unknown practical-info and discount values; transit is optional", () => {
-    const r = parseSubmission(validSubmissionForm({ amenities: ["pool"], discounts: ["gold"], transit: "" }), now);
+    const r = parseSubmission(validSubmissionForm({ amenities: ["pool"], discounts: ["gold"], bring: ["lasers"], transit: "" }), now);
     expect(r.ok).toBe(true);
     if (!r.ok) return;
     expect(r.value.amenities).toEqual([]);
     expect(r.value.discounts).toEqual([]);
+    expect(r.value.bring).toEqual([]);
     expect(r.value.transit).toBeNull();
   });
 

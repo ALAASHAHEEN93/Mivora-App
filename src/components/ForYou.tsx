@@ -1,8 +1,10 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { activityRepository } from "@/data/repository";
 import { childColor } from "@/domain/children";
-import { possibleAges, suggestForChild } from "@/domain/suggestions";
+import { possibleAges, rankForFamily, suggestForChild } from "@/domain/suggestions";
+import { fitsAllChildren } from "@/domain/filters";
+import { childSpans } from "@/server/family-spans";
 import { accountsAvailable, getCurrentUser } from "@/server/auth/session";
 import { homeChildren } from "@/server/home-children";
 import { ActivityCard } from "./ActivityCard";
@@ -16,6 +18,7 @@ import { Mascot } from "./illustrations/Mascot";
  */
 export async function ForYou({ now }: { now: Date }) {
   const t = await getTranslations();
+  const locale = await getLocale();
   const user = accountsAvailable() ? await getCurrentUser() : null;
   // Child profiles, or else the ages picked on the welcome screen (device only).
   const children = (await homeChildren(now)).map((c, i) => ({
@@ -47,6 +50,10 @@ export async function ForYou({ now }: { now: Date }) {
   }
 
   const all = await activityRepository.search({}, now);
+  // Siblings together: offers whose age range takes every child at once (best family fit first).
+  const spans = childSpans(children, now);
+  const together = children.length >= 2 ? rankForFamily(all.filter((r) => fitsAllChildren(r.activity, spans)), children, now).slice(0, 6) : [];
+  const names = new Intl.ListFormat(locale, { type: "conjunction" }).format(children.slice(0, 4).map((c) => (c.byAge ? t("home.ageShortName", { age: c.name }) : c.name)));
   return (
     <>
       {children.slice(0, 4).map((c, i) => {
@@ -97,6 +104,35 @@ export async function ForYou({ now }: { now: Date }) {
           </section>
         );
       })}
+      {children.length >= 2 && (
+        <section aria-labelledby="for-together">
+          <div className="mb-3 flex items-end justify-between gap-4">
+            <div className="min-w-0">
+              <h2 id="for-together" className="pb-1 pt-1 font-display text-2xl font-bold leading-tight md:text-3xl">
+                {t("home.togetherTitle")}
+              </h2>
+              <p className="text-sm text-muted">{t("home.togetherText", { names })}</p>
+            </div>
+            <Link
+              href={{ pathname: "/entdecken", query: { zusammen: "1" } }}
+              className="shrink-0 font-bold underline decoration-2 underline-offset-4 hover:text-accent"
+            >
+              {t("home.seeAll")}
+            </Link>
+          </div>
+          {together.length === 0 ? (
+            <p className="rounded-2xl bg-surface px-4 py-3 text-muted">{t("home.togetherEmpty")}</p>
+          ) : (
+            <ScrollRow className="flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-4 [scrollbar-width:none] md:grid md:grid-cols-3 md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden">
+              {together.map(({ activity, sessions }) => (
+                <li key={activity.id} className="w-[17rem] shrink-0 snap-start md:w-auto">
+                  <ActivityCard activity={activity} nextSession={sessions[0]!} />
+                </li>
+              ))}
+            </ScrollRow>
+          )}
+        </section>
+      )}
     </>
   );
 }

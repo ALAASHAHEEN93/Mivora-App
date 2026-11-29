@@ -1,10 +1,12 @@
 import {
   ACCESSIBILITY_TAGS,
   AMENITY_TAGS,
+  BRING_TAGS,
   CATEGORY_SLUGS,
   DISCOUNT_TAGS,
   type AccessibilityTag,
   type AmenityTag,
+  type BringTag,
   type CategorySlug,
   type DiscountTag,
   type LanguageCode,
@@ -43,6 +45,7 @@ export interface SubmissionInput {
   accessibility: AccessibilityTag[];
   amenities: AmenityTag[];
   discounts: DiscountTag[];
+  bring: BringTag[];
   transit: string | null;
   venue: { name: string; street: string; postalCode: string; district: string; lat: number; lng: number };
   sessions: { startsAt: string; endsAt: string }[];
@@ -114,6 +117,7 @@ export function parseSubmission(form: Form, now = new Date()): ParseResult {
 
   const amenities = [...new Set(form.getAll("amenities").map(clean))].filter((a): a is AmenityTag => AMENITY_TAGS.includes(a as AmenityTag));
   const discounts = [...new Set(form.getAll("discounts").map(clean))].filter((d): d is DiscountTag => DISCOUNT_TAGS.includes(d as DiscountTag));
+  const bring = [...new Set(form.getAll("bring").map(clean))].filter((b): b is BringTag => BRING_TAGS.includes(b as BringTag));
   const transit = text("transit", 2, 80, true) || null;
 
   const district = KOELN_DISTRICTS.find((d) => d.name === clean(form.get("district")));
@@ -174,6 +178,7 @@ export function parseSubmission(form: Form, now = new Date()): ParseResult {
       accessibility,
       amenities,
       discounts,
+      bring,
       transit,
       venue: { name: venueName, street, postalCode, district: district!.name, lat: district!.lat, lng: district!.lng },
       sessions,

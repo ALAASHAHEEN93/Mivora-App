@@ -22,6 +22,20 @@ export interface ActivityFilters {
   discount?: DiscountTag;
   /** Only dates that are not booked out. */
   available?: boolean;
+  /**
+   * Siblings together: the activity's age range must fit every child. Each child is an age
+   * range, because from a birth year we only know "5 or 6" ([5, 6]); an exact age is [a, a].
+   */
+  together?: AgeSpan[];
+  /** URL flag "zusammen=1": the page fills `together` from the family's children. */
+  familyTogether?: boolean;
+}
+
+export type AgeSpan = readonly [low: number, high: number];
+
+/** True when the activity can take every one of these children at once. */
+export function fitsAllChildren(activity: Pick<Activity, "ageMin" | "ageMax">, children: readonly AgeSpan[]): boolean {
+  return children.every(([low, high]) => activity.ageMin <= high && activity.ageMax >= low);
 }
 
 /**
@@ -92,6 +106,7 @@ export function searchActivities(
     if (filters.setting && activity.setting !== filters.setting && activity.setting !== "both") continue;
     if (filters.accessibility && !activity.accessibility.includes(filters.accessibility)) continue;
     if (filters.discount && !activity.discounts.includes(filters.discount)) continue;
+    if (filters.together?.length && !fitsAllChildren(activity, filters.together)) continue;
 
     results.push({ activity, sessions });
   }

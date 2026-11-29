@@ -5,7 +5,7 @@ What Mivora does today and what is planned, grouped by area. Every feature has a
 - **Scope source:** [01-product-brief-and-mvp.md §4](01-product-brief-and-mvp.md) (MoSCoW). **Build order:** [05-implementation-plan.md](05-implementation-plan.md). **Progress:** [status.md](status.md).
 - **Status:** ✅ Done (works locally) · 🟡 Partly done · 💤 Not started. Nothing is deployed; everything runs on **demo data** unless a local database is set up.
 
-_Last updated: 2026-11-29 (holiday planner, free places and alerts, invite links, KölnPass/BuT, practical info, help and Leichte Sprache pages)._
+_Last updated: 2026-11-29 (adds official NRW school holidays, siblings filter, what to bring, calendar rain warnings)._
 
 ---
 
@@ -18,6 +18,7 @@ _Last updated: 2026-11-29 (holiday planner, free places and alerts, invite links
 | F-HOME-02 | "Für …" suggestions per child | ✅ | `components/ForYou.tsx`, `domain/suggestions.ts` |
 | F-HOME-03 | "Was machen wir heute?" surprise picker | ✅ | `components/SurprisePicker.tsx` |
 | F-HOME-04 | Rain outlook banner (indoor tips) | ✅ | `server/weather.ts` |
+| F-HOME-05 | "Für alle zusammen": offers that fit all children at once (home row + Explore filter) | ✅ | `ForYou.tsx`, `fitsAllChildren` in `domain/filters.ts`, `server/family-spans.ts` |
 | F-EXP-01 | Explore list with filters (no JS needed) | ✅ | `app/[locale]/(app)/entdecken`, `domain/filters.ts`, `domain/parse-filters.ts` |
 | F-EXP-02 | Map view and "near me" | ✅ | `components/MapView.tsx`, `domain/geo.ts` |
 | F-ACT-01 | Activity detail page | ✅ | `app/[locale]/(app)/aktivitaet/[slug]` |
@@ -30,13 +31,19 @@ _Last updated: 2026-11-29 (holiday planner, free places and alerts, invite links
 | F-ACT-08 | Invite friends to one date (stateless link `?termin=`) | ✅ | `ShareButton.tsx` (compact), activity page, calendar |
 | F-ACT-09 | KölnPass / Bildung und Teilhabe accepted (provider-stated) + filter | ✅ | `Activity.discounts`, `domain/filters.ts` |
 | F-ACT-10 | Practical info: changing table, toilets, pram space, parking, nearest stop | ✅ | `Activity.amenities`, `Activity.transit` |
+| F-ACT-12 | "Bereit fürs erste Mal": picture story + German phrases with on-device voice | ✅ | `aktivitaet/[slug]/vorbereiten`, `domain/prep.ts`, `content/prep-phrases.ts`, `use-local-voice.ts` |
+| F-ACT-11 | "Bitte mitbringen" (what to bring) tags | ✅ | `Activity.bring`, `BRING_TAGS` in `domain/types.ts` |
 | F-SAV-01 | Saved list (device, synced with account) | ✅ | `app/[locale]/(app)/gemerkt`, `saved-store.ts`, `server/lists.ts` |
 | F-CAL-01 | Calendar: month/week, per child, overlap warnings, .ics | ✅ | `app/[locale]/(app)/meine-woche`, `domain/calendar.ts` |
+| F-CAL-05 | Familienrat: children vote secretly on 2–3 ideas | ✅ | `app/[locale]/(app)/familienrat`, `domain/vote.ts` |
+| F-CAL-06 | "Mein Weg": course milestones per child in the album | ✅ | `domain/paths.ts`, sticker album |
+| F-CAL-04 | Sticker album for outings (device only) | ✅ | `app/[locale]/(app)/stickers`, `domain/stickers.ts`, `illustrations/Sticker.tsx` |
+| F-CAL-03 | Rain warning for outdoor plans + indoor swaps (next 7 days) | ✅ | `domain/rain-plan.ts`, `rainyDaysAhead` in `server/weather.ts` |
 | F-CAL-02 | Holiday planner: open school-break days per child + ideas | ✅ | `app/[locale]/(app)/ferienplaner`, `domain/holiday-plan.ts` |
 | F-ACC-01 | Family account: email code sign-in | ✅ | `app/[locale]/anmelden`, `server/auth/*` |
 | F-ACC-02 | Child profiles, data export, account deletion | ✅ | `app/[locale]/(app)/profil`, `server/family.ts`, `api/account/export` |
 | F-ACC-03 | Reminder and "still current?" emails | ✅ | `server/jobs.ts`, `scripts/daily-jobs.ts` |
-| F-ACC-04 | Holiday idea emails (opt-in): a week before Christmas, carnival, St. Martin, Easter, school breaks | ✅ | `domain/occasions.ts`, `server/jobs.ts`, Profil switch, [ADR-0004](decisions/0004-holiday-idea-emails-opt-in.md). NRW school-break dates still to fill in |
+| F-ACC-04 | Holiday idea emails (opt-in): a week before Christmas, carnival, St. Martin, Easter, school breaks | ✅ | `domain/occasions.ts`, `server/jobs.ts`, Profil switch, [ADR-0004](decisions/0004-holiday-idea-emails-opt-in.md). NRW school breaks filled until Easter 2029 |
 | F-ADM-01 | Admin: dashboard, create/edit listings, approve/decline | ✅ | `app/[locale]/(app)/admin`, `server/listings.ts` |
 | F-ADM-02 | Audit log of listing decisions | ✅ | `AuditLog` model |
 | F-ADM-03 | Photo upload (checked, re-encoded, metadata removed) | ✅ | `server/photos.ts`, `api/photos/[id]` |

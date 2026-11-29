@@ -82,7 +82,11 @@
     "moreTitle": "En savoir plus",
     "aboutShort": "À propos",
     "providersShort": "Organisateurs",
-    "pickerHintSoon": "Plus rien aujourd’hui – appuie pour une idée pour les prochains jours !"
+    "pickerHintSoon": "Plus rien aujourd’hui – appuie pour une idée pour les prochains jours !",
+    "togetherTitle": "Pour tous ensemble",
+    "togetherText": "Convient en même temps à {names}",
+    "togetherEmpty": "Pour l’instant, rien ne convient à tous vos enfants en même temps.",
+    "ageShortName": "Enfant ({age})"
   },
   "date": {
     "today": "Aujourd'hui",
@@ -143,7 +147,8 @@
     "you": "Tu es ici",
     "discount": "Réduction",
     "anyDiscount": "Peu importe",
-    "onlyFree": "Seulement les dates avec des places libres"
+    "onlyFree": "Seulement les dates avec des places libres",
+    "together": "Convient à tous mes enfants ensemble ({ages})"
   },
   "access": {
     "wheelchair": "Accessible en fauteuil roulant",
@@ -206,7 +211,8 @@
       "limit": "Vous attendez déjà beaucoup de dates. Supprimez-en d’abord quelques-unes.",
       "frei": "Bonne nouvelle : il y a de nouveau des places à cette date.",
       "fehler": "Cela n’a pas marché. Veuillez réessayer."
-    }
+    },
+    "bringLabel": "À apporter"
   },
   "saved": {
     "title": "Favoris",
@@ -260,7 +266,14 @@
     "forChildren": "Pour : {names}",
     "conflictChild": "Attention : deux activités en même temps pour {names}.",
     "holidayPlanner": "Planificateur de vacances",
-    "holidayPlannerHint": "Quels jours de vacances sont encore libres ?"
+    "holidayPlannerHint": "Quels jours de vacances sont encore libres ?",
+    "rainShort": "Pluie prévue",
+    "rainWarn": "Pluie prévue : vous avez prévu une activité en plein air ce jour-là.",
+    "rainSwapIntro": "Plutôt à l’intérieur ? Voici ce qui convient aux mêmes âges ce jour-là :",
+    "rainNoSwap": "Désolé, nous n’avons pas d’idée en intérieur pour ce jour-là.",
+    "rainSource": "Météo : service météorologique allemand (via Bright Sky), pour Cologne.",
+    "stickerAlbum": "Album d’autocollants",
+    "stickerAlbumHint": "Un autocollant pour chaque sortie"
   },
   "welcome": {
     "title": "Bienvenue sur Mivora",
@@ -714,5 +727,164 @@
     "title": "Allemand facile (Leichte Sprache)",
     "germanOnly": "Cette page est en allemand, rédigée en langage facile à lire (Leichte Sprache).",
     "helpLink": "Aide et conseils"
+  },
+  "bring": {
+    "swimwear": "Maillot de bain",
+    "towel": "Serviette",
+    "indoorShoes": "Chaussons",
+    "gripSocks": "Chaussettes antidérapantes",
+    "sportsClothes": "Tenue de sport",
+    "messyClothes": "Vêtements qui peuvent se salir",
+    "weatherClothes": "Vêtements adaptés à la météo",
+    "sunProtection": "Protection solaire",
+    "drink": "De quoi boire",
+    "snack": "Goûter",
+    "helmet": "Casque"
+  },
+  "stickers": {
+    "title": "Album d’autocollants",
+    "intro": "Chaque sortie rapporte un autocollant. Combien allez-vous en collectionner ?",
+    "count": "{count, plural, =0 {Pas encore d’autocollant} one {# autocollant collectionné} other {# autocollants collectionnés}}",
+    "whoseAlbum": "L’album de qui ?",
+    "everyone": "Tout le monde",
+    "askTitle": "Vous y étiez ?",
+    "stick": "Oui ! Coller l’autocollant",
+    "albumTitle": "Mes autocollants",
+    "stickerCount": "{count, plural, one {# autocollant} other {# autocollants}}",
+    "notYet": "pas encore",
+    "badgesTitle": "Badges",
+    "badgeDone": "Réussi !",
+    "badge": {
+      "first": "Première sortie",
+      "explorer": "Explorateur",
+      "allRounder": "Touche-à-tout",
+      "superstar": "Superstar"
+    },
+    "badgeHow": {
+      "first": "Colle ton premier autocollant.",
+      "explorer": "Collectionne 5 autocollants.",
+      "allRounder": "5 autocollants dans 3 domaines différents.",
+      "superstar": "Collectionne 15 autocollants."
+    },
+    "emptyHint": "Planifie une date dans le calendrier. Une fois passée, tu pourras coller ton autocollant ici.",
+    "findSomething": "Trouver une activité",
+    "privacy": "L’album reste sur cet appareil. Mivora n’en enregistre rien.",
+    "pathsTitle": "Mon parcours",
+    "pathsIntro": "Pour les cours longs : coche ce que tu as déjà réussi.",
+    "path": {
+      "swimming": {
+        "name": "Natation",
+        "water": "Ami de l’eau",
+        "seepferdchen": "Seepferdchen (premier insigne)",
+        "bronze": "Bronze",
+        "silver": "Argent",
+        "gold": "Or"
+      },
+      "music": {
+        "name": "Musique",
+        "firstSong": "Premier morceau",
+        "playForFamily": "Joué pour la famille",
+        "firstConcert": "Premier spectacle"
+      },
+      "team": {
+        "name": "Sport d’équipe",
+        "firstTraining": "Premier entraînement",
+        "firstGoal": "Premier but",
+        "firstMatch": "Premier match"
+      },
+      "stage": {
+        "name": "Scène (danse et théâtre)",
+        "firstRehearsal": "Première répétition",
+        "firstPiece": "Première danse ou texte appris",
+        "firstShow": "Premier spectacle"
+      }
+    }
+  },
+  "prep": {
+    "title": "Prêt pour la première fois",
+    "intro": "Regardez ensemble ce qui va se passer la première fois. Ça donne du courage.",
+    "cta": "Prêt pour la première fois ?",
+    "ctaHint": "Une petite histoire en images et des phrases utiles en allemand pour votre enfant",
+    "storyRole": "Histoire en images",
+    "storyTitle": "Que se passe-t-il la première fois ?",
+    "readAloud": "Lire à voix haute",
+    "back": "Retour",
+    "next": "Suivant",
+    "progress": "Page {page} sur {total}",
+    "toPhrases": "Aux phrases",
+    "phrasesTitle": "Phrases utiles en allemand",
+    "phrasesIntro": "Touche une phrase pour l’écouter. Répète-la !",
+    "phrasesNoVoice": "Cet appareil n’a pas de voix allemande pour la lecture. Lisez les phrases ensemble.",
+    "privacy": "La voix vient de l’appareil lui-même. Rien n’est envoyé sur Internet.",
+    "story": {
+      "arrive": "Nous allons à {venue}, à {district}.",
+      "hello": "Quelqu’un nous accueille gentiment. D’autres enfants sont là, certains pour la première fois.",
+      "bring": "J’ai avec moi : {items}.",
+      "quiet": "Ici, c’est calme. Si c’est trop, je peux faire une pause.",
+      "toilet": "Si je dois aller aux toilettes ou si j’ai besoin d’aide, je le dis.",
+      "end": "À la fin, nous sommes fiers et rentrons ensemble à la maison."
+    },
+    "doing": {
+      "sports": "Nous bougeons, jouons et essayons de nouvelles choses. Tout le monde commence petit.",
+      "music": "Nous chantons, tapons des mains et faisons des sons. Tous les sons sont permis.",
+      "dance": "Nous dansons sur la musique et imitons des mouvements.",
+      "arts": "Nous peignons, modelons ou bricolons. On a le droit de se salir.",
+      "stem": "Nous explorons et construisons. Poser des questions, c’est super ici.",
+      "theatre": "Nous regardons ou participons. On a le droit de rire.",
+      "museum": "Nous regardons des choses passionnantes. Certaines se touchent, d’autres non.",
+      "outdoors": "Nous sommes dehors dans la nature et découvrons plantes et animaux.",
+      "baby": "Nous jouons, chantons et faisons des câlins. Maman ou papa reste tout le temps.",
+      "holidayCamp": "Nous sommes ensemble presque toute la journée, jouons beaucoup et mangeons ensemble."
+    },
+    "phrase": {
+      "hello": "Bonjour, je m’appelle …",
+      "new": "C’est ma première fois ici aujourd’hui.",
+      "toilet": "Est-ce que je peux aller aux toilettes, s’il te plaît ?",
+      "help": "Tu peux m’aider, s’il te plaît ?",
+      "notUnderstood": "Je n’ai pas compris.",
+      "slowly": "Tu peux le redire lentement, s’il te plaît ?",
+      "drink": "J’ai soif.",
+      "hurt": "J’ai mal quelque part.",
+      "pause": "J’ai besoin d’une petite pause.",
+      "cantSwim": "Je ne sais pas encore nager.",
+      "cold": "J’ai froid.",
+      "turn": "Je peux essayer aussi ?",
+      "look": "Je peux toucher ça ?",
+      "mama": "Quand est-ce que maman ou papa vient ?",
+      "bye": "Au revoir, à la prochaine !"
+    }
+  },
+  "vote": {
+    "title": "Conseil de famille",
+    "intro": "Les enfants votent pour ce que vous allez faire. En secret, sur le téléphone qui passe de main en main.",
+    "cta": "Laissez les enfants voter",
+    "pickTitle": "Choisis 2 ou {max} idées",
+    "fromSaved": "De ta liste",
+    "fromIdeas": "Idées pour le week-end",
+    "notEnough": "Il faut au moins deux idées.",
+    "findSome": "Trouver des idées",
+    "whoTitle": "Qui vote ?",
+    "fewer": "Moins d’enfants",
+    "more": "Plus d’enfants",
+    "voters": "{count, plural, one {# enfant} other {# enfants}}",
+    "start": "Lancer le vote",
+    "privacy": "Le vote reste sur ce téléphone et n’est pas enregistré.",
+    "kidAge": "Enfant ({age})",
+    "kidN": "Enfant {n}",
+    "turn": "C’est au tour de {name} !",
+    "othersLookAway": "Les autres regardent ailleurs un instant.",
+    "ready": "Je suis prêt",
+    "question": "{name}, qu’est-ce que tu veux faire ?",
+    "voteFor": "Voter pour",
+    "thanks": "Merci, {name} !",
+    "passOn": "Passe le téléphone.",
+    "allDone": "Tout le monde a voté !",
+    "nextVoter": "Au tour de {name}",
+    "showResult": "Voir le résultat",
+    "winner": "Et le gagnant est …",
+    "tie": "Égalité !",
+    "tieHint": "Maintenant, ce sont les grands qui décident.",
+    "votesCount": "{count, plural, =0 {aucune voix} one {# voix} other {# voix}}",
+    "again": "Revoter"
   }
 }

@@ -3,7 +3,7 @@
  * Districts are real Köln Stadtteile; providers, addresses and prices are invented.
  * Session dates are generated relative to "now" so the demo never goes stale.
  */
-import type { Activity, AmenityTag, DiscountTag, LocalizedText, LanguageCode, Session } from "@/domain/types";
+import type { Activity, AmenityTag, BringTag, DiscountTag, LocalizedText, LanguageCode, Session } from "@/domain/types";
 import { addDays, berlinDate, weekday, TIME_ZONE } from "@/domain/time";
 import { DEMO_POLICIES, DEMO_TRANSLATIONS, type DemoPolicy } from "./demo-translations";
 import { DEMO_PHOTOS } from "./demo-photos";
@@ -39,7 +39,23 @@ const DEMO_EXTRAS: Record<string, { amenities?: AmenityTag[]; discounts?: Discou
   a32: { amenities: ["changingTable", "toilets", "pramParking"], discounts: ["koelnPass"] },
 };
 
+/** "What to bring" for some demo listings (invented, like the rest). */
+const DEMO_BRING: Record<string, BringTag[]> = {
+  a1: ["sportsClothes", "gripSocks", "drink"],
+  a2: ["messyClothes"],
+  a4: ["snack"],
+  a7: ["weatherClothes", "drink", "snack"],
+  a8: ["sportsClothes", "drink"],
+  a11: ["sportsClothes", "indoorShoes", "drink", "snack"],
+  a13: ["swimwear", "towel"],
+  a14: ["weatherClothes", "sunProtection", "drink"],
+  a16: ["sportsClothes", "drink"],
+  a21: ["messyClothes", "drink", "snack"],
+};
+
 function withExtras(activity: Activity): Activity {
+  const bring = DEMO_BRING[activity.id];
+  if (bring) activity = { ...activity, bring };
   const extra = DEMO_EXTRAS[activity.id];
   if (!extra) return activity;
   const sessions = activity.sessions.map((s, i): Session => {
@@ -123,6 +139,7 @@ export function buildDemoActivities(now: Date = new Date()): Activity[] {
     accessibilitySource: "provider" as const,
     amenities: [],
     discounts: [],
+    bring: [],
     bookingMode: "external_link" as const,
     cancellationPolicy: CANCEL_STD,
     originalLocale: "de" as LanguageCode,

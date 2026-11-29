@@ -46,3 +46,34 @@ export async function rainOutlook(now = new Date()): Promise<{ day: string; when
     return null;
   }
 }
+
+/** How many days ahead the calendar shows rain warnings (forecasts get unreliable after that). */
+export const RAIN_DAYS_AHEAD = 7;
+
+/** Groups hourly weather by Berlin day and returns the rainy days (same rule as the banner). */
+export function rainyDaysFrom(hours: HourlyWeather[]): string[] {
+  const byDay = new Map<string, HourlyWeather[]>();
+  for (const h of hours) {
+    const d = berlinDate(new Date(h.timestamp));
+    byDay.set(d, [...(byDay.get(d) ?? []), h]);
+  }
+  return [...byDay].filter(([, hs]) => isRainyDay(hs)).map(([d]) => d).sort();
+}
+
+/**
+ * Rainy days in Köln from today for RAIN_DAYS_AHEAD days, for the calendar's rain warnings.
+ * Same privacy as the banner: fixed city coordinates only. Any failure → [] (no warnings).
+ */
+export async function rainyDaysAhead(now = new Date()): Promise<string[]> {
+  if (process.env.WEATHER_DISABLED === "1") return [];
+  const from = berlinDate(now);
+  const url = `https://api.brightsky.dev/weather?lat=${KOELN.lat}&lon=${KOELN.lon}&date=${from}&last_date=${addDays(from, RAIN_DAYS_AHEAD)}&tz=${encodeURIComponent(TIME_ZONE)}`;
+  try {
+    const res = await fetch(url, { next: { revalidate: 3600 }, signal: AbortSignal.timeout(2500) });
+    if (!res.ok) return [];
+    const data = (await res.json()) as { weather?: HourlyWeather[] };
+    return rainyDaysFrom(data.weather ?? []).filter((d) => d >= from && d < addDays(from, RAIN_DAYS_AHEAD));
+  } catch {
+    return [];
+  }
+}

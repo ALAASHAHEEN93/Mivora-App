@@ -82,7 +82,11 @@
     "moreTitle": "More about Mivora",
     "aboutShort": "About Mivora",
     "providersShort": "For providers",
-    "pickerHintSoon": "Nothing left today – tap for an idea for the next few days!"
+    "pickerHintSoon": "Nothing left today – tap for an idea for the next few days!",
+    "togetherTitle": "For everyone together",
+    "togetherText": "Fits {names} at the same time",
+    "togetherEmpty": "Right now there's nothing that fits all your children at once.",
+    "ageShortName": "Child ({age})"
   },
   "date": {
     "today": "Today",
@@ -143,7 +147,8 @@
     "you": "You are here",
     "discount": "Discount",
     "anyDiscount": "Any",
-    "onlyFree": "Only dates with free places"
+    "onlyFree": "Only dates with free places",
+    "together": "Fits all my children together ({ages})"
   },
   "access": {
     "wheelchair": "Wheelchair accessible",
@@ -206,7 +211,8 @@
       "limit": "You're already waiting for a lot of dates. Please remove a few first.",
       "frei": "Good news: this date has free places again.",
       "fehler": "That didn't work. Please try again."
-    }
+    },
+    "bringLabel": "Please bring"
   },
   "saved": {
     "title": "Saved",
@@ -260,7 +266,14 @@
     "forChildren": "For: {names}",
     "conflictChild": "Heads up: two things at the same time for {names}.",
     "holidayPlanner": "Holiday planner",
-    "holidayPlannerHint": "Which holiday days are still open?"
+    "holidayPlannerHint": "Which holiday days are still open?",
+    "rainShort": "Rain expected",
+    "rainWarn": "Rain expected: you've planned something outdoors on this day.",
+    "rainSwapIntro": "Rather stay inside? These fit the same ages on this day:",
+    "rainNoSwap": "Sorry, we don't have a matching indoor idea for this day.",
+    "rainSource": "Weather: Deutscher Wetterdienst (via Bright Sky), for Köln.",
+    "stickerAlbum": "Sticker album",
+    "stickerAlbumHint": "Collect a sticker for every outing"
   },
   "welcome": {
     "title": "Welcome to Mivora",
@@ -714,5 +727,164 @@
     "title": "Easy German (Leichte Sprache)",
     "germanOnly": "This page is in German, written in easy-to-read language (Leichte Sprache).",
     "helpLink": "Help & advice"
+  },
+  "bring": {
+    "swimwear": "Swimwear",
+    "towel": "Towel",
+    "indoorShoes": "Indoor shoes",
+    "gripSocks": "Non-slip socks",
+    "sportsClothes": "Sports clothes",
+    "messyClothes": "Clothes that can get dirty",
+    "weatherClothes": "Weatherproof clothes",
+    "sunProtection": "Sun protection",
+    "drink": "Something to drink",
+    "snack": "Snack",
+    "helmet": "Helmet"
+  },
+  "stickers": {
+    "title": "Sticker album",
+    "intro": "Every outing earns a sticker. How many can you collect?",
+    "count": "{count, plural, =0 {No stickers yet} one {# sticker collected} other {# stickers collected}}",
+    "whoseAlbum": "Whose album?",
+    "everyone": "Everyone",
+    "askTitle": "Were you there?",
+    "stick": "Yes! Stick it in",
+    "albumTitle": "My stickers",
+    "stickerCount": "{count, plural, one {# sticker} other {# stickers}}",
+    "notYet": "none yet",
+    "badgesTitle": "Badges",
+    "badgeDone": "Done!",
+    "badge": {
+      "first": "First outing",
+      "explorer": "Explorer",
+      "allRounder": "All-rounder",
+      "superstar": "Superstar"
+    },
+    "badgeHow": {
+      "first": "Stick in your first sticker.",
+      "explorer": "Collect 5 stickers.",
+      "allRounder": "5 stickers from 3 different areas.",
+      "superstar": "Collect 15 stickers."
+    },
+    "emptyHint": "Plan a date in the calendar. When it's over, you can stick your sticker in here.",
+    "findSomething": "Find something",
+    "privacy": "The album stays on this device. Mivora stores none of it.",
+    "pathsTitle": "My path",
+    "pathsIntro": "For long courses: tick off what you've already achieved.",
+    "path": {
+      "swimming": {
+        "name": "Swimming",
+        "water": "Water friend",
+        "seepferdchen": "Seepferdchen (first badge)",
+        "bronze": "Bronze",
+        "silver": "Silver",
+        "gold": "Gold"
+      },
+      "music": {
+        "name": "Music",
+        "firstSong": "First song",
+        "playForFamily": "Played for the family",
+        "firstConcert": "First performance"
+      },
+      "team": {
+        "name": "Team sport",
+        "firstTraining": "First training",
+        "firstGoal": "First goal",
+        "firstMatch": "First match"
+      },
+      "stage": {
+        "name": "Stage (dance & theatre)",
+        "firstRehearsal": "First rehearsal",
+        "firstPiece": "Learned a first dance or lines",
+        "firstShow": "First show"
+      }
+    }
+  },
+  "prep": {
+    "title": "Ready for the first time",
+    "intro": "Look together at what happens the first time. It helps your child feel brave.",
+    "cta": "Ready for the first time?",
+    "ctaHint": "A little picture story and useful German phrases for your child",
+    "storyRole": "Picture story",
+    "storyTitle": "What happens the first time?",
+    "readAloud": "Read aloud",
+    "back": "Back",
+    "next": "Next",
+    "progress": "Page {page} of {total}",
+    "toPhrases": "To the phrases",
+    "phrasesTitle": "Useful German phrases",
+    "phrasesIntro": "Tap a phrase to hear it. Say it after me!",
+    "phrasesNoVoice": "This device has no German voice for reading aloud. Just read the phrases together.",
+    "privacy": "The voice comes from the device itself. Nothing is sent to the internet.",
+    "story": {
+      "arrive": "We go to {venue} in {district}.",
+      "hello": "Someone says hello in a friendly way. Other children are there too, some for the first time.",
+      "bring": "I have with me: {items}.",
+      "quiet": "It's calm here. If it gets too much, I can take a break.",
+      "toilet": "If I need the toilet or need help, I just say so.",
+      "end": "At the end we feel proud and go home together."
+    },
+    "doing": {
+      "sports": "We move, play and try new things. Everyone starts small.",
+      "music": "We sing, clap and make sounds. Every sound is allowed.",
+      "dance": "We dance to music and copy moves.",
+      "arts": "We paint, knead or make things. It's fine to get messy.",
+      "stem": "We explore and build. Asking questions is great here.",
+      "theatre": "We watch or join in. Laughing is allowed.",
+      "museum": "We look at exciting things. Some can be touched, some can't.",
+      "outdoors": "We're outside in nature and discover plants and animals.",
+      "baby": "We play, sing and cuddle. Mum or Dad stays the whole time.",
+      "holidayCamp": "We're together almost all day, play a lot and eat together too."
+    },
+    "phrase": {
+      "hello": "Hello, my name is …",
+      "new": "It's my first time here today.",
+      "toilet": "May I go to the toilet, please?",
+      "help": "Can you help me, please?",
+      "notUnderstood": "I didn't understand that.",
+      "slowly": "Can you say that again slowly, please?",
+      "drink": "I'm thirsty.",
+      "hurt": "Something hurts.",
+      "pause": "I need a little break.",
+      "cantSwim": "I can't swim yet.",
+      "cold": "I'm cold.",
+      "turn": "Can I have a turn too?",
+      "look": "May I touch this?",
+      "mama": "When is my mum or dad coming?",
+      "bye": "Bye, see you next time!"
+    }
+  },
+  "vote": {
+    "title": "Family vote",
+    "intro": "The children vote on what you'll do. Secretly, on the phone you pass around.",
+    "cta": "Let the children vote",
+    "pickTitle": "Choose 2 or {max} ideas",
+    "fromSaved": "From your saved list",
+    "fromIdeas": "Ideas for the weekend",
+    "notEnough": "You need at least two ideas for this.",
+    "findSome": "Find ideas",
+    "whoTitle": "Who's voting?",
+    "fewer": "Fewer children",
+    "more": "More children",
+    "voters": "{count, plural, one {# child} other {# children}}",
+    "start": "Start the vote",
+    "privacy": "The vote stays on this phone and is not saved.",
+    "kidAge": "Child ({age})",
+    "kidN": "Child {n}",
+    "turn": "It's {name}'s turn!",
+    "othersLookAway": "Everyone else looks away for a moment.",
+    "ready": "I'm ready",
+    "question": "{name}, what would you like to do?",
+    "voteFor": "Vote for",
+    "thanks": "Thank you, {name}!",
+    "passOn": "Pass the phone on.",
+    "allDone": "Everyone has voted!",
+    "nextVoter": "On to {name}",
+    "showResult": "Show the result",
+    "winner": "And the winner is …",
+    "tie": "It's a tie!",
+    "tieHint": "Now the grown-ups decide.",
+    "votesCount": "{count, plural, =0 {no votes} one {# vote} other {# votes}}",
+    "again": "Vote again"
   }
 }
