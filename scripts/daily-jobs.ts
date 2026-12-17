@@ -7,7 +7,7 @@ import { config } from "dotenv";
 import nodemailer from "nodemailer";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "../src/generated/prisma/client";
-import { sendOccasionSuggestions, sendRecheckRequests, sendSpotAlerts, sendTomorrowReminders, type OutgoingMail } from "../src/server/jobs";
+import { pruneDailyCounts, sendOccasionSuggestions, sendRecheckRequests, sendSpotAlerts, sendTomorrowReminders, type OutgoingMail } from "../src/server/jobs";
 import { findVisibleActivities } from "../src/data/db/visible";
 
 config({ path: ".env.local", quiet: true });
@@ -28,7 +28,8 @@ async function main() {
     const occasions = await sendOccasionSuggestions(db, send, appUrl, await findVisibleActivities(db, new Date()));
     // Also sent right away when an admin frees a place; this catches anything missed.
     const spots = await sendSpotAlerts(db, send, appUrl);
-    console.log(`${new Date().toISOString()} reminders sent: ${reminders}, re-check requests sent: ${rechecks}, holiday ideas sent: ${occasions}, free-place alerts sent: ${spots}`);
+    const pruned = await pruneDailyCounts(db);
+    console.log(`${new Date().toISOString()} reminders sent: ${reminders}, re-check requests sent: ${rechecks}, holiday ideas sent: ${occasions}, free-place alerts sent: ${spots}, old analytics days removed: ${pruned}`);
   } finally {
     await db.$disconnect();
   }

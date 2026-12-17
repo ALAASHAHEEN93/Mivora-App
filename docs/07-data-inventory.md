@@ -17,7 +17,13 @@ Status: factual list of what the code does today (2026-11-17). **This is not a p
 | Booking requests: preferred date, optional child age, message | Parent → provider | Forwarded to the provider by email (Reply-To = parent) | Request form, with explicit consent checkbox | Deleted with parent account; retention period still to decide |
 | Problem reports: reason, optional note, optional reporter | Anyone | Fixing wrong listings | Report form | Retention still to decide |
 | Provider listings: organisation, venue address, dates, free places, texts, booking link, terms, KölnPass/BuT, practical info, nearest stop, optional photo | Provider | Publishing the activity | Provider form | Until deleted/archived; photo deleted when declined |
-| Audit log: who submitted / approved / edited / confirmed which listing | Provider / admin | Accountability for published content | Automatic | Retention still to decide |
+| Audit log: who submitted / approved / edited / confirmed / archived which listing | Provider / admin | Accountability for published content | Automatic | Retention still to decide |
+
+## Anonymous counts (no personal data)
+
+| Data | Why | Source | Deletion |
+|---|---|---|---|
+| Daily totals (`DailyCount`): day, page path without language and query (e.g. `/entdecken`), UI language, booking-link clicks per listing slug | Which pages and listings families use; cookieless analytics ([ADR-0006](decisions/0006-cookieless-analytics.md)) | `POST /api/hit` from the app, only with a database. No IP address, cookie, account, user agent, referrer or timestamp is stored. Admin, Profil and sign-in pages are never counted. Browsers that send Do Not Track or Global Privacy Control are not counted | Deleted after 400 days by `pnpm jobs:daily` |
 
 Not collected: children's real names, birthdays, family photos, health data, payment data, precise location.
 
@@ -37,7 +43,7 @@ Not collected: children's real names, birthdays, family photos, health data, pay
 | `mv.mapConsent.v1` | localStorage | Parent agreed to load the OpenStreetMap map |
 | "Near me" position | Browser memory | Sorting by distance; never sent to the server |
 
-All cookies are functional. There is no analytics or advertising tracking.
+All cookies are functional. There is no advertising tracking. The cookieless counter above stores nothing on the device.
 
 ## Third parties
 
@@ -58,6 +64,7 @@ All cookies are functional. There is no analytics or advertising tracking.
 2. Is the child profile (nickname, birth year, interests) fine as designed, and what must parents be told?
 3. Provider terms: rights to texts and photos, consent of people shown in photos, liability for wrong listings.
 4. Booking requests forward the parent's email to providers: wording of the consent and the provider's duties.
+5. Cookieless counting (`DailyCount`): the request's IP address reaches the server but is not stored. Is a mention in the Datenschutzerklärung enough (legitimate interest), with no consent banner?
 5. Is a cookie banner needed with only functional cookies and the two-click map?
 6. Impressum details (company form, address, responsible person).
 7. Holiday idea emails (advertising, § 7 UWG): is the in-app opt-in switch with a stored time enough (the address is proven by the sign-in code), or is a double opt-in email needed? Wording of the switch and the unsubscribe line.

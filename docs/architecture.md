@@ -149,6 +149,8 @@ sequenceDiagram
 | Device speech (Web Speech API) | Phrases and "read aloud" on `/aktivitaet/[slug]/vorbereiten` | Nothing leaves the device | Only `localService` voices; without one the page shows text only |
 | Familienportal.NRW, Frühe Hilfen NRW | Outbound links on `/hilfe` | Nothing (plain links, opened only when tapped) | No requests from Mivora |
 
+Analytics are self-hosted: the app counts page views and booking clicks in its own database (`POST /api/hit`, daily totals only, [ADR-0006](decisions/0006-cookieless-analytics.md)). No third-party analytics service is used.
+
 ---
 
 ## 6. Design system

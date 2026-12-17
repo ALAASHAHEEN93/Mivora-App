@@ -6,6 +6,7 @@ import { Icon } from "@/components/Icon";
 import { Logo } from "@/components/Logo";
 import { CITY_COOKIE, cityName, findCity } from "@/domain/cities";
 import { AccountSync } from "@/components/AccountSync";
+import { PageCounter } from "@/components/PageCounter";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { SiteFooter } from "@/components/SiteFooter";
 import { getCurrentUser } from "@/server/auth/session";
@@ -60,6 +61,8 @@ export default async function AppLayout({ children, params }: { children: React.
       <SiteFooter />
       <MainNav variant="bottom" />
       <AccountSync signedIn={Boolean(user)} />
+      {/* Cookieless counting needs the database; the demo without one sends nothing. */}
+      {process.env.DATABASE_URL && <PageCounter />}
     </>
   );
 }
