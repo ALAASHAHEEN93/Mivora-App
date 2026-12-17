@@ -3,6 +3,9 @@ import type { PrismaClient } from "@/generated/prisma/client";
 import { slugify, type SubmissionInput } from "@/domain/submission";
 import type { LocalizedText } from "@/domain/types";
 import { deletePhoto, photoIdFromUrl, photoUrl } from "./photos";
+import { EXPIRING_WITHIN_DAYS, RECHECK_AFTER_DAYS, recheckReasons } from "@/domain/freshness";
+
+const DAY = 24 * 60 * 60 * 1000;
 
 export const MAX_OPEN_SUBMISSIONS = 10;
 
@@ -356,4 +359,53 @@ export async function updateAvailability(db: PrismaClient, actor: Actor, activit
   }
   if (changed > 0) await db.auditLog.create({ data: { activityId, actorId: actor.id, action: "availability_updated" } });
   return changed;
+}
+
+/**
+ * Re-verify queue (F-PLAT-09): published, still-public listings that nobody confirmed for a
+ * while or that expire soon, oldest confirmation first. See `recheckReasons`.
+ */
+export async function listRecheckQueue(db: PrismaClient, actor: Actor, now = new Date()) {
+  if (!isAdmin(actor.email)) throw new Error("forbidden");
+  const rows = await db.activity.findMany({
+    where: {
+      status: "published",
+      expiresAt: { gt: now },
+      OR: [
+        { lastVerifiedAt: { lt: new Date(now.getTime() - RECHECK_AFTER_DAYS * DAY) } },
+        { expiresAt: { lte: new Date(now.getTime() + EXPIRING_WITHIN_DAYS * DAY) } },
+      ],
+    },
+    orderBy: { lastVerifiedAt: "asc" },
+    select: {
+      id: true,
+      slug: true,
+      lastVerifiedAt: true,
+      expiresAt: true,
+      recheckSentAt: true,
+      externalUrl: true,
+      provider: { select: { name: true } },
+      translations: { where: { locale: "de" }, select: { title: true } },
+      sessions: { where: { startsAt: { gte: now }, status: { not: "cancelled" } }, orderBy: { startsAt: "asc" }, take: 1, select: { startsAt: true } },
+    },
+  });
+  return rows.map((r) => ({ ...r, reasons: recheckReasons(r, now) })).filter((r) => r.reasons.length > 0);
+}
+
+/** An admin checked the listing with the provider: it is current again (any listing, not only their own). */
+export async function adminConfirmListing(db: PrismaClient, actor: Actor, activityId: string, now = new Date()) {
+  if (!isAdmin(actor.email)) throw new Error("forbidden");
+  const res = await db.activity.updateMany({ where: { id: activityId, status: "published" }, data: { lastVerifiedAt: now, recheckSentAt: null } });
+  if (res.count !== 1) return false;
+  await db.auditLog.create({ data: { activityId, actorId: actor.id, action: "confirmed_current" } });
+  return true;
+}
+
+/** Takes a published listing offline (no longer offered). It can be edited and published again later. */
+export async function archiveListing(db: PrismaClient, actor: Actor, activityId: string) {
+  if (!isAdmin(actor.email)) throw new Error("forbidden");
+  const res = await db.activity.updateMany({ where: { id: activityId, status: "published" }, data: { status: "archived" } });
+  if (res.count !== 1) return false;
+  await db.auditLog.create({ data: { activityId, actorId: actor.id, action: "archived" } });
+  return true;
 }

@@ -67,6 +67,12 @@ export async function SiteFooter() {
             <Link href="/ferienplaner" className={link}>
               {t("holiday.title")}
             </Link>
+            <Link href="/ferien" className={link}>
+              {t("landing.holidaysShort")}
+            </Link>
+            <Link href="/stadtteil" className={link}>
+              {t("landing.districtsShort")}
+            </Link>
             <Link href="/familienrat" className={link}>
               {t("vote.title")}
             </Link>

@@ -11,11 +11,13 @@ import { pickContent } from "@/domain/localize";
 import { dueOccasions, NRW_SCHOOL_BREAKS, type Occasion } from "@/domain/occasions";
 import { occasionSuggestions } from "@/domain/suggestions";
 import type { Activity } from "@/domain/types";
+import { RECHECK_AFTER_DAYS } from "@/domain/freshness";
+import { RETENTION_DAYS } from "@/domain/analytics";
 
 export type OutgoingMail = { to: string; subject: string; text: string };
 export type Send = (mail: OutgoingMail) => Promise<void>;
 
-export const RECHECK_AFTER_DAYS = 30;
+export { RECHECK_AFTER_DAYS };
 const DAY = 24 * 60 * 60 * 1000;
 
 /** Translator for emails sent outside a web request (German fallback, like the app). */
@@ -218,4 +220,11 @@ export async function confirmListing(db: PrismaClient, userId: string, activityI
 
 export function isStale(lastVerifiedAt: Date, now = new Date()) {
   return now.getTime() - lastVerifiedAt.getTime() > RECHECK_AFTER_DAYS * DAY;
+}
+
+/** Cookieless analytics keep daily totals for RETENTION_DAYS only (ADR-0006). */
+export async function pruneDailyCounts(db: PrismaClient, now = new Date()) {
+  const cutoff = addDays(berlinDate(now), -RETENTION_DAYS);
+  const res = await db.dailyCount.deleteMany({ where: { day: { lt: cutoff } } });
+  return res.count;
 }

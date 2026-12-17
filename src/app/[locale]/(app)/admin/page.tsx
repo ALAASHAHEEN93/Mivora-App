@@ -2,19 +2,21 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { getPrisma } from "@/data/db/client";
-import { formatEuro, formatSessionStart, formatTime } from "@/domain/format";
-import { adminStats, isAdmin, listAllActivities, listPending } from "@/server/listings";
+import { formatDate, formatEuro, formatSessionStart, formatTime } from "@/domain/format";
+import { adminStats, isAdmin, listAllActivities, listPending, listRecheckQueue } from "@/server/listings";
+import { daysSince } from "@/domain/freshness";
 import { getCurrentUser } from "@/server/auth/session";
 import { isStale } from "@/server/jobs";
-import { approveAction, rejectAction, resolveReportAction } from "./actions";
+import { approveAction, recheckArchiveAction, recheckConfirmAction, rejectAction, resolveReportAction } from "./actions";
 import { confirmCurrentAction } from "./listing-actions";
 import { listOpenReports } from "@/server/reports";
 import { Link } from "@/i18n/navigation";
+import { Icon } from "@/components/Icon";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Admin", robots: { index: false, follow: false } };
 
-const TABS = ["pruefung", "alle", "meldungen"] as const;
+const TABS = ["pruefung", "aktuell", "alle", "meldungen"] as const;
 type Tab = (typeof TABS)[number];
 
 const BADGE: Record<string, string> = {
@@ -29,6 +31,7 @@ const RESULT: Record<string, string> = {
   abgelehnt: "admin.rejected",
   gespeichert: "admin.saved",
   bestaetigt: "provider.confirmedDone",
+  archiviert: "admin.archived",
 };
 
 /** Admin dashboard. Only for emails in ADMIN_EMAILS; everyone else gets a plain 404. */
@@ -41,7 +44,13 @@ export default async function AdminPage({ params, searchParams }: { params: Prom
   const t = await getTranslations();
   const db = getPrisma();
   const now = new Date();
-  const [stats, pending, all, reports] = await Promise.all([adminStats(db, user), listPending(db, user), listAllActivities(db, user), listOpenReports(db, user)]);
+  const [stats, pending, all, reports, recheck] = await Promise.all([
+    adminStats(db, user),
+    listPending(db, user),
+    listAllActivities(db, user),
+    listOpenReports(db, user),
+    listRecheckQueue(db, user, now),
+  ]);
   const tab: Tab = TABS.includes(tabParam as Tab) ? (tabParam as Tab) : pending.length > 0 ? "pruefung" : "alle";
 
   const tiles = [
@@ -52,6 +61,7 @@ export default async function AdminPage({ params, searchParams }: { params: Prom
   ];
   const tabLabel: Record<Tab, string> = {
     pruefung: `${t("admin.pendingTitle")} (${pending.length})`,
+    aktuell: `${t("admin.recheckTitle")} (${recheck.length})`,
     alle: `${t("admin.allTitle")} (${all.length})`,
     meldungen: `${t("admin.reportsTitle")} (${reports.length})`,
   };
@@ -93,6 +103,15 @@ export default async function AdminPage({ params, searchParams }: { params: Prom
           <span className="text-lg">{t("admin.addTitle")}</span>
           <span className="text-sm font-semibold opacity-90">{t("admin.addHint")}</span>
         </span>
+      </Link>
+
+      <Link href="/admin/statistik" className="mv-press flex items-center gap-3 rounded-3xl bg-surface px-5 py-4 font-bold shadow-[0_4px_14px_-8px_rgba(42,47,58,0.35)]">
+        <Icon name="search" className="size-6 text-accent" />
+        <span className="flex flex-col">
+          <span className="text-lg">{t("admin.statsTitle")}</span>
+          <span className="text-sm font-semibold text-muted">{t("admin.statsCta")}</span>
+        </span>
+        <Icon name="forward" className="ms-auto size-5" />
       </Link>
 
       <nav aria-label={t("admin.title")} className="-mx-4 overflow-x-auto px-4">
@@ -192,6 +211,58 @@ export default async function AdminPage({ params, searchParams }: { params: Prom
               </article>
             );
           })}
+        </section>
+      )}
+
+      {tab === "aktuell" && (
+        <section aria-label={tabLabel.aktuell} className="flex flex-col gap-3">
+          <p className="text-muted">{t("admin.recheckHint")}</p>
+          {recheck.length === 0 && <p className="rounded-2xl bg-teal-100 px-4 py-3 font-bold">{t("admin.recheckEmpty")}</p>}
+          {recheck.map((a) => (
+            <article key={a.id} className="flex flex-col gap-2 rounded-2xl bg-surface p-4 shadow-[0_3px_10px_-6px_rgba(42,47,58,0.35)]">
+              <Link href={`/aktivitaet/${a.slug}`} className="font-bold underline underline-offset-4" lang="de">
+                {a.translations[0]?.title ?? a.slug}
+              </Link>
+              <p className="text-sm text-muted">
+                {a.provider.name}
+                {" · "}
+                {a.sessions[0] ? formatSessionStart(a.sessions[0].startsAt.toISOString(), locale) : t("admin.noUpcoming")}
+              </p>
+              <ul className="flex flex-wrap gap-2 text-xs font-bold">
+                {a.reasons.includes("stale") && (
+                  <li className="rounded-full bg-sun-100 px-3 py-1">{t("admin.recheckStale", { days: daysSince(a.lastVerifiedAt, now) })}</li>
+                )}
+                {a.reasons.includes("expiring") && (
+                  <li className="rounded-full bg-lav-100 px-3 py-1">{t("admin.recheckExpiring", { date: formatDate(a.expiresAt.toISOString(), locale) })}</li>
+                )}
+                {a.recheckSentAt && <li className="rounded-full bg-line px-3 py-1">{t("admin.recheckAsked", { date: formatDate(a.recheckSentAt.toISOString(), locale) })}</li>}
+              </ul>
+              {a.externalUrl && (
+                <a href={a.externalUrl} target="_blank" rel="noopener noreferrer nofollow" dir="ltr" className="w-fit break-all text-sm font-bold text-accent underline underline-offset-4">
+                  {a.externalUrl}
+                </a>
+              )}
+              <div className="flex flex-wrap gap-2 border-t border-line pt-3">
+                <form action={recheckConfirmAction}>
+                  <input type="hidden" name="locale" value={locale} />
+                  <input type="hidden" name="id" value={a.id} />
+                  <button type="submit" className="min-h-11 rounded-full bg-primary px-5 text-sm font-bold text-on-primary">
+                    {t("admin.recheckConfirm")}
+                  </button>
+                </form>
+                <Link href={`/admin/bearbeiten/${a.id}`} className="inline-flex min-h-11 items-center rounded-full border-2 border-line px-5 text-sm font-bold">
+                  {t("provider.edit")}
+                </Link>
+                <form action={recheckArchiveAction}>
+                  <input type="hidden" name="locale" value={locale} />
+                  <input type="hidden" name="id" value={a.id} />
+                  <button type="submit" className="min-h-11 rounded-full border-2 border-line px-5 text-sm font-bold">
+                    {t("admin.recheckArchive")}
+                  </button>
+                </form>
+              </div>
+            </article>
+          ))}
         </section>
       )}
 

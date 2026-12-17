@@ -4,7 +4,7 @@ import { notFound, redirect } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { routing } from "@/i18n/routing";
 import { getPrisma } from "@/data/db/client";
-import { approveSubmission, isAdmin, parseAvailabilityForm, rejectSubmission, updateAvailability } from "@/server/listings";
+import { adminConfirmListing, approveSubmission, archiveListing, isAdmin, parseAvailabilityForm, rejectSubmission, updateAvailability } from "@/server/listings";
 import { sendSpotAlerts } from "@/server/jobs";
 import { appMailer } from "@/server/mail";
 import { resolveReport } from "@/server/reports";
@@ -54,4 +54,18 @@ export async function availabilityAction(formData: FormData) {
     }
   }
   redirect(`/${localeOf(formData)}/admin/plaetze/${encodeURIComponent(id)}?ergebnis=${changed > 0 ? "gespeichert" : "fehler"}`);
+}
+
+/** Re-verify queue: the admin checked the listing with the provider and it is still current. */
+export async function recheckConfirmAction(formData: FormData) {
+  const user = await requireAdmin();
+  const ok = await adminConfirmListing(getPrisma(), user, String(formData.get("id") ?? ""));
+  redirect(`/${localeOf(formData)}/admin?tab=aktuell&ergebnis=${ok ? "bestaetigt" : "fehler"}`);
+}
+
+/** Re-verify queue: the offer no longer runs, so it goes offline. */
+export async function recheckArchiveAction(formData: FormData) {
+  const user = await requireAdmin();
+  const ok = await archiveListing(getPrisma(), user, String(formData.get("id") ?? ""));
+  redirect(`/${localeOf(formData)}/admin?tab=aktuell&ergebnis=${ok ? "archiviert" : "fehler"}`);
 }

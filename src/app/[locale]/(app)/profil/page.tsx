@@ -284,6 +284,12 @@ export default async function ProfilePage({
         <Link href="/ferienplaner" className="min-h-10 py-2 font-bold text-ink underline underline-offset-4">
           {t("holiday.title")}
         </Link>
+        <Link href="/ferien" className="min-h-10 py-2 font-bold text-ink underline underline-offset-4">
+          {t("landing.holidaysShort")}
+        </Link>
+        <Link href="/stadtteil" className="min-h-10 py-2 font-bold text-ink underline underline-offset-4">
+          {t("landing.districtsShort")}
+        </Link>
         <Link href="/familienrat" className="min-h-10 py-2 font-bold text-ink underline underline-offset-4">
           {t("vote.title")}
         </Link>

@@ -5,7 +5,7 @@ What Mivora does today and what is planned, grouped by area. Every feature has a
 - **Scope source:** [01-product-brief-and-mvp.md §4](01-product-brief-and-mvp.md) (MoSCoW). **Build order:** [05-implementation-plan.md](05-implementation-plan.md). **Progress:** [status.md](status.md).
 - **Status:** ✅ Done (works locally) · 🟡 Partly done · 💤 Not started. Nothing is deployed; everything runs on **demo data** unless a local database is set up.
 
-_Last updated: 2026-11-29 (adds official NRW school holidays, siblings filter, what to bring, calendar rain warnings)._
+_Last updated: 2026-12-17 (adds provider pages, district and holiday landing pages, admin re-verify queue, cookieless analytics)._
 
 ---
 
@@ -49,9 +49,9 @@ _Last updated: 2026-11-29 (adds official NRW school holidays, siblings filter, w
 | F-ADM-03 | Photo upload (checked, re-encoded, metadata removed) | ✅ | `server/photos.ts`, `api/photos/[id]` |
 | F-ADM-04 | Problem reports list | ✅ | admin dashboard |
 | F-PROV-01 | Provider self-submission | 💤 | Removed in `0a19301`; today only admins create listings |
-| F-PROV-02 | Public provider page | 💤 | — |
+| F-PROV-02 | Public provider page | ✅ | `app/[locale]/(app)/anbieter/[id]`, linked from the activity page |
 | F-PROV-03 | "For providers" info page + contact | ✅ | `app/[locale]/(app)/fuer-anbieter` |
-| F-LAND-01 | Holiday and district landing pages | 💤 | — |
+| F-LAND-01 | Holiday and district landing pages | ✅ | `app/[locale]/(app)/stadtteil`, `app/[locale]/(app)/ferien`, `domain/landing.ts` |
 | F-I18N-01 | 9 languages, Arabic RTL, native-name switcher | ✅ | `i18n/*`, `messages/*.json`, `LanguageSwitcher.tsx` |
 | F-I18N-02 | Machine translation of provider texts | 💤 | Demo translations are hand-written |
 | F-PLAT-01 | Brand design system, dark mode | ✅ | `app/globals.css`, `ThemeToggle.tsx`, `domain/theme.ts` |
@@ -63,8 +63,8 @@ _Last updated: 2026-11-29 (adds official NRW school holidays, siblings filter, w
 | F-PLAT-07 | About page | ✅ | `app/[locale]/(app)/ueber` |
 | F-PLAT-10 | Help & advice page (help lines, NRW portals) | ✅ | `app/[locale]/(app)/hilfe`, `content/help-contacts.ts` |
 | F-PLAT-11 | Mivora in Leichte Sprache | 🟡 | `app/[locale]/(app)/leichte-sprache`, `content/leichte-sprache.ts`. Not yet checked by a test reader |
-| F-PLAT-08 | Cookieless analytics | 💤 | — |
-| F-PLAT-09 | Re-verify queue for stale listings | 🟡 | "Still current?" email exists; no admin queue |
+| F-PLAT-08 | Cookieless analytics | ✅ | `domain/analytics.ts`, `api/hit`, `PageCounter.tsx`, admin `/admin/statistik`, [ADR-0006](decisions/0006-cookieless-analytics.md) |
+| F-PLAT-09 | Re-verify queue for stale listings | ✅ | Admin tab "Noch aktuell?", `domain/freshness.ts`, `listRecheckQueue` in `server/listings.ts` |
 | F-OPS-01 | Password-protected test version online | 🟡 | Prepared in `deploy/` ([06](06-test-version-online.md)); not deployed |
 | F-PAY-01 | Integrated booking and payments | 💤 | Phase 2, needs legal/tax review |
 | F-GROW-01 | Reviews, native apps, push, more cities | 💤 | Phase 3. City picker already lists 20 cities, only Köln is live |
@@ -85,6 +85,9 @@ _Last updated: 2026-11-29 (adds official NRW school holidays, siblings filter, w
 - **F-EXP-02 Map:** Leaflet with OpenStreetMap tiles, loaded only after the user clicks to agree (tiles come from a third party). "Near me" uses the device location, which never leaves the device.
 - **Categories:** `sports, music, dance, arts, stem, theatre, museum, outdoors, baby, holidayCamp` (`domain/types.ts`).
 
+- **F-PROV-02 Provider page:** `/anbieter/[id]` lists all upcoming offers of one provider with verified status, ages, categories and districts. Only public listing data; a provider with nothing upcoming is a 404. The organizer name on every activity page links there.
+- **F-LAND-01 Landing pages:** `/stadtteil` lists every Stadtteil with upcoming offers and their count; `/stadtteil/[slug]` shows that district's offers (slugs are ASCII: "Mülheim" → `muelheim`) with a link to Explore with the district filter. `/ferien` lists the running and next NRW school breaks and holidays; `/ferien/[slug]` (`osterferien`, `sankt-martin` …) shows the offers in that window, holiday camps first in school breaks, with a link to the holiday planner. Linked from the footer, Profil and the venue district on activity pages.
+
 ### Activity
 - **F-ACT-01 Detail:** dates, price, venue, OpenStreetMap link, languages, accessibility (labelled "provider-stated" or "verified"), provider verification, cancellation text, source and "last checked" date, schema.org `Event`. Listings fall back to their original language and say so.
 - **Freshness rule:** drafts, expired listings and past or cancelled sessions never show as upcoming (`domain/filters.ts`, `upcomingSessions`).
@@ -104,7 +107,10 @@ _Last updated: 2026-11-29 (adds official NRW school holidays, siblings filter, w
 ### Admin
 - **F-ADM-01..04:** admins are the emails listed in `ADMIN_EMAILS`. They create and edit listings, approve or decline (with a reason), and see problem reports and stats. Every decision is written to `AuditLog`. Photos are checked by content (JPEG/PNG/WebP), limited to 5 MB, re-encoded to WebP ≤ 1600 px with metadata (GPS) removed, and stored on local disk until EU object storage is chosen.
 
+- **F-PLAT-09 Re-verify queue:** admin tab "Noch aktuell?" lists published listings not confirmed for more than 30 days or expiring within 14 days, oldest first, with why, the booking link to check, and "Ist noch aktuell" (confirms, for any listing), "Bearbeiten" or "Archivieren" (takes it offline). Both are written to the audit log.
+
 ### Platform
+- **F-PLAT-08 Cookieless analytics:** daily totals only (page path without language, UI language, booking-link clicks per listing) in `DailyCount`. No IP, cookie, account or user agent stored; admin/profile/sign-in pages, bots, Do Not Track and GPC are never counted; kept 400 days. Admins see 30 days at `/admin/statistik`. Off without a database (Vercel demo). See [ADR-0006](decisions/0006-cookieless-analytics.md).
 - **F-PLAT-01:** brand tokens in `app/globals.css` (see [architecture.md §6](architecture.md#6-design-system)). Light and dark mode follow the device, or the user's choice (`ThemeToggle`).
 - **F-PLAT-03:** a web app manifest, generated app icons, a service worker with an offline page, an install card, and a "made for your phone" QR card on desktop.
 - **F-PLAT-04:** contrast tests (`domain/contrast.test.ts`), skip link, focus styles, reduced motion, and Playwright + axe end-to-end checks (`e2e/`).

@@ -298,3 +298,14 @@ model Inquiry {
   @@index([parentId, createdAt])
   @@index([activityId, createdAt])
 }
+
+/// Cookieless analytics (F-PLAT-08, ADR-0006): only daily totals. No IP, cookie, user id,
+/// referrer or user agent is stored. kind: "view" (page without locale) | "lang" | "booking" (listing slug).
+model DailyCount {
+  day   String // Berlin calendar day "YYYY-MM-DD"
+  kind  String
+  key   String
+  count Int    @default(0)
+
+  @@id([day, kind, key])
+}

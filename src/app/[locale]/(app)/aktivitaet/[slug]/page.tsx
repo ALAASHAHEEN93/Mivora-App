@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { activityRepository } from "@/data/repository";
 import { formatDate, formatSessionStart, formatTime } from "@/domain/format";
 import { languageName, pickContent } from "@/domain/localize";
+import { districtSlug } from "@/domain/landing";
 import { ListingPicture } from "@/components/ListingPicture";
 import { PriceTag } from "@/components/PriceTag";
 import { SaveButton } from "@/components/SaveButton";
@@ -276,7 +277,10 @@ export default async function ActivityPage({ params, searchParams }: { params: P
             <Fact label={t("activity.whereLabel")}>
               <p className="font-bold">{venue.name}</p>
               <p>
-                {venue.street}, {venue.postalCode} {venue.city}-{venue.district}
+                {venue.street}, {venue.postalCode} {venue.city}-
+                <Link href={`/stadtteil/${districtSlug(venue.district)}`} className="underline underline-offset-4">
+                  {venue.district}
+                </Link>
               </p>
               <a href={mapUrl} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex items-center gap-1 font-bold text-accent underline-offset-4 hover:underline">
                 {t("activity.openMap")} <Icon name="external" className="size-4" />
@@ -329,7 +333,9 @@ export default async function ActivityPage({ params, searchParams }: { params: P
               </Fact>
             )}
             <Fact label={t("activity.organizer")}>
-              <p className="font-bold">{activity.provider.name}</p>
+              <Link href={`/anbieter/${encodeURIComponent(activity.provider.id)}`} className="font-bold text-accent underline underline-offset-4">
+                {activity.provider.name}
+              </Link>
               <p className={`text-sm ${activity.provider.verified ? "text-teal-700" : "text-muted"}`}>
                 {activity.provider.verified ? (
                   <span className="inline-flex items-center gap-1">
@@ -344,7 +350,7 @@ export default async function ActivityPage({ params, searchParams }: { params: P
 
           <div className="fixed inset-x-0 bottom-16 z-10 flex gap-2 border-t border-line bg-bg/95 p-3 backdrop-blur md:static md:flex-col md:border-0 md:bg-transparent md:p-0">
             {activity.bookingMode === "external_link" && activity.externalUrl ? (
-              <a href={activity.externalUrl} target="_blank" rel="noopener noreferrer nofollow" className={`${buttonPrimary} flex-1`}>
+              <a href={activity.externalUrl} target="_blank" rel="noopener noreferrer nofollow" data-track-booking={activity.slug} className={`${buttonPrimary} flex-1`}>
                 {t("activity.bookExternal")} <Icon name="external" className="size-4" />
               </a>
             ) : (
